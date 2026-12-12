@@ -1,7 +1,7 @@
 {
   "$schema": "../test.schema.json",
   "id": "practice-1",
-  "title": "Practice Test 1",
+  "title": "Honors Practice Test 1",
   "revision": 1,
   "sections": [
     {
@@ -9,8 +9,8 @@
       "title": "Data, measurement & number reasoning",
       "questions": [
         {
-          "id": "data-1",
-          "skill": "Conditional relative frequency",
+          "id": "data-1-honors",
+          "skill": "Compare conditional relative frequencies",
           "sc": [
             "A1.DPSR.1.1",
             "A1.DPSR.2.1"
@@ -18,19 +18,19 @@
           "cc": [
             "S-ID.5"
           ],
-          "prompt": "What fraction of robotics members volunteered? Enter a fraction or decimal.",
+          "prompt": "A student says robotics members and other students were equally likely to volunteer because both groups had 20 people. Which conclusion does the table support?",
           "steps": [
             {
-              "title": "Find the group",
-              "text": "The club row contains 12 volunteers and 8 nonvolunteers, so there are 20 members."
+              "title": "Condition on each group",
+              "text": "The robotics rate is 12/20 = 60%. The other-student rate is 6/20 = 30%."
             },
             {
-              "title": "Form the fraction",
-              "text": "Divide the 12 members who volunteered by all 20 members. The fraction is 12/20."
+              "title": "Compare rates",
+              "text": "60% ÷ 30% = 2, so the robotics volunteer rate was twice the other-student rate."
             },
             {
-              "title": "Check the total",
-              "text": "The volunteer fraction and nonvolunteer fraction add to (12 + 8)/20 = 1."
+              "title": "Check both comparisons",
+              "text": "A difference of 30 percentage points and a ratio of 2 describe the same two rates in different ways. Each uses the size of its own group."
             }
           ],
           "visual": {
@@ -53,23 +53,29 @@
               ]
             ]
           },
-          "type": "number",
-          "correct": "12/20",
-          "mistakes": [
+          "type": "choice",
+          "correct": "b",
+          "options": [
             {
-              "value": "12/40",
-              "feedback": "That divides by everyone surveyed. The phrase “of robotics members” restricts the denominator to that row."
+              "id": "a",
+              "text": "The groups volunteered at the same rate because they are the same size.",
+              "feedback": "Equal group sizes give equal denominators. The volunteer counts still differ."
             },
             {
-              "value": "8/20",
-              "feedback": "That uses the count of members who did not volunteer. Use the “Volunteered” column."
+              "id": "b",
+              "text": "Robotics members volunteered at twice the rate of other students."
             },
             {
-              "value": "12/18",
-              "feedback": "That uses all volunteers as the denominator. The question starts with club members."
+              "id": "c",
+              "text": "Robotics members were 6 percentage points more likely to volunteer.",
+              "feedback": "Six is the difference in volunteer counts. Compare the fractions of each group to find the difference in rates."
+            },
+            {
+              "id": "d",
+              "text": "Other students volunteered at twice the robotics rate.",
+              "feedback": "Use the volunteer count from each row. Six volunteers out of 20 is the smaller rate."
             }
-          ],
-          "pitfall": "The phrase “of robotics members” tells you which group belongs in the denominator."
+          ]
         },
         {
           "id": "data-2",
@@ -150,52 +156,51 @@
           "pitfall": "Use the fitted equation for the prediction. The plotted dots are observations."
         },
         {
-          "id": "data-3",
-          "skill": "Make sense of correlation",
+          "id": "data-3-honors",
+          "skill": "Choose and interpret a regression model",
           "sc": [
-            "A1.DPSR.1.3",
             "A1.DPSR.1.4"
           ],
           "cc": [
             "S-ID.6c",
             "S-ID.8"
           ],
-          "prompt": "A regression calculator gives ŷ = 2.5x + 4 and r = 0.93 for practice time and points scored. Which interpretation is best?",
+          "prompt": "Two linear fits use the same students and predict quiz points from hours practiced. Fit A uses the original practice log and gives ŷ = 2.5x + 4 with r = 0.93. Fit B uses another practice log and gives ŷ = 3x + 2 with r = 0.62. Which fit has the stronger linear association, and what does that fit predict for 8 hours?",
           "steps": [
             {
-              "title": "Read the sign",
-              "text": "Because r is positive, greater practice time tends to go with a greater score."
+              "title": "Compare the strengths",
+              "text": "Both correlations are positive. Fit A has a larger absolute correlation, 0.93 versus 0.62."
             },
             {
-              "title": "Read the magnitude",
-              "text": "The magnitude 0.93 is near 1, which indicates a strong linear association."
+              "title": "Predict with the selected fit",
+              "text": "Use x = 8 in Fit A. The predicted score is 2.5 × 8 + 4 = 24 points."
             },
             {
-              "title": "Cross-check the direction",
-              "text": "The fitted line has positive slope 2.5, consistent with the positive r."
+              "title": "Check the change",
+              "text": "From the fitted starting value of 4, eight additional hours at 2.5 points per hour adds 20 points."
             }
           ],
           "type": "choice",
-          "correct": "c",
+          "correct": "d",
           "options": [
             {
               "id": "a",
-              "text": "A weak positive linear association.",
-              "feedback": "An r of 0.93 is close to 1, so the linear relationship is strong."
+              "text": "Fit B, 26 points.",
+              "feedback": "The steeper line does not give the stronger association. Compare the magnitudes of the correlation coefficients."
             },
             {
               "id": "b",
-              "text": "A strong negative linear association.",
-              "feedback": "The sign of r is positive, so the relationship is increasing."
+              "text": "Fit A, 20 points.",
+              "feedback": "Including the intercept gives 2.5 × 8 + 4. The product by itself gives the change from zero hours."
             },
             {
               "id": "c",
-              "text": "A strong positive linear association."
+              "text": "Fit A, 26 points.",
+              "feedback": "26 points comes from Fit B. Once you select Fit A, use its equation."
             },
             {
               "id": "d",
-              "text": "Exactly 93% of the scores lie on the line.",
-              "feedback": "The correlation coefficient describes strength and direction. It does not count points on the line."
+              "text": "Fit A, 24 points."
             }
           ]
         },
@@ -342,8 +347,8 @@
       "title": "Patterns & algebraic reasoning",
       "questions": [
         {
-          "id": "algebra-1",
-          "skill": "Solve a linear equation",
+          "id": "algebra-1-honors",
+          "skill": "Solve both absolute-value branches",
           "sc": [
             "A1.PAFR.1.1",
             "A1.PAFR.1.3"
@@ -352,34 +357,44 @@
             "A-REI.1",
             "A-REI.3"
           ],
-          "prompt": "Solve 3(x + 2) = 27.",
+          "prompt": "A sensor reading x passes calibration when |3x − 6| = 9. Which solution set and reasoning are correct?",
           "steps": [
             {
-              "title": "Undo multiplication",
-              "text": "Divide both sides by 3 to get x + 2 = 9. Dividing equal values by the same nonzero number preserves equality."
+              "title": "Identify the center and distance",
+              "text": "Factor out 3 and divide both sides by 3, giving |x − 2| = 3. This means x is three units from 2."
             },
             {
-              "title": "Undo addition",
-              "text": "Subtract 2 from both sides, giving x = 7."
+              "title": "Solve each branch",
+              "text": "Use x − 2 = −3 or x − 2 = 3. The results are x = −1 and x = 5."
             },
             {
-              "title": "Substitute to check",
-              "text": "3(7 + 2) = 3 × 9 = 27."
+              "title": "Verify both readings",
+              "text": "Substitute −1 to get |−9| = 9, and 5 to get |9| = 9."
             }
           ],
-          "type": "number",
-          "correct": "7",
-          "mistakes": [
+          "type": "choice",
+          "correct": "c",
+          "options": [
             {
-              "value": "9",
-              "feedback": "That is the value of x + 2. Subtract 2 from both sides to isolate x."
+              "id": "a",
+              "text": "x = 5 only because an absolute value cannot be negative.",
+              "feedback": "The absolute value is 9. The expression inside the absolute value can be negative."
             },
             {
-              "value": "25",
-              "feedback": "The parentheses are multiplied by 3. Divide both sides by 3 before subtracting 2."
+              "id": "b",
+              "text": "x = −5 or x = 5 because the two x-values must be opposites.",
+              "feedback": "The shift in 3x − 6 centers the solutions around x = 2. They need not be opposites."
+            },
+            {
+              "id": "c",
+              "text": "x = −1 or x = 5 because the expression inside the bars can be −9 or 9."
+            },
+            {
+              "id": "d",
+              "text": "x = −1 or x = 3 because x − 2 must be −3 or 1.",
+              "feedback": "Dividing by 3 gives |x − 2| = 3, so the values inside the bars are −3 and 3."
             }
-          ],
-          "pitfall": "Keep the two sides equal by applying each inverse operation to both sides."
+          ]
         },
         {
           "id": "algebra-2",
@@ -430,8 +445,8 @@
           ]
         },
         {
-          "id": "algebra-3",
-          "skill": "Solve a system by elimination",
+          "id": "algebra-3-honors",
+          "skill": "Model a system from totals and revenue",
           "sc": [
             "A1.PAFR.2.9"
           ],
@@ -440,34 +455,38 @@
             "A-REI.5",
             "A-REI.6"
           ],
-          "prompt": "The robotics team sold 18 beginner and advanced kits. It sold 4 more beginner kits than advanced kits. Let x be the first count and y the second count. What is x?",
+          "prompt": "The robotics team sold 18 kits. Beginner kits cost $7 and advanced kits cost $11. They collected $154. How many advanced kits did they sell?",
           "steps": [
             {
-              "title": "Write both equations",
-              "text": "The total gives x + y = 18. The difference gives x − y = 4."
+              "title": "Write both constraints",
+              "text": "Let b and a be the beginner and advanced counts. Then b + a = 18 and 7b + 11a = 154."
             },
             {
-              "title": "Eliminate y",
-              "text": "Add corresponding sides. The y terms cancel, giving 2x = 22 and x = 11."
+              "title": "Eliminate b",
+              "text": "Multiply the count equation by 7 to get 7b + 7a = 126. Subtract it from the revenue equation. Then 4a = 28 and a = 7."
             },
             {
-              "title": "Check both conditions",
-              "text": "The other count is 7. The two counts sum to 18 and differ by 4."
+              "title": "Check both totals",
+              "text": "There were 11 beginner and 7 advanced kits. They total 18 kits and bring in 77 + 77 = 154 dollars."
             }
           ],
           "type": "number",
-          "correct": "11",
+          "correct": "7",
           "mistakes": [
             {
-              "value": "7",
-              "feedback": "That is the second count. The question asks for the first count, which is larger."
+              "value": "11",
+              "feedback": "11 is the beginner-kit count. Check which variable the question asks for."
             },
             {
-              "value": "22",
-              "feedback": "Adding the equations gives 2x, so divide that result by 2."
+              "value": "28",
+              "feedback": "$28 is the extra revenue compared with selling only beginner kits. Divide by the $4 price difference per advanced kit."
+            },
+            {
+              "value": "4",
+              "feedback": "4 is the price difference per kit. Divide the extra revenue by this difference to find a count."
             }
           ],
-          "pitfall": "Use both the total and the difference. Adding the two equations cancels y."
+          "pitfall": "Use the total number and the total value as separate equations. Match dollars to dollars when eliminating a variable."
         },
         {
           "id": "algebra-4",
@@ -639,8 +658,8 @@
           ]
         },
         {
-          "id": "algebra-7",
-          "skill": "Read a solution from intersecting graphs",
+          "id": "algebra-7-honors",
+          "skill": "Interpret crossing and relative position",
           "sc": [
             "A1.PAFR.2.7",
             "A1.PAFR.2.8"
@@ -649,19 +668,19 @@
             "A-REI.10",
             "A-REI.11"
           ],
-          "prompt": "The graph shows f(x) = x + 2 and g(x) = 8 − x. At what x-value is f(x) = g(x)?",
+          "prompt": "The graph shows f(x) = x + 2 and g(x) = 8 − x on the displayed domain 0 ≤ x ≤ 6. For which x in this domain is g(x) at least f(x)?",
           "steps": [
             {
-              "title": "Find where the graphs meet",
-              "text": "The intersection at (3, 5) belongs to both functions."
+              "title": "Locate the equality",
+              "text": "The two lines meet at (3, 5). At x = 3 their outputs match."
             },
             {
-              "title": "Read the input",
-              "text": "The first coordinate is x = 3. The second coordinate is their shared output."
+              "title": "Compare on either side",
+              "text": "The graph of g lies above f to the left of x = 3 and below it to the right."
             },
             {
-              "title": "Check in both rules",
-              "text": "f(3) = 3 + 2 = 5, and g(3) = 8 − 3 = 5."
+              "title": "Check domain and boundary",
+              "text": "At x = 0, 8 ≥ 2. At x = 6, 2 < 8. Equality holds at x = 3, so the answer is [0, 3]."
             }
           ],
           "visual": {
@@ -713,23 +732,33 @@
             "xLabel": "x",
             "yLabel": "y"
           },
-          "type": "number",
-          "correct": "3",
-          "mistakes": [
+          "type": "choice",
+          "correct": "a",
+          "options": [
             {
-              "value": "5",
-              "feedback": "That is the vertical coordinate at the intersection. The question asks for the horizontal coordinate."
+              "id": "a",
+              "text": "0 ≤ x ≤ 3."
             },
             {
-              "value": "8",
-              "feedback": "That is the y-intercept of g. Look for the point shared by both lines."
+              "id": "b",
+              "text": "0 ≤ x < 3.",
+              "feedback": "At least includes equality, so the crossing at x = 3 belongs in the solution."
+            },
+            {
+              "id": "c",
+              "text": "3 ≤ x ≤ 6.",
+              "feedback": "To the right of the crossing, g is below f. Test x = 4 to check the direction."
+            },
+            {
+              "id": "d",
+              "text": "x = 3 only.",
+              "feedback": "The crossing gives equality. All displayed x-values to its left have g above f and also satisfy the inequality."
             }
-          ],
-          "pitfall": "A crossing gives equal outputs. Read its horizontal coordinate to solve for x."
+          ]
         },
         {
-          "id": "algebra-8",
-          "skill": "Compare linear and exponential change",
+          "id": "algebra-8-honors",
+          "skill": "Find when exponential growth pulls ahead",
           "sc": [
             "A1.PAFR.2.10"
           ],
@@ -737,19 +766,19 @@
             "F-LE.1a",
             "F-LE.3"
           ],
-          "prompt": "Each step advances x by 1. How do the two models in the table change?",
+          "prompt": "The two models are shown at consecutive whole-number inputs. At the first input where E(x) exceeds L(x), by how much does E(x) exceed L(x)?",
           "steps": [
             {
-              "title": "Check the differences for L",
-              "text": "8 − 4 = 4, and 12 − 8 = 4."
+              "title": "Check the early inputs",
+              "text": "At x = 0 both outputs are 4. At x = 1 both are 8. Neither input gives a strict lead."
             },
             {
-              "title": "Check the ratios for E",
-              "text": "8 ÷ 4 = 2, and 16 ÷ 8 = 2."
+              "title": "Compare at x = 2",
+              "text": "E(2) = 16 and L(2) = 12. The first positive difference is 16 − 12 = 4."
             },
             {
-              "title": "Check the next step",
-              "text": "At x = 3, L would be 16 and E would be 32."
+              "title": "Check the different growth rules",
+              "text": "L adds 4 each step, and E doubles each step. From the shared value 8, their next outputs are 12 and 16."
             }
           ],
           "visual": {
@@ -777,29 +806,23 @@
               ]
             ]
           },
-          "type": "choice",
-          "correct": "d",
-          "options": [
+          "type": "number",
+          "correct": "4",
+          "mistakes": [
             {
-              "id": "a",
-              "text": "Both models add 4 at each step.",
-              "feedback": "E has increasing differences. Check whether its consecutive values have a constant ratio."
+              "value": "2",
+              "feedback": "2 is the input when E first exceeds L. The question asks for the difference in outputs at that input."
             },
             {
-              "id": "b",
-              "text": "L multiplies by 2 and E adds 4 at each step.",
-              "feedback": "L has constant differences and E has a constant ratio. The rules are reversed here."
+              "value": "8",
+              "feedback": "8 is the output of both models at x = 1, so E has not pulled ahead then."
             },
             {
-              "id": "c",
-              "text": "Both models multiply by 2 at each step.",
-              "feedback": "The ratios between successive L values change. Its differences stay at 4."
-            },
-            {
-              "id": "d",
-              "text": "L adds 4 and E multiplies by 2 at each step."
+              "value": "16",
+              "feedback": "16 is E at the first qualifying input. Subtract the L output of 12."
             }
-          ]
+          ],
+          "pitfall": "Find the first row where E is strictly greater than L. Then compare the two outputs in that row."
         }
       ]
     },
@@ -851,72 +874,52 @@
           "pitfall": "The input goes in place of x. Evaluate the entire rule to find the output."
         },
         {
-          "id": "functions-2",
-          "skill": "Find the range of a function",
+          "id": "functions-2-honors",
+          "skill": "Find the range of a piecewise function",
           "sc": [
             "A1.PAFR.3.2"
           ],
           "cc": [
             "F-IF.1",
-            "F-IF.5"
+            "F-IF.5",
+            "F-IF.7b"
           ],
-          "prompt": "The table lists every input of g. What is the range of g?",
+          "prompt": "The entire domain of g is −2 ≤ x ≤ 4. For −2 ≤ x < 1, g(x) = 2x + 1. For 1 ≤ x ≤ 4, g(x) = 5. What is the range?",
           "steps": [
             {
-              "title": "Find the output column",
-              "text": "The g(x) column contains 2, 11, and 2."
+              "title": "Analyze the linear branch",
+              "text": "At x = −2 the linear output is −3. As x approaches 1 from below, the output approaches 3 without reaching it."
             },
             {
-              "title": "List distinct outputs",
-              "text": "A set lists a repeated value once, so the range is {2, 11}."
+              "title": "Add the constant output",
+              "text": "Every input from 1 through 4 produces 5, so the second branch adds only the value 5."
             },
             {
-              "title": "Check each member",
-              "text": "Inputs 1 and 6 give 2. Input 5 gives 11."
+              "title": "Check the boundary and the gap",
+              "text": "g(1) = 5. Solving 2x + 1 = 3 would require x = 1, which the first branch excludes. The range is [−3, 3) ∪ {5}."
             }
           ],
-          "visual": {
-            "kind": "table",
-            "headers": [
-              "x",
-              "g(x)"
-            ],
-            "rows": [
-              [
-                "1",
-                "2"
-              ],
-              [
-                "5",
-                "11"
-              ],
-              [
-                "6",
-                "2"
-              ]
-            ]
-          },
           "type": "choice",
-          "correct": "b",
+          "correct": "a",
           "options": [
             {
               "id": "a",
-              "text": "{1, 5, 11}",
-              "feedback": "Read the g(x) column. A value appearing only in x is an input."
+              "text": "[−3, 3) ∪ {5}"
             },
             {
               "id": "b",
-              "text": "{2, 11}"
+              "text": "[−3, 5]",
+              "feedback": "The function never produces any output from 3 up to, but excluding, 5. Include only values attained by a branch."
             },
             {
               "id": "c",
-              "text": "{1, 5, 6}",
-              "feedback": "Those are the inputs, which give the domain."
+              "text": "[−3, 3] ∪ {5}",
+              "feedback": "The linear branch approaches 3 as x approaches 1 from the left. At x = 1 the constant branch applies, so g(1) = 5."
             },
             {
               "id": "d",
-              "text": "All real numbers between 2 and 11",
-              "feedback": "The table gives all the inputs. There is no output at an intermediate value unless a row lists it."
+              "text": "[−2, 4]",
+              "feedback": "Those are the input limits. The range is the set of outputs."
             }
           ]
         },
@@ -1228,8 +1231,8 @@
           ]
         },
         {
-          "id": "functions-6",
-          "skill": "Compare average rates of change",
+          "id": "functions-6-honors",
+          "skill": "Compare initial values and average rates",
           "sc": [
             "A1.PAFR.4.3"
           ],
@@ -1237,19 +1240,19 @@
             "F-IF.6",
             "F-IF.9"
           ],
-          "prompt": "The table shows f. The other function is g(x) = 2x + 1. Which function has the greater average rate of change from x = 0 to x = 2?",
+          "prompt": "The table shows f, and g(x) = 3x + 2. Which function has the higher starting value at x = 0, and which has the greater average rate of change from x = 0 to x = 2?",
           "steps": [
             {
-              "title": "Use the table for f",
-              "text": "The slope is (11 − 3)/(2 − 0) = 4."
+              "title": "Compare initial values",
+              "text": "The table gives f(0) = 1. The equation gives g(0) = 2, so g starts higher."
             },
             {
-              "title": "Use the equation for g",
-              "text": "Its slope is the coefficient 2. Equivalently, (5 − 1)/2 = 2."
+              "title": "Compute the average rates",
+              "text": "For f the rate is (9 − 1)/(2 − 0) = 4. For g the rate is its constant slope, 3."
             },
             {
-              "title": "Check the comparison",
-              "text": "Over two units of input, f changes by 8 and g changes by 4. f has the greater rate."
+              "title": "Check what happens by x = 2",
+              "text": "f has gained 8 and g has gained 6. That is enough for f to finish one unit higher despite starting one unit lower."
             }
           ],
           "visual": {
@@ -1261,39 +1264,39 @@
             "rows": [
               [
                 "0",
-                "3"
+                "1"
               ],
               [
                 "1",
-                "7"
+                "3"
               ],
               [
                 "2",
-                "11"
+                "9"
               ]
             ]
           },
           "type": "choice",
-          "correct": "b",
+          "correct": "a",
           "options": [
             {
               "id": "a",
-              "text": "g has the greater rate.",
-              "feedback": "Compute the change in output per unit of input for each function. The starting outputs do not determine the rate."
+              "text": "g starts higher, and f has the greater average rate."
             },
             {
               "id": "b",
-              "text": "f has the greater rate."
+              "text": "g starts higher and has the greater average rate.",
+              "feedback": "Starting value and rate are separate comparisons. The table shows f gains 8 over 2 input units."
             },
             {
               "id": "c",
-              "text": "Their rates are equal.",
-              "feedback": "The x intervals are equal, but the output changes are 8 and 4."
+              "text": "f starts higher and has the greater average rate.",
+              "feedback": "At x = 0, f = 1 and g = 2. The equation for g has the greater initial value."
             },
             {
               "id": "d",
-              "text": "There is not enough information.",
-              "feedback": "Both outputs at x = 0 and x = 2 can be found from the two representations."
+              "text": "g starts higher, and both functions have the same average rate.",
+              "feedback": "The two rates are 4 and 3. Use each function’s output change over the same two units."
             }
           ]
         }

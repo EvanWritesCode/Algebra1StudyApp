@@ -1,6 +1,6 @@
-# Algebra 1 Final Practice
+# Algebra 1 Honors Final Practice
 
-Three untimed practice tests with 20 original problems per test. The student can practice in any order, see worked feedback immediately, and review missed questions. First-try scores and the active problem live in browser storage on the device and Site address being used.
+Three untimed practice tests with 20 original problems per test for Wando High School Algebra 1 Honors. Each combines statewide end-of-course review with questions that require mathematical justification, model comparison, and checking constraints. The student can practice in any order, see worked feedback immediately, and review missed questions. First-try scores and the active problem live in browser storage on the device and site address being used.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ From this directory, run `npm run build` and then `npm start` with Node.js 22 or
 1. Copy one of the files in [tests](tests) as a starting point. Give the file and test a unique name and use a new top-level `id`. The [JSON Schema](test.schema.json) documents the supported fields. The `$schema` field in each file enables editor validation.
 2. Add sections with at least three questions each. Keep section IDs unique within a test and question IDs unique across that test. Use `choice` for a single selected answer and `number` for a numeric answer such as `"3/4"` or `"0.75"`. For questions asking for a rounded value, put the rounding instruction in the prompt and store the result at that precision.
 3. Put each question’s supporting standard codes in `sc` and `cc`. Give every distractor or recognized wrong number specific feedback. Use the numeric `pitfall` for other wrong answers. Write the steps in teaching order and end with a check. Use the optional `visual` field for labeled tables or coordinate graphs.
-4. Run `npm run build`. It validates every test and copies the files and generated catalog to `dist/`. Push to `main` to rebuild and publish through GitHub Actions. To change the meaning of an existing question or answer, increment the test’s `revision` to start fresh progress for that test.
+4. Run `npm run build`. It validates every test and copies the files and generated catalog to `dist/`. Push to `main` to rebuild and publish through GitHub Actions. Give individually replaced questions new IDs to retain attempts on unchanged questions. Increase the test’s `revision` when progress for the entire test should start fresh.
 
 ## GitHub Pages settings
 

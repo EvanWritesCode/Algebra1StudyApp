@@ -1,7 +1,7 @@
 {
   "$schema": "../test.schema.json",
   "id": "practice-3",
-  "title": "Practice Test 3",
+  "title": "Honors Practice Test 3",
   "revision": 1,
   "sections": [
     {
@@ -9,8 +9,8 @@
       "title": "Data, measurement & number reasoning",
       "questions": [
         {
-          "id": "data-1",
-          "skill": "Conditional relative frequency",
+          "id": "data-1-honors",
+          "skill": "Compare rates in percentage points",
           "sc": [
             "A1.DPSR.1.1",
             "A1.DPSR.2.1"
@@ -18,19 +18,19 @@
           "cc": [
             "S-ID.5"
           ],
-          "prompt": "What fraction of drama members volunteered? Enter a fraction or decimal.",
+          "prompt": "How many percentage points higher was the volunteer rate among drama members than among the other students? Enter the number of percentage points.",
           "steps": [
             {
-              "title": "Find the group",
-              "text": "The club row contains 9 volunteers and 6 nonvolunteers, so there are 15 members."
+              "title": "Calculate the conditional rates",
+              "text": "Of 15 drama members, 9 volunteered, so their rate was 60%. Of 25 other students, 12 volunteered, so their rate was 48%."
             },
             {
-              "title": "Form the fraction",
-              "text": "Divide the 9 members who volunteered by all 15 members. The fraction is 9/15."
+              "title": "Subtract the rates",
+              "text": "60 − 48 = 12 percentage points."
             },
             {
-              "title": "Check the total",
-              "text": "The volunteer fraction and nonvolunteer fraction add to (9 + 6)/15 = 1."
+              "title": "Check the direction",
+              "text": "Adding 12 percentage points to the other-student rate gives 60%, the drama rate. The drama group had the higher rate despite fewer volunteers."
             }
           ],
           "visual": {
@@ -54,22 +54,22 @@
             ]
           },
           "type": "number",
-          "correct": "9/15",
+          "correct": "12",
           "mistakes": [
             {
-              "value": "9/40",
-              "feedback": "That divides by everyone surveyed. The phrase “of drama members” restricts the denominator to that row."
+              "value": "0.12",
+              "feedback": "0.12 is the difference as a decimal. Multiply it by 100 to express it in percentage points."
             },
             {
-              "value": "6/15",
-              "feedback": "That uses the count of members who did not volunteer. Use the “Volunteered” column."
+              "value": "25",
+              "feedback": "25% is the relative increase from 48% to 60%. A percentage-point difference is the subtraction 60 − 48."
             },
             {
-              "value": "9/21",
-              "feedback": "That uses all volunteers as the denominator. The question starts with club members."
+              "value": "3",
+              "feedback": "Three is the difference in volunteer counts, with more volunteers in the other group. The question compares within-group rates."
             }
           ],
-          "pitfall": "The phrase “of drama members” tells you which group belongs in the denominator."
+          "pitfall": "Divide each volunteer count by its own row total. Then subtract the rates expressed as percentages."
         },
         {
           "id": "data-2",
@@ -150,28 +150,29 @@
           "pitfall": "Use the fitted equation for the prediction. The plotted dots are observations."
         },
         {
-          "id": "data-3",
-          "skill": "Choose a line of fit",
+          "id": "data-3-honors",
+          "skill": "Choose a line and interpret its error",
           "sc": [
             "A1.DPSR.1.2",
             "A1.DPSR.1.3"
           ],
           "cc": [
+            "S-ID.6b",
             "S-ID.6c"
           ],
-          "prompt": "A scatterplot shows approximate values near (0, 3) and (6, 15). Which equation is a sensible line of fit for the data shown?",
+          "prompt": "The scatterplot shows a data set with a roughly linear trend. Choose a sensible fitted line and give the residual, observed minus predicted, for the point (2, 6).",
           "steps": [
             {
-              "title": "Estimate the starting value",
-              "text": "The plot is near y = 3 at x = 0, so use 3 as the intercept."
+              "title": "Estimate the fitted line",
+              "text": "Use (0, 3) and (6, 15) to estimate a slope of 12/6 = 2 and an intercept of 3."
             },
             {
-              "title": "Estimate the slope",
-              "text": "Divide the rise 15 − 3 = 12 by the run 6 − 0 = 6 to get 2."
+              "title": "Compute the residual",
+              "text": "At x = 2 the model predicts 7. The observed y-value is 6, so 6 − 7 = −1."
             },
             {
-              "title": "Check a point",
-              "text": "At x = 4, the line gives 11, close to the observed value 12."
+              "title": "Check the sign and fit",
+              "text": "The negative residual places (2, 6) below the line. The model also passes near the other plotted values."
             }
           ],
           "visual": {
@@ -222,26 +223,26 @@
             "yLabel": "y"
           },
           "type": "choice",
-          "correct": "a",
+          "correct": "b",
           "options": [
             {
               "id": "a",
-              "text": "ŷ = 2x + 3"
+              "text": "ŷ = 2x + 3 and the residual is 1.",
+              "feedback": "The residual is observed minus predicted. The point lies one unit below the fitted value."
             },
             {
               "id": "b",
-              "text": "ŷ = 3x + 2",
-              "feedback": "The two points suggest starting near 3 and rising about 2 per unit of x."
+              "text": "ŷ = 2x + 3 and the residual is −1."
             },
             {
               "id": "c",
-              "text": "ŷ = 12x + 3",
-              "feedback": "12 is the total rise across 6 units. Divide by that run to get the slope."
+              "text": "ŷ = 2x + 6 and the residual is −4.",
+              "feedback": "The residual matches this formula, but its intercept places the line roughly three units above the trend."
             },
             {
               "id": "d",
-              "text": "ŷ = −2x + 3",
-              "feedback": "A negative slope goes down as x increases, while the data trend goes up."
+              "text": "ŷ = 3x + 2 and the residual is −2.",
+              "feedback": "That slope is too steep. The trend rises about 12 units over a run of 6."
             }
           ]
         },
@@ -388,44 +389,55 @@
       "title": "Patterns & algebraic reasoning",
       "questions": [
         {
-          "id": "algebra-1",
-          "skill": "Solve a linear equation",
+          "id": "algebra-1-honors",
+          "skill": "Solve with a parameter and an exception",
           "sc": [
             "A1.PAFR.1.1",
             "A1.PAFR.1.3"
           ],
           "cc": [
             "A-REI.1",
-            "A-REI.3"
+            "A-REI.3",
+            "A-CED.4"
           ],
-          "prompt": "Solve 5(x + 2) = 40.",
+          "prompt": "In k(x − 2) = 3x + 4, k is a real parameter. Which statement describes the solutions for every k?",
           "steps": [
             {
-              "title": "Undo multiplication",
-              "text": "Divide both sides by 5 to get x + 2 = 8. Dividing equal values by the same nonzero number preserves equality."
+              "title": "Collect the x terms",
+              "text": "Expanding and moving terms gives (k − 3)x = 2k + 4. This step preserves the original solutions."
             },
             {
-              "title": "Undo addition",
-              "text": "Subtract 2 from both sides, giving x = 6."
+              "title": "Separate the cases",
+              "text": "When k ≠ 3, divide by k − 3. When k = 3, the equation reduces to 0x = 10, so there is no solution."
             },
             {
-              "title": "Substitute to check",
-              "text": "5(6 + 2) = 5 × 8 = 40."
+              "title": "Check the formula",
+              "text": "With k = 5, it gives x = 7. The original sides are 5(7 − 2) = 25 and 3·7 + 4 = 25."
             }
           ],
-          "type": "number",
-          "correct": "6",
-          "mistakes": [
+          "type": "choice",
+          "correct": "a",
+          "options": [
             {
-              "value": "8",
-              "feedback": "That is the value of x + 2. Subtract 2 from both sides to isolate x."
+              "id": "a",
+              "text": "For k ≠ 3, x = (2k + 4)/(k − 3). For k = 3 there is no solution."
             },
             {
-              "value": "38",
-              "feedback": "The parentheses are multiplied by 5. Divide both sides by 5 before subtracting 2."
+              "id": "b",
+              "text": "For every k, x = (2k + 4)/(k − 3).",
+              "feedback": "The denominator would be zero at k = 3. Check that case in the original equation."
+            },
+            {
+              "id": "c",
+              "text": "For k ≠ 3, x = (2k + 4)/(k − 3). For k = 3 every x is a solution.",
+              "feedback": "At k = 3, the x terms cancel but the constants give −6 = 4, which is false."
+            },
+            {
+              "id": "d",
+              "text": "For k ≠ 3, x = (4 − 2k)/(k − 3). For k = 3 there is no solution.",
+              "feedback": "Expanding gives kx − 2k. Add 2k to both sides to get 2k + 4 on the right."
             }
-          ],
-          "pitfall": "Keep the two sides equal by applying each inverse operation to both sides."
+          ]
         },
         {
           "id": "algebra-2",
@@ -477,8 +489,8 @@
           ]
         },
         {
-          "id": "algebra-3",
-          "skill": "Solve a system by elimination",
+          "id": "algebra-3-honors",
+          "skill": "Classify a system by its parameter",
           "sc": [
             "A1.PAFR.2.9"
           ],
@@ -487,34 +499,38 @@
             "A-REI.5",
             "A-REI.6"
           ],
-          "prompt": "A club packed 23 fiction and nonfiction books. It packed 5 more fiction books than nonfiction books. Let x be the first count and y the second count. What is x?",
+          "prompt": "For which value of k does the system 2x + 3y = 12 and 4x + ky = 24 have infinitely many solutions?",
           "steps": [
             {
-              "title": "Write both equations",
-              "text": "The total gives x + y = 23. The difference gives x − y = 5."
+              "title": "Decide what infinite solutions mean",
+              "text": "Two lines share infinitely many points only when they describe the same line."
             },
             {
-              "title": "Eliminate y",
-              "text": "Add corresponding sides. The y terms cancel, giving 2x = 28 and x = 14."
+              "title": "Match equivalent equations",
+              "text": "Multiply 2x + 3y = 12 by 2 to get 4x + 6y = 24. Compare it with the second equation to see that k = 6."
             },
             {
-              "title": "Check both conditions",
-              "text": "The other count is 9. The two counts sum to 23 and differ by 5."
+              "title": "Check the conclusion",
+              "text": "At k = 6, dividing the second equation by 2 gives the first equation exactly, so every point on either line satisfies both."
             }
           ],
           "type": "number",
-          "correct": "14",
+          "correct": "6",
           "mistakes": [
             {
-              "value": "9",
-              "feedback": "That is the second count. The question asks for the first count, which is larger."
+              "value": "3",
+              "feedback": "The y-coefficient must double too. A multiplier of 2 has to apply to every term and the constant."
             },
             {
-              "value": "28",
-              "feedback": "Adding the equations gives 2x, so divide that result by 2."
+              "value": "0",
+              "feedback": "When k = 0, the second equation fixes x at 6, leaving only one solution of the system."
+            },
+            {
+              "value": "12",
+              "feedback": "The multiplier is 2 because 4 is twice 2 and 24 is twice 12. Apply it to the y-coefficient 3."
             }
           ],
-          "pitfall": "Use both the total and the difference. Adding the two equations cancels y."
+          "pitfall": "Compare the multiplier on the x-component and on the constant. For coincident lines, the y-component must use the same multiplier."
         },
         {
           "id": "algebra-4",
@@ -684,38 +700,38 @@
           ]
         },
         {
-          "id": "algebra-7",
-          "skill": "Read a solution from intersecting graphs",
+          "id": "algebra-7-honors",
+          "skill": "Use two intersections to compare models",
           "sc": [
-            "A1.PAFR.2.7",
             "A1.PAFR.2.8"
           ],
           "cc": [
-            "A-REI.10",
-            "A-REI.11"
+            "A-REI.11",
+            "F-IF.4",
+            "F-LE.3"
           ],
-          "prompt": "The graph shows f(x) = x + 3 and g(x) = 7 − x. At what x-value is f(x) = g(x)?",
+          "prompt": "The graph shows f(x) = 2^x and g(x) = 3x − 1. For which whole-number inputs from 0 through 4 does g(x) reach or exceed f(x)?",
           "steps": [
             {
-              "title": "Find where the graphs meet",
-              "text": "The intersection at (2, 5) belongs to both functions."
+              "title": "Read the equality points",
+              "text": "The graphs meet at (1, 2) and (3, 8), so input values 1 and 3 satisfy the condition."
             },
             {
-              "title": "Read the input",
-              "text": "The first coordinate is x = 2. The second coordinate is their shared output."
+              "title": "Compare between the intersections",
+              "text": "At x = 2 the line gives 5 and the exponential gives 4, so 2 also qualifies."
             },
             {
-              "title": "Check in both rules",
-              "text": "f(2) = 2 + 3 = 5, and g(2) = 7 − 2 = 5."
+              "title": "Check the remaining inputs",
+              "text": "At x = 0, −1 < 1. At x = 4, 11 < 16. The shared and greater outputs occur only at 1, 2, and 3 in the stated domain."
             }
           ],
           "visual": {
             "kind": "graph",
             "bounds": [
               0,
-              6,
-              0,
-              8
+              4,
+              -1,
+              16
             ],
             "series": [
               {
@@ -724,15 +740,135 @@
                 "points": [
                   [
                     0,
-                    3
+                    1
+                  ],
+                  [
+                    0.125,
+                    1.091
+                  ],
+                  [
+                    0.25,
+                    1.189
+                  ],
+                  [
+                    0.375,
+                    1.297
+                  ],
+                  [
+                    0.5,
+                    1.414
+                  ],
+                  [
+                    0.625,
+                    1.542
+                  ],
+                  [
+                    0.75,
+                    1.682
+                  ],
+                  [
+                    0.875,
+                    1.834
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1.125,
+                    2.181
+                  ],
+                  [
+                    1.25,
+                    2.378
+                  ],
+                  [
+                    1.375,
+                    2.594
+                  ],
+                  [
+                    1.5,
+                    2.828
+                  ],
+                  [
+                    1.625,
+                    3.084
+                  ],
+                  [
+                    1.75,
+                    3.364
+                  ],
+                  [
+                    1.875,
+                    3.668
                   ],
                   [
                     2,
-                    5
+                    4
                   ],
                   [
-                    6,
-                    9
+                    2.125,
+                    4.362
+                  ],
+                  [
+                    2.25,
+                    4.757
+                  ],
+                  [
+                    2.375,
+                    5.187
+                  ],
+                  [
+                    2.5,
+                    5.657
+                  ],
+                  [
+                    2.625,
+                    6.169
+                  ],
+                  [
+                    2.75,
+                    6.727
+                  ],
+                  [
+                    2.875,
+                    7.336
+                  ],
+                  [
+                    3,
+                    8
+                  ],
+                  [
+                    3.125,
+                    8.724
+                  ],
+                  [
+                    3.25,
+                    9.514
+                  ],
+                  [
+                    3.375,
+                    10.375
+                  ],
+                  [
+                    3.5,
+                    11.314
+                  ],
+                  [
+                    3.625,
+                    12.338
+                  ],
+                  [
+                    3.75,
+                    13.454
+                  ],
+                  [
+                    3.875,
+                    14.672
+                  ],
+                  [
+                    4,
+                    16
                   ]
                 ]
               },
@@ -742,15 +878,23 @@
                 "points": [
                   [
                     0,
-                    7
+                    -1
+                  ],
+                  [
+                    1,
+                    2
                   ],
                   [
                     2,
                     5
                   ],
                   [
-                    6,
-                    1
+                    3,
+                    8
+                  ],
+                  [
+                    4,
+                    11
                   ]
                 ]
               }
@@ -758,23 +902,33 @@
             "xLabel": "x",
             "yLabel": "y"
           },
-          "type": "number",
-          "correct": "2",
-          "mistakes": [
+          "type": "choice",
+          "correct": "c",
+          "options": [
             {
-              "value": "5",
-              "feedback": "That is the vertical coordinate at the intersection. The question asks for the horizontal coordinate."
+              "id": "a",
+              "text": "x = 1 or 3 only.",
+              "feedback": "At x = 2 the line is above the exponential graph. Reaching or exceeding includes that case."
             },
             {
-              "value": "7",
-              "feedback": "That is the y-intercept of g. Look for the point shared by both lines."
+              "id": "b",
+              "text": "x = 2 only.",
+              "feedback": "The line is higher at x = 2, but the equality points also satisfy reach or exceed."
+            },
+            {
+              "id": "c",
+              "text": "x = 1, 2, or 3."
+            },
+            {
+              "id": "d",
+              "text": "x = 0 or 4 only.",
+              "feedback": "At both of these inputs the exponential output is greater. Compare which graph is on top at each input."
             }
-          ],
-          "pitfall": "A crossing gives equal outputs. Read its horizontal coordinate to solve for x."
+          ]
         },
         {
-          "id": "algebra-8",
-          "skill": "Compare linear and exponential change",
+          "id": "algebra-8-honors",
+          "skill": "Distinguish equal changes from equal models",
           "sc": [
             "A1.PAFR.2.10"
           ],
@@ -782,19 +936,19 @@
             "F-LE.1a",
             "F-LE.3"
           ],
-          "prompt": "Each step advances x by 1. How do the two models in the table change?",
+          "prompt": "A linear decay model L and an exponential decay model E are shown. Which statement correctly compares their changes on the interval from x = 1 to x = 2?",
           "steps": [
             {
-              "title": "Check the differences for L",
-              "text": "15 − 9 = 6, and 21 − 15 = 6."
+              "title": "Compute the changes on the specified interval",
+              "text": "L changes by 45 − 63 = −18, and E changes by 9 − 27 = −18."
             },
             {
-              "title": "Check the ratios for E",
-              "text": "27 ÷ 9 = 3, and 81 ÷ 27 = 3."
+              "title": "Check how each model continues",
+              "text": "The L column subtracts 18 each time. The E column multiplies by 1/3, so its differences vary."
             },
             {
-              "title": "Check the next step",
-              "text": "At x = 3, L would be 27 and E would be 243."
+              "title": "Compare another interval",
+              "text": "From x = 0 to x = 1, L drops by 18 but E drops by 54. Agreement at one interval does not make the models equivalent."
             }
           ],
           "visual": {
@@ -807,42 +961,47 @@
             "rows": [
               [
                 "0",
-                "9",
-                "9"
+                "81",
+                "81"
               ],
               [
                 "1",
-                "15",
+                "63",
                 "27"
               ],
               [
                 "2",
-                "21",
-                "81"
+                "45",
+                "9"
+              ],
+              [
+                "3",
+                "27",
+                "3"
               ]
             ]
           },
           "type": "choice",
-          "correct": "b",
+          "correct": "d",
           "options": [
             {
               "id": "a",
-              "text": "Both models add 6 at each step.",
-              "feedback": "E has increasing differences. Check whether its consecutive values have a constant ratio."
+              "text": "E decreases by more on this interval because exponential change is always faster.",
+              "feedback": "Compare the changes on the given interval. Greater change on an earlier interval does not guarantee a greater change here."
             },
             {
               "id": "b",
-              "text": "L adds 6 and E multiplies by 3 at each step."
+              "text": "L decreases by more on this interval because L(2) is larger than E(2).",
+              "feedback": "The ending values are different. The change is each model’s ending value minus its own starting value."
             },
             {
               "id": "c",
-              "text": "L multiplies by 3 and E adds 6 at each step.",
-              "feedback": "L has constant differences and E has a constant ratio. The rules are reversed here."
+              "text": "Both decrease by 18 on this interval, so both models are linear.",
+              "feedback": "The changes agree on this interval. Check the differences and ratios over other intervals before classifying."
             },
             {
               "id": "d",
-              "text": "Both models multiply by 3 at each step.",
-              "feedback": "The ratios between successive L values change. Its differences stay at 6."
+              "text": "Both decrease by 18 on this interval, though L has a constant difference and E has a constant ratio."
             }
           ]
         }
@@ -896,72 +1055,52 @@
           "pitfall": "The input goes in place of x. Evaluate the entire rule to find the output."
         },
         {
-          "id": "functions-2",
-          "skill": "Find the range of a function",
+          "id": "functions-2-honors",
+          "skill": "Combine overlapping output intervals",
           "sc": [
             "A1.PAFR.3.2"
           ],
           "cc": [
             "F-IF.1",
-            "F-IF.5"
+            "F-IF.5",
+            "F-IF.7b"
           ],
-          "prompt": "The table lists every input of g. What is the range of g?",
+          "prompt": "For −2 ≤ x < 1, g(x) = x + 2. For 1 ≤ x ≤ 4, g(x) = 4 − x. What is the range of g over the combined domain?",
           "steps": [
             {
-              "title": "Find the output column",
-              "text": "The g(x) column contains 3, 14, and 3."
+              "title": "Find the first output interval",
+              "text": "The first rule starts at 0 and approaches 3 from below, giving [0, 3)."
             },
             {
-              "title": "List distinct outputs",
-              "text": "A set lists a repeated value once, so the range is {3, 14}."
+              "title": "Find the second output interval",
+              "text": "On the closed interval from x = 1 to x = 4, the second rule decreases from 3 to 0 and attains both endpoints."
             },
             {
-              "title": "Check each member",
-              "text": "Inputs 1 and 8 give 3. Input 7 gives 14."
+              "title": "Combine and check",
+              "text": "The second interval [0, 3] contains the first, so the combined range is [0, 3]. In particular, x = 1 supplies the endpoint 3."
             }
           ],
-          "visual": {
-            "kind": "table",
-            "headers": [
-              "x",
-              "g(x)"
-            ],
-            "rows": [
-              [
-                "1",
-                "3"
-              ],
-              [
-                "7",
-                "14"
-              ],
-              [
-                "8",
-                "3"
-              ]
-            ]
-          },
           "type": "choice",
-          "correct": "d",
+          "correct": "c",
           "options": [
             {
               "id": "a",
-              "text": "{1, 7, 14}",
-              "feedback": "Read the g(x) column. A value appearing only in x is an input."
+              "text": "[0, 3)",
+              "feedback": "The first branch excludes 3, but at x = 1 the second branch produces 3."
             },
             {
               "id": "b",
-              "text": "{1, 7, 8}",
-              "feedback": "Those are the inputs, which give the domain."
+              "text": "(0, 3]",
+              "feedback": "Both x = −2 and x = 4 are included, and both produce 0."
             },
             {
               "id": "c",
-              "text": "All real numbers between 3 and 14",
-              "feedback": "The table gives all the inputs. There is no output at an intermediate value unless a row lists it."
+              "text": "[0, 3]"
             },
             {
               "id": "d",
-              "text": "{3, 14}"
+              "text": "[−2, 4]",
+              "feedback": "That is the input domain. Find the outputs of the two rules to get the range."
             }
           ]
         },
@@ -1257,8 +1396,8 @@
           ]
         },
         {
-          "id": "functions-6",
-          "skill": "Compare average rates of change",
+          "id": "functions-6-honors",
+          "skill": "Separate signed rate from magnitude",
           "sc": [
             "A1.PAFR.4.3"
           ],
@@ -1266,19 +1405,19 @@
             "F-IF.6",
             "F-IF.9"
           ],
-          "prompt": "The table shows f. The other function is g(x) = 1x + 2. Which function has the greater average rate of change from x = 0 to x = 2?",
+          "prompt": "The table shows f. The other function is g(x) = 16·(1/2)^x. From x = 0 to x = 2, which has the greater signed average rate, and which has the greater magnitude of total output change?",
           "steps": [
             {
-              "title": "Use the table for f",
-              "text": "The slope is (10 − 4)/(2 − 0) = 3."
+              "title": "Calculate f’s change and rate",
+              "text": "From the table, f changes by 12 − 8 = 4. Over two units its average rate is 2."
             },
             {
-              "title": "Use the equation for g",
-              "text": "Its slope is the coefficient 1. Equivalently, (4 − 2)/2 = 1."
+              "title": "Calculate g’s change and rate",
+              "text": "g(0) = 16 and g(2) = 4. Its change is −12 and its average rate is −6."
             },
             {
-              "title": "Check the comparison",
-              "text": "Over two units of input, f changes by 6 and g changes by 2. f has the greater rate."
+              "title": "Compare the two measures",
+              "text": "The number 2 is greater than −6, while the magnitude 12 is greater than 4. Therefore f has the larger signed rate and g the larger magnitude."
             }
           ],
           "visual": {
@@ -1290,39 +1429,39 @@
             "rows": [
               [
                 "0",
-                "4"
+                "8"
               ],
               [
                 "1",
-                "7"
+                "10"
               ],
               [
                 "2",
-                "10"
+                "12"
               ]
             ]
           },
           "type": "choice",
-          "correct": "d",
+          "correct": "c",
           "options": [
             {
               "id": "a",
-              "text": "g has the greater rate.",
-              "feedback": "Compute the change in output per unit of input for each function. The starting outputs do not determine the rate."
+              "text": "g is greater on both measures because it changes faster.",
+              "feedback": "g changes faster in magnitude but decreases, so its average rate is negative."
             },
             {
               "id": "b",
-              "text": "Their rates are equal.",
-              "feedback": "The x intervals are equal, but the output changes are 6 and 2."
+              "text": "f is greater on both measures because it is increasing.",
+              "feedback": "A positive change may have smaller magnitude than a negative one. Compare |4| with |−12|."
             },
             {
               "id": "c",
-              "text": "There is not enough information.",
-              "feedback": "Both outputs at x = 0 and x = 2 can be found from the two representations."
+              "text": "f has the greater signed average rate, and g has the greater magnitude of change."
             },
             {
               "id": "d",
-              "text": "f has the greater rate."
+              "text": "g has the greater signed average rate, and f has the greater magnitude of change.",
+              "feedback": "The signed rates are 2 and −6. The magnitudes of their total changes are 4 and 12."
             }
           ]
         }

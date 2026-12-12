@@ -1,7 +1,7 @@
 {
   "$schema": "../test.schema.json",
   "id": "practice-2",
-  "title": "Practice Test 2",
+  "title": "Honors Practice Test 2",
   "revision": 1,
   "sections": [
     {
@@ -9,8 +9,8 @@
       "title": "Data, measurement & number reasoning",
       "questions": [
         {
-          "id": "data-1",
-          "skill": "Conditional relative frequency",
+          "id": "data-1-honors",
+          "skill": "Distinguish counts from rates",
           "sc": [
             "A1.DPSR.1.1",
             "A1.DPSR.2.1"
@@ -18,19 +18,19 @@
           "cc": [
             "S-ID.5"
           ],
-          "prompt": "What fraction of art members volunteered? Enter a fraction or decimal.",
+          "prompt": "A student argues art members were more likely to volunteer because 15 art members volunteered and only 9 other students did. Which conclusion does the table support?",
           "steps": [
             {
-              "title": "Find the group",
-              "text": "The club row contains 15 volunteers and 10 nonvolunteers, so there are 25 members."
+              "title": "Find the denominators",
+              "text": "There were 25 art members and 15 other students."
             },
             {
-              "title": "Form the fraction",
-              "text": "Divide the 15 members who volunteered by all 25 members. The fraction is 15/25."
+              "title": "Calculate both rates",
+              "text": "The art rate is 15/25 = 3/5. The other rate is 9/15 = 3/5."
             },
             {
-              "title": "Check the total",
-              "text": "The volunteer fraction and nonvolunteer fraction add to (15 + 10)/25 = 1."
+              "title": "Check the claim",
+              "text": "Both groups are 60% volunteers even though the art group has more volunteers. The raw counts answer a different question."
             }
           ],
           "visual": {
@@ -53,23 +53,29 @@
               ]
             ]
           },
-          "type": "number",
-          "correct": "15/25",
-          "mistakes": [
+          "type": "choice",
+          "correct": "c",
+          "options": [
             {
-              "value": "15/40",
-              "feedback": "That divides by everyone surveyed. The phrase “of art members” restricts the denominator to that row."
+              "id": "a",
+              "text": "Art members had a higher volunteer rate because 15 is greater than 9.",
+              "feedback": "The art group is larger. Divide by the total in each group before comparing."
             },
             {
-              "value": "10/25",
-              "feedback": "That uses the count of members who did not volunteer. Use the “Volunteered” column."
+              "id": "b",
+              "text": "Other students had a higher volunteer rate because their group is smaller.",
+              "feedback": "A smaller denominator alone does not determine the rate. Their volunteer count is smaller too."
             },
             {
-              "value": "15/24",
-              "feedback": "That uses all volunteers as the denominator. The question starts with club members."
+              "id": "c",
+              "text": "Both groups had a 60% volunteer rate."
+            },
+            {
+              "id": "d",
+              "text": "The rates were 37.5% for art members and 22.5% for other students.",
+              "feedback": "Those percentages divide each count by all 40 students. Compare the share of volunteers within each group."
             }
-          ],
-          "pitfall": "The phrase “of art members” tells you which group belongs in the denominator."
+          ]
         },
         {
           "id": "data-2",
@@ -150,50 +156,50 @@
           "pitfall": "Use the fitted equation for the prediction. The plotted dots are observations."
         },
         {
-          "id": "data-3",
-          "skill": "Interpret a fitted slope",
+          "id": "data-3-honors",
+          "skill": "Interpret a rate and a prediction",
           "sc": [
             "A1.DPSR.2.2"
           ],
           "cc": [
             "S-ID.7"
           ],
-          "prompt": "A fitted line predicts the height in centimeters of a plant after d days: h = 1.8d + 12. What does 1.8 represent?",
+          "prompt": "A fitted model predicts plant height in centimeters on day d as h(d) = 1.8d + 12. Which pair gives the predicted change from day 2 to day 7 and the predicted height on day 7?",
           "steps": [
             {
-              "title": "Identify the units",
-              "text": "Height is in centimeters and time is in days, so slope is centimeters per day."
+              "title": "Interpret the slope",
+              "text": "The model adds 1.8 cm per day. From day 2 to day 7, five days pass, so the change is 1.8 × 5 = 9 cm."
             },
             {
-              "title": "Read the coefficient",
-              "text": "An increase of 1 in d increases 1.8d by 1.8 while the constant stays fixed."
+              "title": "Use the initial height",
+              "text": "At day 7 the model gives 1.8 × 7 + 12 = 24.6 cm."
             },
             {
-              "title": "Check two predictions",
-              "text": "At day 1, h = 13.8. At day 2, h = 15.6. The increase is 1.8 cm."
+              "title": "Check by subtraction",
+              "text": "The day 2 prediction is 15.6 cm. The difference between 24.6 and 15.6 is 9 cm."
             }
           ],
           "type": "choice",
-          "correct": "d",
+          "correct": "a",
           "options": [
             {
               "id": "a",
-              "text": "The plant starts at 1.8 cm.",
-              "feedback": "The starting prediction is h at d = 0, which is 12 cm."
+              "text": "An increase of 9 cm and a height of 24.6 cm."
             },
             {
               "id": "b",
-              "text": "The predicted height increases by 12 cm per day.",
-              "feedback": "The constant 12 is the starting height. The coefficient of d is the daily change."
+              "text": "An increase of 12.6 cm and a height of 24.6 cm.",
+              "feedback": "12.6 cm is the increase from day 0 to day 7. Use the five-day interval from day 2 to day 7."
             },
             {
               "id": "c",
-              "text": "It takes 1.8 days to grow 1 cm.",
-              "feedback": "That reverses the units. Here the change is measured in centimeters per day."
+              "text": "An increase of 9 cm and a height of 12.6 cm.",
+              "feedback": "12.6 cm measures growth since day 0. Include the initial height of 12 cm for the height on day 7."
             },
             {
               "id": "d",
-              "text": "The predicted height increases by 1.8 cm per day."
+              "text": "An increase of 21 cm and a height of 24.6 cm.",
+              "feedback": "The intercept belongs in an absolute height. It cancels when subtracting two heights."
             }
           ]
         },
@@ -340,44 +346,43 @@
       "title": "Patterns & algebraic reasoning",
       "questions": [
         {
-          "id": "algebra-1",
-          "skill": "Solve a linear equation",
+          "id": "algebra-1-honors",
+          "skill": "Solve an equation with equivalent bases",
           "sc": [
             "A1.PAFR.1.1",
             "A1.PAFR.1.3"
           ],
           "cc": [
-            "A-REI.1",
-            "A-REI.3"
+            "A-REI.1"
           ],
-          "prompt": "Solve 4(x + 3) = 32.",
+          "prompt": "Solve 4^(x + 1) = 8^(x − 1).",
           "steps": [
             {
-              "title": "Undo multiplication",
-              "text": "Divide both sides by 4 to get x + 3 = 8. Dividing equal values by the same nonzero number preserves equality."
+              "title": "Use one base",
+              "text": "Write 4 = 2² and 8 = 2³. The two expressions become 2^[2(x + 1)] and 2^[3(x − 1)]."
             },
             {
-              "title": "Undo addition",
-              "text": "Subtract 3 from both sides, giving x = 5."
+              "title": "Equate the exponents",
+              "text": "A power of 2 is strictly increasing, so matching powers require matching exponents. Solve 2x + 2 = 3x − 3 to get x = 5."
             },
             {
-              "title": "Substitute to check",
-              "text": "4(5 + 3) = 4 × 8 = 32."
+              "title": "Check the original equation",
+              "text": "At x = 5 each side is 2¹² because 4⁶ = 8⁴."
             }
           ],
           "type": "number",
           "correct": "5",
           "mistakes": [
             {
-              "value": "8",
-              "feedback": "That is the value of x + 3. Subtract 3 from both sides to isolate x."
+              "value": "-5",
+              "feedback": "After converting to base 2, 2x + 2 = 3x − 3. Adding 3 and subtracting 2x gives 5 = x."
             },
             {
-              "value": "29",
-              "feedback": "The parentheses are multiplied by 4. Divide both sides by 4 before subtracting 3."
+              "value": "1",
+              "feedback": "At x = 1 the right exponent is zero, so the right side equals 1. The left side equals 16."
             }
           ],
-          "pitfall": "Keep the two sides equal by applying each inverse operation to both sides."
+          "pitfall": "Equal powers can be compared by exponents once both expressions use the same base."
         },
         {
           "id": "algebra-2",
@@ -428,8 +433,8 @@
           ]
         },
         {
-          "id": "algebra-3",
-          "skill": "Solve a system by elimination",
+          "id": "algebra-3-honors",
+          "skill": "Check whether a system has a feasible solution",
           "sc": [
             "A1.PAFR.2.9"
           ],
@@ -438,34 +443,44 @@
             "A-REI.5",
             "A-REI.6"
           ],
-          "prompt": "A school play sold 26 adult and student tickets in its first hour. It sold 6 more adult tickets than student tickets. Let x be the first count and y the second count. What is x?",
+          "prompt": "A show sold 26 tickets. Adult tickets cost $8 and student tickets cost $5. The cash report shows $150 in ticket sales. Which conclusion follows if all tickets were sold at these prices?",
           "steps": [
             {
-              "title": "Write both equations",
-              "text": "The total gives x + y = 26. The difference gives x − y = 6."
+              "title": "Write the model",
+              "text": "For adult count a and student count s, a + s = 26 and 8a + 5s = 150."
             },
             {
-              "title": "Eliminate y",
-              "text": "Add corresponding sides. The y terms cancel, giving 2x = 32 and x = 16."
+              "title": "Solve using elimination",
+              "text": "Subtract 5(a + s) = 130 from the revenue equation to get 3a = 20, or a = 20/3."
             },
             {
-              "title": "Check both conditions",
-              "text": "The other count is 10. The two counts sum to 26 and differ by 6."
+              "title": "Check the constraint",
+              "text": "Ticket counts must be integers. Six adult tickets give $148, and seven give $151. Each replacement increments the revenue by $3, so the report cannot be $150."
             }
           ],
-          "type": "number",
-          "correct": "16",
-          "mistakes": [
+          "type": "choice",
+          "correct": "b",
+          "options": [
             {
-              "value": "10",
-              "feedback": "That is the second count. The question asks for the first count, which is larger."
+              "id": "a",
+              "text": "The report is possible with 6 adult tickets and 20 student tickets.",
+              "feedback": "These counts produce $148, not $150. Rounding a solution would change the revenue."
             },
             {
-              "value": "32",
-              "feedback": "Adding the equations gives 2x, so divide that result by 2."
+              "id": "b",
+              "text": "The report is inconsistent because it would require 20/3 adult tickets."
+            },
+            {
+              "id": "c",
+              "text": "The report is possible with 7 adult tickets and 19 student tickets.",
+              "feedback": "These counts produce $151. A whole number that is close does not satisfy both constraints."
+            },
+            {
+              "id": "d",
+              "text": "The report is inconsistent because even 26 student tickets would cost more than $150.",
+              "feedback": "26 student tickets would cost $130. The inconsistency comes from whole-ticket counts, not the minimum price."
             }
-          ],
-          "pitfall": "Use both the total and the difference. Adding the two equations cancels y."
+          ]
         },
         {
           "id": "algebra-4",
@@ -615,38 +630,37 @@
           ]
         },
         {
-          "id": "algebra-7",
-          "skill": "Read a solution from intersecting graphs",
+          "id": "algebra-7-honors",
+          "skill": "Compare a quadratic with a constant",
           "sc": [
-            "A1.PAFR.2.7",
             "A1.PAFR.2.8"
           ],
           "cc": [
-            "A-REI.10",
-            "A-REI.11"
+            "A-REI.11",
+            "F-IF.4"
           ],
-          "prompt": "The graph shows f(x) = x + 1 and g(x) = 9 − x. At what x-value is f(x) = g(x)?",
+          "prompt": "The graph shows f(x) = (x − 4)² and g(x) = 4 on 0 ≤ x ≤ 8. Which x-values satisfy f(x) < g(x)?",
           "steps": [
             {
-              "title": "Find where the graphs meet",
-              "text": "The intersection at (4, 5) belongs to both functions."
+              "title": "Find the intersections",
+              "text": "The graph crosses the horizontal line at x = 2 and x = 6. Algebraically, (x − 4)² = 4 gives x − 4 = ±2."
             },
             {
-              "title": "Read the input",
-              "text": "The first coordinate is x = 4. The second coordinate is their shared output."
+              "title": "Identify the side",
+              "text": "Between the crossings the parabola lies below the horizontal line. At each crossing f(x) = g(x), so exclude the endpoints."
             },
             {
-              "title": "Check in both rules",
-              "text": "f(4) = 4 + 1 = 5, and g(4) = 9 − 4 = 5."
+              "title": "Check representative inputs",
+              "text": "At x = 4, f(x) = 0 < 4. At x = 1, f(x) = 9 > 4."
             }
           ],
           "visual": {
             "kind": "graph",
             "bounds": [
               0,
-              6,
+              8,
               0,
-              10
+              16
             ],
             "series": [
               {
@@ -655,15 +669,135 @@
                 "points": [
                   [
                     0,
+                    16
+                  ],
+                  [
+                    0.25,
+                    14.0625
+                  ],
+                  [
+                    0.5,
+                    12.25
+                  ],
+                  [
+                    0.75,
+                    10.5625
+                  ],
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    1.25,
+                    7.5625
+                  ],
+                  [
+                    1.5,
+                    6.25
+                  ],
+                  [
+                    1.75,
+                    5.0625
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2.25,
+                    3.0625
+                  ],
+                  [
+                    2.5,
+                    2.25
+                  ],
+                  [
+                    2.75,
+                    1.5625
+                  ],
+                  [
+                    3,
                     1
                   ],
                   [
+                    3.25,
+                    0.5625
+                  ],
+                  [
+                    3.5,
+                    0.25
+                  ],
+                  [
+                    3.75,
+                    0.0625
+                  ],
+                  [
                     4,
-                    5
+                    0
+                  ],
+                  [
+                    4.25,
+                    0.0625
+                  ],
+                  [
+                    4.5,
+                    0.25
+                  ],
+                  [
+                    4.75,
+                    0.5625
+                  ],
+                  [
+                    5,
+                    1
+                  ],
+                  [
+                    5.25,
+                    1.5625
+                  ],
+                  [
+                    5.5,
+                    2.25
+                  ],
+                  [
+                    5.75,
+                    3.0625
                   ],
                   [
                     6,
-                    7
+                    4
+                  ],
+                  [
+                    6.25,
+                    5.0625
+                  ],
+                  [
+                    6.5,
+                    6.25
+                  ],
+                  [
+                    6.75,
+                    7.5625
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    7.25,
+                    10.5625
+                  ],
+                  [
+                    7.5,
+                    12.25
+                  ],
+                  [
+                    7.75,
+                    14.0625
+                  ],
+                  [
+                    8,
+                    16
                   ]
                 ]
               },
@@ -673,15 +807,19 @@
                 "points": [
                   [
                     0,
-                    9
+                    4
                   ],
                   [
-                    4,
-                    5
+                    2,
+                    4
                   ],
                   [
                     6,
-                    3
+                    4
+                  ],
+                  [
+                    8,
+                    4
                   ]
                 ]
               }
@@ -689,23 +827,33 @@
             "xLabel": "x",
             "yLabel": "y"
           },
-          "type": "number",
-          "correct": "4",
-          "mistakes": [
+          "type": "choice",
+          "correct": "b",
+          "options": [
             {
-              "value": "5",
-              "feedback": "That is the vertical coordinate at the intersection. The question asks for the horizontal coordinate."
+              "id": "a",
+              "text": "2 ≤ x ≤ 6.",
+              "feedback": "The boundary points give equal outputs. A strict inequality excludes them."
             },
             {
-              "value": "9",
-              "feedback": "That is the y-intercept of g. Look for the point shared by both lines."
+              "id": "b",
+              "text": "2 < x < 6."
+            },
+            {
+              "id": "c",
+              "text": "0 ≤ x < 2 or 6 < x ≤ 8.",
+              "feedback": "Outside the crossings, the parabola is above the horizontal line. The question asks where it is below."
+            },
+            {
+              "id": "d",
+              "text": "x = 2 or x = 6.",
+              "feedback": "These are the equality points. For a strict inequality, use them to locate the interval where f is lower."
             }
-          ],
-          "pitfall": "A crossing gives equal outputs. Read its horizontal coordinate to solve for x."
+          ]
         },
         {
-          "id": "algebra-8",
-          "skill": "Compare linear and exponential change",
+          "id": "algebra-8-honors",
+          "skill": "Compare threshold crossings for two models",
           "sc": [
             "A1.PAFR.2.10"
           ],
@@ -713,19 +861,19 @@
             "F-LE.1a",
             "F-LE.3"
           ],
-          "prompt": "Each step advances x by 1. How do the two models in the table change?",
+          "prompt": "The table begins with two models that keep their stated patterns: L adds the same amount each step, and E multiplies by the same factor. At what first whole-number input does each model reach at least 15?",
           "steps": [
             {
-              "title": "Check the differences for L",
-              "text": "9 − 6 = 3, and 12 − 9 = 3."
+              "title": "Identify the patterns",
+              "text": "The L values gain 3 each step, while E doubles each step."
             },
             {
-              "title": "Check the ratios for E",
-              "text": "12 ÷ 6 = 2, and 24 ÷ 12 = 2."
+              "title": "Find the first qualifying values",
+              "text": "L first reaches 15 at x = 3. E first exceeds 15 at x = 2, when it reaches 24."
             },
             {
-              "title": "Check the next step",
-              "text": "At x = 3, L would be 15 and E would be 48."
+              "title": "Check the previous values",
+              "text": "L(2) = 12 and E(1) = 12. Those smaller values confirm both thresholds occur at the stated first inputs."
             }
           ],
           "visual": {
@@ -754,26 +902,26 @@
             ]
           },
           "type": "choice",
-          "correct": "a",
+          "correct": "c",
           "options": [
             {
               "id": "a",
-              "text": "L adds 3 and E multiplies by 2 at each step."
+              "text": "L first reaches it at x = 2. E first reaches it at x = 1.",
+              "feedback": "At those inputs both outputs are 12, below the target."
             },
             {
               "id": "b",
-              "text": "Both models add 3 at each step.",
-              "feedback": "E has increasing differences. Check whether its consecutive values have a constant ratio."
+              "text": "L first reaches it at x = 4. E first reaches it at x = 2.",
+              "feedback": "At least 15 includes equality. L reaches exactly 15 at x = 3."
             },
             {
               "id": "c",
-              "text": "L multiplies by 2 and E adds 3 at each step.",
-              "feedback": "L has constant differences and E has a constant ratio. The rules are reversed here."
+              "text": "L first reaches it at x = 3. E first reaches it at x = 2."
             },
             {
               "id": "d",
-              "text": "Both models multiply by 2 at each step.",
-              "feedback": "The ratios between successive L values change. Its differences stay at 3."
+              "text": "Both models first reach the target at x = 2.",
+              "feedback": "At x = 2 E is 24 but L is 12. Track each model independently."
             }
           ]
         }
@@ -827,72 +975,73 @@
           "pitfall": "The input goes in place of x. Evaluate the entire rule to find the output."
         },
         {
-          "id": "functions-2",
-          "skill": "Find the range of a function",
+          "id": "functions-2-honors",
+          "skill": "Interpret a step function’s boundaries",
           "sc": [
             "A1.PAFR.3.2"
           ],
           "cc": [
             "F-IF.1",
-            "F-IF.5"
+            "F-IF.5",
+            "F-IF.7b"
           ],
-          "prompt": "The table lists every input of g. What is the range of g?",
+          "prompt": "The table defines a parcel’s shipping price C by its weight w in kilograms. Which statement gives the range of C and the price of a parcel weighing exactly 5 kg?",
           "steps": [
             {
-              "title": "Find the output column",
-              "text": "The g(x) column contains 1, 10, and 1."
+              "title": "Read the output values",
+              "text": "The charge takes only the three values 3, 5, and 7 dollars."
             },
             {
-              "title": "List distinct outputs",
-              "text": "A set lists a repeated value once, so the range is {1, 10}."
+              "title": "Choose the right interval",
+              "text": "The first interval includes w = 5 because its upper boundary uses ≤. Its charge is $3."
             },
             {
-              "title": "Check each member",
-              "text": "Inputs 1 and 5 give 1. Input 4 gives 10."
+              "title": "Check just above the boundary",
+              "text": "For example, 5.1 kg costs $5, which confirms the price changes only after passing the boundary."
             }
           ],
           "visual": {
             "kind": "table",
             "headers": [
-              "x",
-              "g(x)"
+              "Weight w (kg)",
+              "Charge C(w) ($)"
             ],
             "rows": [
               [
-                "1",
-                "1"
+                "0 < w ≤ 5",
+                "3"
               ],
               [
-                "4",
-                "10"
+                "5 < w ≤ 10",
+                "5"
               ],
               [
-                "5",
-                "1"
+                "10 < w ≤ 15",
+                "7"
               ]
             ]
           },
           "type": "choice",
-          "correct": "c",
+          "correct": "b",
           "options": [
             {
               "id": "a",
-              "text": "{1, 4, 10}",
-              "feedback": "Read the g(x) column. A value appearing only in x is an input."
+              "text": "Range [3, 7]. A 5 kg parcel costs $3.",
+              "feedback": "The price stays constant on each weight interval. Only the three listed prices occur."
             },
             {
               "id": "b",
-              "text": "{1, 4, 5}",
-              "feedback": "Those are the inputs, which give the domain."
+              "text": "Range {3, 5, 7}. A 5 kg parcel costs $3."
             },
             {
               "id": "c",
-              "text": "{1, 10}"
+              "text": "Range {3, 5, 7}. A 5 kg parcel costs $5.",
+              "feedback": "The second weight interval starts strictly above 5. Exactly 5 belongs to the first interval."
             },
             {
               "id": "d",
-              "text": "All real numbers between 1 and 10",
-              "feedback": "The table gives all the inputs. There is no output at an intermediate value unless a row lists it."
+              "text": "Range (0, 15]. A 5 kg parcel costs $3.",
+              "feedback": "That interval is the domain of allowed weights. The range is the set of possible charges."
             }
           ]
         },
@@ -1180,8 +1329,8 @@
           ]
         },
         {
-          "id": "functions-6",
-          "skill": "Compare average rates of change",
+          "id": "functions-6-honors",
+          "skill": "Compare vertices and average rates",
           "sc": [
             "A1.PAFR.4.3"
           ],
@@ -1189,19 +1338,19 @@
             "F-IF.6",
             "F-IF.9"
           ],
-          "prompt": "The table shows f. The other function is g(x) = 5x + 4. Which function has the greater average rate of change from x = 0 to x = 2?",
+          "prompt": "The table lists the vertex of quadratic f and points on either side. The other function is g(x) = (x − 2)². Which function has the lower minimum, and which has the greater average rate of change from x = 1 to x = 3?",
           "steps": [
             {
-              "title": "Use the table for f",
-              "text": "The slope is (5 − 1)/(2 − 0) = 2."
+              "title": "Compare the vertex heights",
+              "text": "The minimum of f is 1 at x = 1. The minimum of g is 0 at x = 2."
             },
             {
-              "title": "Use the equation for g",
-              "text": "Its slope is the coefficient 5. Equivalently, (14 − 4)/2 = 5."
+              "title": "Compare average rates",
+              "text": "For f, (5 − 1)/(3 − 1) = 2. For g, g(1) = g(3) = 1, so the average rate is 0."
             },
             {
-              "title": "Check the comparison",
-              "text": "Over two units of input, g changes by 10 and f changes by 4. g has the greater rate."
+              "title": "Check with symmetry",
+              "text": "The two endpoints for g are equally far from its vertex, explaining why the net change is zero."
             }
           ],
           "visual": {
@@ -1212,40 +1361,48 @@
             ],
             "rows": [
               [
+                "−1",
+                "5"
+              ],
+              [
                 "0",
-                "1"
+                "2"
               ],
               [
                 "1",
-                "3"
+                "1"
               ],
               [
                 "2",
+                "2"
+              ],
+              [
+                "3",
                 "5"
               ]
             ]
           },
           "type": "choice",
-          "correct": "c",
+          "correct": "b",
           "options": [
             {
               "id": "a",
-              "text": "f has the greater rate.",
-              "feedback": "Compute the change in output per unit of input for each function. The starting outputs do not determine the rate."
+              "text": "f has the lower minimum and the greater average rate.",
+              "feedback": "The minimum of f is 1. The square in g can reach 0, so g has the lower minimum."
             },
             {
               "id": "b",
-              "text": "Their rates are equal.",
-              "feedback": "The x intervals are equal, but the output changes are 4 and 10."
+              "text": "g has the lower minimum, and f has the greater average rate."
             },
             {
               "id": "c",
-              "text": "g has the greater rate."
+              "text": "g has the lower minimum and the greater average rate.",
+              "feedback": "g starts and ends the interval at the same height, giving it an average rate of 0."
             },
             {
               "id": "d",
-              "text": "There is not enough information.",
-              "feedback": "Both outputs at x = 0 and x = 2 can be found from the two representations."
+              "text": "Both minima and average rates are equal.",
+              "feedback": "The vertex heights are 1 and 0, and the changes over the interval are 4 and 0."
             }
           ]
         }
