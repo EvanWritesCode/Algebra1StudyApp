@@ -1,0 +1,1303 @@
+{
+  "$schema": "../test.schema.json",
+  "id": "practice-1",
+  "title": "Practice Test 1",
+  "revision": 1,
+  "sections": [
+    {
+      "id": "data",
+      "title": "Data, measurement & number reasoning",
+      "questions": [
+        {
+          "id": "data-1",
+          "skill": "Conditional relative frequency",
+          "sc": [
+            "A1.DPSR.1.1",
+            "A1.DPSR.2.1"
+          ],
+          "cc": [
+            "S-ID.5"
+          ],
+          "prompt": "What fraction of robotics members volunteered? Enter a fraction or decimal.",
+          "steps": [
+            {
+              "title": "Find the group",
+              "text": "The club row contains 12 volunteers and 8 nonvolunteers, so there are 20 members."
+            },
+            {
+              "title": "Form the fraction",
+              "text": "Divide the 12 members who volunteered by all 20 members. The fraction is 12/20."
+            },
+            {
+              "title": "Check the total",
+              "text": "The volunteer fraction and nonvolunteer fraction add to (12 + 8)/20 = 1."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "Group",
+              "Volunteered",
+              "Did not volunteer"
+            ],
+            "rows": [
+              [
+                "robotics",
+                "12",
+                "8"
+              ],
+              [
+                "Other students",
+                "6",
+                "14"
+              ]
+            ]
+          },
+          "type": "number",
+          "correct": "12/20",
+          "mistakes": [
+            {
+              "value": "12/40",
+              "feedback": "That divides by everyone surveyed. The phrase “of robotics members” restricts the denominator to that row."
+            },
+            {
+              "value": "8/20",
+              "feedback": "That uses the count of members who did not volunteer. Use the “Volunteered” column."
+            },
+            {
+              "value": "12/18",
+              "feedback": "That uses all volunteers as the denominator. The question starts with club members."
+            }
+          ],
+          "pitfall": "The phrase “of robotics members” tells you which group belongs in the denominator."
+        },
+        {
+          "id": "data-2",
+          "skill": "Predict with a linear model",
+          "sc": [
+            "A1.DPSR.1.2",
+            "A1.DPSR.2.3"
+          ],
+          "cc": [
+            "S-ID.6a"
+          ],
+          "prompt": "The scatterplot shows observed values for “Bike rental.” A fitted model is ŷ = 2 + 3x. What value does the model predict when x = 7?",
+          "steps": [
+            {
+              "title": "Substitute the input",
+              "text": "Put 7 in place of x in ŷ = 2 + 3x."
+            },
+            {
+              "title": "Apply order of operations",
+              "text": "Multiply 3 × 7 = 21, then add 2 to get 23."
+            },
+            {
+              "title": "Check against the pattern",
+              "text": "From x = 5 to x = 7 the model changes by 6. Starting at 17 gives 23. This is a short extrapolation."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              8,
+              0,
+              26
+            ],
+            "series": [
+              {
+                "name": "Observed values",
+                "mode": "points",
+                "points": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    3,
+                    10
+                  ],
+                  [
+                    4,
+                    15
+                  ],
+                  [
+                    5,
+                    17
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "number",
+          "correct": "23",
+          "mistakes": [
+            {
+              "value": "21",
+              "feedback": "That computes the change from x = 0. Include the starting value 2."
+            },
+            {
+              "value": "5",
+              "feedback": "That evaluates the model at x = 1. Use x = 7."
+            }
+          ],
+          "pitfall": "Use the fitted equation for the prediction. The plotted dots are observations."
+        },
+        {
+          "id": "data-3",
+          "skill": "Make sense of correlation",
+          "sc": [
+            "A1.DPSR.1.3",
+            "A1.DPSR.1.4"
+          ],
+          "cc": [
+            "S-ID.6c",
+            "S-ID.8"
+          ],
+          "prompt": "A regression calculator gives ŷ = 2.5x + 4 and r = 0.93 for practice time and points scored. Which interpretation is best?",
+          "steps": [
+            {
+              "title": "Read the sign",
+              "text": "Because r is positive, greater practice time tends to go with a greater score."
+            },
+            {
+              "title": "Read the magnitude",
+              "text": "The magnitude 0.93 is near 1, which indicates a strong linear association."
+            },
+            {
+              "title": "Cross-check the direction",
+              "text": "The fitted line has positive slope 2.5, consistent with the positive r."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "A weak positive linear association.",
+              "feedback": "An r of 0.93 is close to 1, so the linear relationship is strong."
+            },
+            {
+              "id": "b",
+              "text": "A strong negative linear association.",
+              "feedback": "The sign of r is positive, so the relationship is increasing."
+            },
+            {
+              "id": "c",
+              "text": "A strong positive linear association."
+            },
+            {
+              "id": "d",
+              "text": "Exactly 93% of the scores lie on the line.",
+              "feedback": "The correlation coefficient describes strength and direction. It does not count points on the line."
+            }
+          ]
+        },
+        {
+          "id": "data-4",
+          "skill": "Choose a realistic domain",
+          "sc": [
+            "A1.MGSR.1.1"
+          ],
+          "cc": [
+            "N-Q.2",
+            "F-IF.5"
+          ],
+          "prompt": "For a school play, a group sells up to 12 tickets at $7 each. If x is the number sold, which domain fits R(x) = 7x?",
+          "steps": [
+            {
+              "title": "Translate the lower limit",
+              "text": "Sales are a count, so x must be a whole number and x ≥ 0."
+            },
+            {
+              "title": "Apply the upper limit",
+              "text": "Up to 12 means x ≤ 12, including the endpoint."
+            },
+            {
+              "title": "Check examples",
+              "text": "Zero and 12 both make sense. A fraction or 13 would violate a limit."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "All real numbers from 0 through 12",
+              "feedback": "This includes fractional tickets. The number sold is a whole number."
+            },
+            {
+              "id": "b",
+              "text": "Integers from 0 through 12"
+            },
+            {
+              "id": "c",
+              "text": "All nonnegative integers",
+              "feedback": "This includes values above the stated limit of 12."
+            },
+            {
+              "id": "d",
+              "text": "Integers from 1 through 12",
+              "feedback": "Selling zero is possible, and then the revenue is $0."
+            }
+          ]
+        },
+        {
+          "id": "data-5",
+          "skill": "Simplify like radicals",
+          "sc": [
+            "A1.NR.1.1"
+          ],
+          "cc": [
+            "N-RN.2"
+          ],
+          "prompt": "Simplify √45 + 2√5.",
+          "steps": [
+            {
+              "title": "Find a square factor",
+              "text": "45 = 9 × 5, so √45 = 3√5."
+            },
+            {
+              "title": "Combine like terms",
+              "text": "Both terms are multiples of √5. Add 3 + 2 to get 5√5."
+            },
+            {
+              "title": "Check by factoring",
+              "text": "3√5 + 2√5 = (3 + 2)√5."
+            }
+          ],
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "5√5"
+            },
+            {
+              "id": "b",
+              "text": "6√5",
+              "feedback": "The expressions are added, so their coefficients are added."
+            },
+            {
+              "id": "c",
+              "text": "√65",
+              "feedback": "Square roots cannot be combined by simply adding the radicands."
+            },
+            {
+              "id": "d",
+              "text": "5",
+              "feedback": "The common factor √5 stays in the expression after you add the coefficients."
+            }
+          ]
+        },
+        {
+          "id": "data-6",
+          "skill": "Evaluate a rational exponent",
+          "sc": [
+            "A1.NR.2.1"
+          ],
+          "cc": [
+            "N-RN.1",
+            "N-RN.2"
+          ],
+          "prompt": "Evaluate 64^(2/3).",
+          "steps": [
+            {
+              "title": "Use the denominator",
+              "text": "The denominator 3 calls for the cube root of 64, which is 4."
+            },
+            {
+              "title": "Use the numerator",
+              "text": "The numerator 2 tells you to square 4. The result is 16."
+            },
+            {
+              "title": "Check by reversing the root",
+              "text": "Cubing 16 gives 4096, which is also 64 squared."
+            }
+          ],
+          "type": "number",
+          "correct": "16",
+          "mistakes": [
+            {
+              "value": "4",
+              "feedback": "That takes the cube root but leaves out the numerator 2. Square the root."
+            },
+            {
+              "value": "42.666666666666664",
+              "feedback": "The exponent is a power applied to the base. Multiplying the base by 2/3 is a different operation."
+            }
+          ],
+          "pitfall": "The denominator of a rational exponent tells you which root to take. The numerator gives the power."
+        }
+      ]
+    },
+    {
+      "id": "algebra",
+      "title": "Patterns & algebraic reasoning",
+      "questions": [
+        {
+          "id": "algebra-1",
+          "skill": "Solve a linear equation",
+          "sc": [
+            "A1.PAFR.1.1",
+            "A1.PAFR.1.3"
+          ],
+          "cc": [
+            "A-REI.1",
+            "A-REI.3"
+          ],
+          "prompt": "Solve 3(x + 2) = 27.",
+          "steps": [
+            {
+              "title": "Undo multiplication",
+              "text": "Divide both sides by 3 to get x + 2 = 9. Dividing equal values by the same nonzero number preserves equality."
+            },
+            {
+              "title": "Undo addition",
+              "text": "Subtract 2 from both sides, giving x = 7."
+            },
+            {
+              "title": "Substitute to check",
+              "text": "3(7 + 2) = 3 × 9 = 27."
+            }
+          ],
+          "type": "number",
+          "correct": "7",
+          "mistakes": [
+            {
+              "value": "9",
+              "feedback": "That is the value of x + 2. Subtract 2 from both sides to isolate x."
+            },
+            {
+              "value": "25",
+              "feedback": "The parentheses are multiplied by 3. Divide both sides by 3 before subtracting 2."
+            }
+          ],
+          "pitfall": "Keep the two sides equal by applying each inverse operation to both sides."
+        },
+        {
+          "id": "algebra-2",
+          "skill": "Rearrange a formula",
+          "sc": [
+            "A1.PAFR.1.2"
+          ],
+          "cc": [
+            "A-CED.4"
+          ],
+          "prompt": "The area of a trapezoid is A = h(b₁ + b₂)/2. Which formula isolates b₂?",
+          "steps": [
+            {
+              "title": "Clear the denominator",
+              "text": "Multiply both sides by 2, giving 2A = h(b₁ + b₂)."
+            },
+            {
+              "title": "Isolate the sum",
+              "text": "Divide through by h, which is positive for a trapezoid. Then subtract b₁ to get b₂ = 2A/h − b₁."
+            },
+            {
+              "title": "Check with numbers",
+              "text": "If h = 4, b₁ = 3 and b₂ = 5, then A = 16. The rearranged formula gives 32/4 − 3 = 5."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "b₂ = A/(2h) − b₁",
+              "feedback": "Division by 2 in the original formula is undone by multiplying A by 2."
+            },
+            {
+              "id": "b",
+              "text": "b₂ = 2A/h − b₁"
+            },
+            {
+              "id": "c",
+              "text": "b₂ = 2A/h + b₁",
+              "feedback": "After isolating b₁ + b₂, subtract b₁ to isolate b₂."
+            },
+            {
+              "id": "d",
+              "text": "b₂ = (2A − b₁)/h",
+              "feedback": "The h multiplies both bases. Divide it out before subtracting b₁."
+            }
+          ]
+        },
+        {
+          "id": "algebra-3",
+          "skill": "Solve a system by elimination",
+          "sc": [
+            "A1.PAFR.2.9"
+          ],
+          "cc": [
+            "A-CED.3",
+            "A-REI.5",
+            "A-REI.6"
+          ],
+          "prompt": "The robotics team sold 18 beginner and advanced kits. It sold 4 more beginner kits than advanced kits. Let x be the first count and y the second count. What is x?",
+          "steps": [
+            {
+              "title": "Write both equations",
+              "text": "The total gives x + y = 18. The difference gives x − y = 4."
+            },
+            {
+              "title": "Eliminate y",
+              "text": "Add corresponding sides. The y terms cancel, giving 2x = 22 and x = 11."
+            },
+            {
+              "title": "Check both conditions",
+              "text": "The other count is 7. The two counts sum to 18 and differ by 4."
+            }
+          ],
+          "type": "number",
+          "correct": "11",
+          "mistakes": [
+            {
+              "value": "7",
+              "feedback": "That is the second count. The question asks for the first count, which is larger."
+            },
+            {
+              "value": "22",
+              "feedback": "Adding the equations gives 2x, so divide that result by 2."
+            }
+          ],
+          "pitfall": "Use both the total and the difference. Adding the two equations cancels y."
+        },
+        {
+          "id": "algebra-4",
+          "skill": "Multiply two binomials",
+          "sc": [
+            "A1.PAFR.1.4"
+          ],
+          "cc": [
+            "A-APR.1"
+          ],
+          "prompt": "Expand (x + 2)(x + 5).",
+          "steps": [
+            {
+              "title": "Distribute both terms",
+              "text": "The products are x², 5x, 2x, and 10."
+            },
+            {
+              "title": "Combine like terms",
+              "text": "The x terms add to 7x, so the result is x² + 7x + 10."
+            },
+            {
+              "title": "Check at x = 1",
+              "text": "The original gives 3 × 6 = 18. The expanded form gives the same result."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "x² + 10",
+              "feedback": "That omits the two cross-products. Each term in the first factor multiplies both terms in the second."
+            },
+            {
+              "id": "b",
+              "text": "x² + 10x + 7",
+              "feedback": "The x coefficient comes from adding the cross-products. The constant comes from multiplying 2 and 5."
+            },
+            {
+              "id": "c",
+              "text": "x² + 5x + 10",
+              "feedback": "That misses the cross-product 2 × x."
+            },
+            {
+              "id": "d",
+              "text": "x² + 7x + 10"
+            }
+          ]
+        },
+        {
+          "id": "algebra-5",
+          "skill": "Find zeros by factoring",
+          "sc": [
+            "A1.PAFR.2.2",
+            "A1.PAFR.2.1"
+          ],
+          "cc": [
+            "A-SSE.3a",
+            "A-REI.4b"
+          ],
+          "prompt": "What are both solutions of x² − 7x + 12 = 0?",
+          "steps": [
+            {
+              "title": "Factor",
+              "text": "The numbers −3 and −4 multiply to 12 and add to −7, giving (x − 3)(x − 4)."
+            },
+            {
+              "title": "Use the zero-product rule",
+              "text": "A product is zero when at least one factor is zero, so x = 3 or x = 4."
+            },
+            {
+              "title": "Check both roots",
+              "text": "At x = 3 the first factor is zero, and at x = 4 the second is zero. Both are x-intercepts."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "x = −3 and x = −4",
+              "feedback": "The factors are x − 3 and x − 4. Setting these equal to zero gives positive roots."
+            },
+            {
+              "id": "b",
+              "text": "x = 2 and x = 6",
+              "feedback": "2 and 6 multiply to 12 but add to 8, so those factors give the wrong middle coefficient."
+            },
+            {
+              "id": "c",
+              "text": "x = 3 and x = 4"
+            },
+            {
+              "id": "d",
+              "text": "x = 3 only",
+              "feedback": "Either factor can be zero. Set each factor equal to zero separately."
+            }
+          ]
+        },
+        {
+          "id": "algebra-6",
+          "skill": "Write an arithmetic sequence rule",
+          "sc": [
+            "A1.PAFR.2.5",
+            "A1.PAFR.2.6"
+          ],
+          "cc": [
+            "F-BF.2",
+            "F-LE.2"
+          ],
+          "prompt": "A sequence starts a₁ = 8 and follows aₙ = aₙ₋₁ + 3 for n ≥ 2. What is its explicit rule?",
+          "steps": [
+            {
+              "title": "Identify the pieces",
+              "text": "The first term is 8 and the common difference is 3."
+            },
+            {
+              "title": "Count the steps",
+              "text": "Term n is n − 1 additions after the first term. This gives aₙ = 8 + 3(n − 1)."
+            },
+            {
+              "title": "Check the table",
+              "text": "At n = 1 the rule gives 8, and at n = 2 it gives 11."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "Term n",
+              "Value"
+            ],
+            "rows": [
+              [
+                "1",
+                "8"
+              ],
+              [
+                "2",
+                "11"
+              ],
+              [
+                "3",
+                "14"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "aₙ = 8 + 3n",
+              "feedback": "This adds the common difference once at n = 1. The first term should equal 8."
+            },
+            {
+              "id": "b",
+              "text": "aₙ = 8 + 3(n − 1)"
+            },
+            {
+              "id": "c",
+              "text": "aₙ = 8·3^(n − 1)",
+              "feedback": "The recurrence adds 3 each time. It does not multiply by 3."
+            },
+            {
+              "id": "d",
+              "text": "aₙ = 3 + 8(n − 1)",
+              "feedback": "The first term and the common difference have been swapped."
+            }
+          ]
+        },
+        {
+          "id": "algebra-7",
+          "skill": "Read a solution from intersecting graphs",
+          "sc": [
+            "A1.PAFR.2.7",
+            "A1.PAFR.2.8"
+          ],
+          "cc": [
+            "A-REI.10",
+            "A-REI.11"
+          ],
+          "prompt": "The graph shows f(x) = x + 2 and g(x) = 8 − x. At what x-value is f(x) = g(x)?",
+          "steps": [
+            {
+              "title": "Find where the graphs meet",
+              "text": "The intersection at (3, 5) belongs to both functions."
+            },
+            {
+              "title": "Read the input",
+              "text": "The first coordinate is x = 3. The second coordinate is their shared output."
+            },
+            {
+              "title": "Check in both rules",
+              "text": "f(3) = 3 + 2 = 5, and g(3) = 8 − 3 = 5."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              6,
+              0,
+              9
+            ],
+            "series": [
+              {
+                "name": "f(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    6,
+                    8
+                  ]
+                ]
+              },
+              {
+                "name": "g(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    6,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "number",
+          "correct": "3",
+          "mistakes": [
+            {
+              "value": "5",
+              "feedback": "That is the vertical coordinate at the intersection. The question asks for the horizontal coordinate."
+            },
+            {
+              "value": "8",
+              "feedback": "That is the y-intercept of g. Look for the point shared by both lines."
+            }
+          ],
+          "pitfall": "A crossing gives equal outputs. Read its horizontal coordinate to solve for x."
+        },
+        {
+          "id": "algebra-8",
+          "skill": "Compare linear and exponential change",
+          "sc": [
+            "A1.PAFR.2.10"
+          ],
+          "cc": [
+            "F-LE.1a",
+            "F-LE.3"
+          ],
+          "prompt": "Each step advances x by 1. How do the two models in the table change?",
+          "steps": [
+            {
+              "title": "Check the differences for L",
+              "text": "8 − 4 = 4, and 12 − 8 = 4."
+            },
+            {
+              "title": "Check the ratios for E",
+              "text": "8 ÷ 4 = 2, and 16 ÷ 8 = 2."
+            },
+            {
+              "title": "Check the next step",
+              "text": "At x = 3, L would be 16 and E would be 32."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "L(x)",
+              "E(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "4",
+                "4"
+              ],
+              [
+                "1",
+                "8",
+                "8"
+              ],
+              [
+                "2",
+                "12",
+                "16"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both models add 4 at each step.",
+              "feedback": "E has increasing differences. Check whether its consecutive values have a constant ratio."
+            },
+            {
+              "id": "b",
+              "text": "L multiplies by 2 and E adds 4 at each step.",
+              "feedback": "L has constant differences and E has a constant ratio. The rules are reversed here."
+            },
+            {
+              "id": "c",
+              "text": "Both models multiply by 2 at each step.",
+              "feedback": "The ratios between successive L values change. Its differences stay at 4."
+            },
+            {
+              "id": "d",
+              "text": "L adds 4 and E multiplies by 2 at each step."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functional reasoning",
+      "questions": [
+        {
+          "id": "functions-1",
+          "skill": "Evaluate function notation",
+          "sc": [
+            "A1.PAFR.3.1"
+          ],
+          "cc": [
+            "F-IF.1",
+            "F-IF.2"
+          ],
+          "prompt": "If f(x) = 2x + 3, what is f(4)?",
+          "steps": [
+            {
+              "title": "Identify the input",
+              "text": "f(4) means use x = 4."
+            },
+            {
+              "title": "Evaluate the rule",
+              "text": "Multiply 2 × 4 = 8, then add 3 to get 11."
+            },
+            {
+              "title": "Check with the graph meaning",
+              "text": "The line starts at 3 and rises 2 per unit. Moving 4 units gives the point (4, 11)."
+            }
+          ],
+          "type": "number",
+          "correct": "11",
+          "mistakes": [
+            {
+              "value": "8",
+              "feedback": "That is the product term. The constant 3 still has to be added."
+            },
+            {
+              "value": "4",
+              "feedback": "The number inside the parentheses is the input. The question asks for the output."
+            },
+            {
+              "value": "3",
+              "feedback": "That is f(0). Substitute 4 to find the requested output."
+            }
+          ],
+          "pitfall": "The input goes in place of x. Evaluate the entire rule to find the output."
+        },
+        {
+          "id": "functions-2",
+          "skill": "Find the range of a function",
+          "sc": [
+            "A1.PAFR.3.2"
+          ],
+          "cc": [
+            "F-IF.1",
+            "F-IF.5"
+          ],
+          "prompt": "The table lists every input of g. What is the range of g?",
+          "steps": [
+            {
+              "title": "Find the output column",
+              "text": "The g(x) column contains 2, 11, and 2."
+            },
+            {
+              "title": "List distinct outputs",
+              "text": "A set lists a repeated value once, so the range is {2, 11}."
+            },
+            {
+              "title": "Check each member",
+              "text": "Inputs 1 and 6 give 2. Input 5 gives 11."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "g(x)"
+            ],
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "5",
+                "11"
+              ],
+              [
+                "6",
+                "2"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "{1, 5, 11}",
+              "feedback": "Read the g(x) column. A value appearing only in x is an input."
+            },
+            {
+              "id": "b",
+              "text": "{2, 11}"
+            },
+            {
+              "id": "c",
+              "text": "{1, 5, 6}",
+              "feedback": "Those are the inputs, which give the domain."
+            },
+            {
+              "id": "d",
+              "text": "All real numbers between 2 and 11",
+              "feedback": "The table gives all the inputs. There is no output at an intermediate value unless a row lists it."
+            }
+          ]
+        },
+        {
+          "id": "functions-3",
+          "skill": "Interpret a quadratic vertex",
+          "sc": [
+            "A1.PAFR.2.3",
+            "A1.PAFR.3.3"
+          ],
+          "cc": [
+            "F-IF.4",
+            "F-IF.7a"
+          ],
+          "prompt": "The graph gives height h(t), in meters, during a jump. Which statement describes its highest point?",
+          "steps": [
+            {
+              "title": "Locate the peak",
+              "text": "The graph increases up to t = 2 and decreases afterward."
+            },
+            {
+              "title": "Read both coordinates",
+              "text": "The vertex is (2, 3). Time comes first and height comes second."
+            },
+            {
+              "title": "Check on both sides",
+              "text": "One second on either side of the peak, the height is 2 m, below the vertex."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              4,
+              0,
+              4
+            ],
+            "series": [
+              {
+                "name": "Jump height",
+                "mode": "line",
+                "points": [
+                  [
+                    0.30000000000000004,
+                    0.11000000000000032
+                  ],
+                  [
+                    0.3999999999999999,
+                    0.4399999999999995
+                  ],
+                  [
+                    0.5,
+                    0.75
+                  ],
+                  [
+                    0.6000000000000001,
+                    1.0400000000000003
+                  ],
+                  [
+                    0.7,
+                    1.3099999999999998
+                  ],
+                  [
+                    0.8,
+                    1.56
+                  ],
+                  [
+                    0.8999999999999999,
+                    1.7899999999999998
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1.1,
+                    2.1900000000000004
+                  ],
+                  [
+                    1.2,
+                    2.36
+                  ],
+                  [
+                    1.3,
+                    2.5100000000000002
+                  ],
+                  [
+                    1.4,
+                    2.6399999999999997
+                  ],
+                  [
+                    1.5,
+                    2.75
+                  ],
+                  [
+                    1.6,
+                    2.84
+                  ],
+                  [
+                    1.7,
+                    2.91
+                  ],
+                  [
+                    1.8,
+                    2.96
+                  ],
+                  [
+                    1.9,
+                    2.9899999999999998
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2.1,
+                    2.9899999999999998
+                  ],
+                  [
+                    2.2,
+                    2.96
+                  ],
+                  [
+                    2.3,
+                    2.91
+                  ],
+                  [
+                    2.4,
+                    2.84
+                  ],
+                  [
+                    2.5,
+                    2.75
+                  ],
+                  [
+                    2.6,
+                    2.6399999999999997
+                  ],
+                  [
+                    2.7,
+                    2.51
+                  ],
+                  [
+                    2.8,
+                    2.3600000000000003
+                  ],
+                  [
+                    2.9,
+                    2.1900000000000004
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3.1,
+                    1.7899999999999998
+                  ],
+                  [
+                    3.2,
+                    1.5599999999999996
+                  ],
+                  [
+                    3.3,
+                    1.3100000000000005
+                  ],
+                  [
+                    3.4,
+                    1.0400000000000003
+                  ],
+                  [
+                    3.5,
+                    0.75
+                  ],
+                  [
+                    3.6,
+                    0.4399999999999995
+                  ],
+                  [
+                    3.7,
+                    0.10999999999999943
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "Time (s)",
+            "yLabel": "Height (m)"
+          },
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "The maximum height is 3 m at t = 2 s."
+            },
+            {
+              "id": "b",
+              "text": "The maximum height is 2 m at t = 3 s.",
+              "feedback": "The horizontal axis is time, and the vertical axis is height. Read the coordinates in that order."
+            },
+            {
+              "id": "c",
+              "text": "The minimum height is 3 m at t = 2 s.",
+              "feedback": "The graph opens down, so the vertex marks its maximum."
+            },
+            {
+              "id": "d",
+              "text": "The maximum height is 3 m at t = 3 s.",
+              "feedback": "By that time the graph has passed its peak and is decreasing."
+            }
+          ]
+        },
+        {
+          "id": "functions-4",
+          "skill": "Transform an absolute-value graph",
+          "sc": [
+            "A1.PAFR.3.4",
+            "A1.PAFR.4.1"
+          ],
+          "cc": [
+            "F-BF.3"
+          ],
+          "prompt": "How does g(x) = −2|x − 3| + 2 transform the parent graph y = |x|?",
+          "steps": [
+            {
+              "title": "Locate the new vertex",
+              "text": "The absolute value is zero at x = 3. The outside addition places the vertex at (3, 2)."
+            },
+            {
+              "title": "Read the outside factor",
+              "text": "The factor −2 doubles vertical distances and reflects the V so it opens down."
+            },
+            {
+              "title": "Check a nearby point",
+              "text": "At x = 4, g(x) = 0, two units below the vertex."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "Left 3, up 2, vertical stretch by 2, and opens down.",
+              "feedback": "The expression inside the bars is zero at x = 3, so the vertex shifts right."
+            },
+            {
+              "id": "b",
+              "text": "Right 3, down 2, vertical stretch by 2, and opens down.",
+              "feedback": "The +2 is outside the bars, so it moves the vertex up."
+            },
+            {
+              "id": "c",
+              "text": "Right 3, up 2, vertical compression by 2, and opens up.",
+              "feedback": "The magnitude 2 doubles the vertical distance from the vertex. Its negative sign makes the graph open down."
+            },
+            {
+              "id": "d",
+              "text": "Right 3, up 2, vertical stretch by 2, and opens down."
+            }
+          ]
+        },
+        {
+          "id": "functions-5",
+          "skill": "Identify a function family",
+          "sc": [
+            "A1.PAFR.4.2"
+          ],
+          "cc": [
+            "F-IF.4",
+            "F-LE.1"
+          ],
+          "prompt": "A savings club adds exactly $12 to its balance each week. Which family best describes balance versus weeks?",
+          "steps": [
+            {
+              "title": "Check the rate",
+              "text": "Every additional week gives the same change, $12."
+            },
+            {
+              "title": "Choose the model",
+              "text": "With initial balance B, the rule B + 12w is linear."
+            },
+            {
+              "title": "Check two steps",
+              "text": "After two weeks the increase is $24, twice the one-week increase."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "Exponential",
+              "feedback": "A constant dollar addition makes equal differences. Exponential change has a constant factor."
+            },
+            {
+              "id": "b",
+              "text": "Quadratic",
+              "feedback": "There is no changing difference between consecutive weeks."
+            },
+            {
+              "id": "c",
+              "text": "Linear"
+            },
+            {
+              "id": "d",
+              "text": "Absolute value",
+              "feedback": "The balance grows at one fixed rate. There is no V-shaped change of direction."
+            }
+          ]
+        },
+        {
+          "id": "functions-6",
+          "skill": "Compare average rates of change",
+          "sc": [
+            "A1.PAFR.4.3"
+          ],
+          "cc": [
+            "F-IF.6",
+            "F-IF.9"
+          ],
+          "prompt": "The table shows f. The other function is g(x) = 2x + 1. Which function has the greater average rate of change from x = 0 to x = 2?",
+          "steps": [
+            {
+              "title": "Use the table for f",
+              "text": "The slope is (11 − 3)/(2 − 0) = 4."
+            },
+            {
+              "title": "Use the equation for g",
+              "text": "Its slope is the coefficient 2. Equivalently, (5 − 1)/2 = 2."
+            },
+            {
+              "title": "Check the comparison",
+              "text": "Over two units of input, f changes by 8 and g changes by 4. f has the greater rate."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "3"
+              ],
+              [
+                "1",
+                "7"
+              ],
+              [
+                "2",
+                "11"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "g has the greater rate.",
+              "feedback": "Compute the change in output per unit of input for each function. The starting outputs do not determine the rate."
+            },
+            {
+              "id": "b",
+              "text": "f has the greater rate."
+            },
+            {
+              "id": "c",
+              "text": "Their rates are equal.",
+              "feedback": "The x intervals are equal, but the output changes are 8 and 4."
+            },
+            {
+              "id": "d",
+              "text": "There is not enough information.",
+              "feedback": "Both outputs at x = 0 and x = 2 can be found from the two representations."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Algebra 1 practice test",
+  "description": "Each section has at least three problems. The last solution step checks the answer or verifies its meaning.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "skill": {
+                      "$ref": "#/$defs/skill"
+                    },
+                    "sc": {
+                      "$ref": "#/$defs/sc"
+                    },
+                    "cc": {
+                      "$ref": "#/$defs/cc"
+                    },
+                    "prompt": {
+                      "$ref": "#/$defs/prompt"
+                    },
+                    "steps": {
+                      "$ref": "#/$defs/steps"
+                    },
+                    "visual": {
+                      "$ref": "#/$defs/visual"
+                    },
+                    "type": {
+                      "const": "choice"
+                    },
+                    "correct": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "feedback": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 2
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "skill",
+                    "sc",
+                    "cc",
+                    "prompt",
+                    "steps",
+                    "type",
+                    "correct",
+                    "options"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "skill": {
+                      "$ref": "#/$defs/skill"
+                    },
+                    "sc": {
+                      "$ref": "#/$defs/sc"
+                    },
+                    "cc": {
+                      "$ref": "#/$defs/cc"
+                    },
+                    "prompt": {
+                      "$ref": "#/$defs/prompt"
+                    },
+                    "steps": {
+                      "$ref": "#/$defs/steps"
+                    },
+                    "visual": {
+                      "$ref": "#/$defs/visual"
+                    },
+                    "type": {
+                      "const": "number"
+                    },
+                    "correct": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "mistakes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "feedback": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "feedback"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1
+                    },
+                    "pitfall": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "skill",
+                    "sc",
+                    "cc",
+                    "prompt",
+                    "steps",
+                    "type",
+                    "correct",
+                    "mistakes",
+                    "pitfall"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 3
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "questions"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "revision",
+    "sections"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sc": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^A1\\.(DPSR|MGSR|NR|PAFR)\\.[0-9]+\\.[0-9]+$"
+      },
+      "minItems": 1
+    },
+    "cc": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "title",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "visual": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "table"
+            },
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 2
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 2
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "headers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "graph"
+            },
+            "bounds": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "series": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mode": {
+                    "enum": [
+                      "line",
+                      "points"
+                    ]
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "name",
+                  "mode",
+                  "points"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "xLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "yLabel": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "bounds",
+            "series",
+            "xLabel",
+            "yLabel"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
