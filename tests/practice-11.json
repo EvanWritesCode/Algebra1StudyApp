@@ -1,0 +1,2534 @@
+{
+  "$schema": "../test.schema.json",
+  "id": "practice-11",
+  "title": "Honors Core Review 11 MC",
+  "revision": 1,
+  "sections": [
+    {
+      "id": "data",
+      "title": "Data, measurement & number reasoning",
+      "questions": [
+        {
+          "id": "data-1",
+          "skill": "Evaluate a square root",
+          "sc": [
+            "A1.NR.1.1"
+          ],
+          "cc": [
+            "N-RN.2"
+          ],
+          "prompt": "Evaluate √64.",
+          "steps": [
+            {
+              "title": "Read the symbol",
+              "text": "√ asks for the nonnegative square root."
+            },
+            {
+              "title": "Find the square pair",
+              "text": "8 × 8 = 64, so √64 = 8."
+            },
+            {
+              "title": "Check the sign",
+              "text": "The negative of 8 also squares to 64, but √ selects the positive value."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "−8",
+              "feedback": "The radical symbol asks for the nonnegative square root."
+            },
+            {
+              "id": "b",
+              "text": "64",
+              "feedback": "That is the number inside the root. Find the number that squares to it."
+            },
+            {
+              "id": "c",
+              "text": "8"
+            },
+            {
+              "id": "d",
+              "text": "7",
+              "feedback": "Square this choice to check it. Its square is too small."
+            }
+          ]
+        },
+        {
+          "id": "data-2",
+          "skill": "Add like radicals",
+          "sc": [
+            "A1.NR.1.1"
+          ],
+          "cc": [
+            "N-RN.2"
+          ],
+          "prompt": "If 4√3 + 2√3 = k√3, what is k?",
+          "steps": [
+            {
+              "title": "Find the common part",
+              "text": "Both terms contain √3."
+            },
+            {
+              "title": "Add the coefficients",
+              "text": "Factor the expression as (4 + 2)√3 = 6√3."
+            },
+            {
+              "title": "Check",
+              "text": "Subtract 2√3 to recover 4√3."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "The terms are added. Add their coefficients rather than multiplying."
+            },
+            {
+              "id": "b",
+              "text": "6"
+            },
+            {
+              "id": "c",
+              "text": "2",
+              "feedback": "That is a difference. The problem uses addition."
+            },
+            {
+              "id": "d",
+              "text": "9",
+              "feedback": "Keep √3 as a common factor. Do not add its radicand to the coefficients."
+            }
+          ]
+        },
+        {
+          "id": "data-3",
+          "skill": "Multiply cube roots of perfect cubes",
+          "sc": [
+            "A1.NR.1.1"
+          ],
+          "cc": [
+            "N-RN.2"
+          ],
+          "prompt": "Evaluate ∛27 · ∛64.",
+          "steps": [
+            {
+              "title": "Evaluate each root",
+              "text": "The numbers 3 and 4 have cubes 27 and 64."
+            },
+            {
+              "title": "Multiply the results",
+              "text": "3 × 4 = 12."
+            },
+            {
+              "title": "Check by cubing",
+              "text": "12³ = 1728, the product of the numbers under the roots."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "7",
+              "feedback": "The two cube roots are multiplied, so multiply their values."
+            },
+            {
+              "id": "b",
+              "text": "1728",
+              "feedback": "That is the product of the radicands. Take its cube root."
+            },
+            {
+              "id": "c",
+              "text": "4",
+              "feedback": "That is the value of only the second cube root."
+            },
+            {
+              "id": "d",
+              "text": "12"
+            }
+          ]
+        },
+        {
+          "id": "data-4",
+          "skill": "Evaluate a positive rational exponent",
+          "sc": [
+            "A1.NR.2.1"
+          ],
+          "cc": [
+            "N-RN.1",
+            "N-RN.2"
+          ],
+          "prompt": "Evaluate 27^(2/3).",
+          "steps": [
+            {
+              "title": "Take the root",
+              "text": "The denominator asks for the cube root. The root of 27 is 3."
+            },
+            {
+              "title": "Apply the power",
+              "text": "The numerator tells you to raise 3 to power 2, giving 9."
+            },
+            {
+              "title": "Check",
+              "text": "9 to power 3 equals 27 to power 2."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "3",
+              "feedback": "That is just the root. The numerator tells you the power to apply next."
+            },
+            {
+              "id": "b",
+              "text": "27",
+              "feedback": "That leaves the base unchanged. Apply the root and the power."
+            },
+            {
+              "id": "c",
+              "text": "9"
+            },
+            {
+              "id": "d",
+              "text": "1/9",
+              "feedback": "The exponent is positive, so do not take the reciprocal."
+            }
+          ]
+        },
+        {
+          "id": "data-5",
+          "skill": "Find a relative frequency",
+          "sc": [
+            "A1.DPSR.1.1"
+          ],
+          "cc": [
+            "S-ID.5"
+          ],
+          "prompt": "What percent of row A is in column X?",
+          "steps": [
+            {
+              "title": "Add row A",
+              "text": "The row total is 9 + 3 = 12."
+            },
+            {
+              "title": "Divide and convert",
+              "text": "9/12 × 100 = 75%."
+            },
+            {
+              "title": "Check the whole row",
+              "text": "The percentages for X and Y in row A add to 100%."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "Row",
+              "X",
+              "Y"
+            ],
+            "rows": [
+              [
+                "A",
+                "9",
+                "3"
+              ],
+              [
+                "B",
+                "4",
+                "4"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "75"
+            },
+            {
+              "id": "b",
+              "text": "25",
+              "feedback": "That uses column Y. Read the X count instead."
+            },
+            {
+              "id": "c",
+              "text": "50",
+              "feedback": "That is the X rate for B. The question names A."
+            },
+            {
+              "id": "d",
+              "text": "45",
+              "feedback": "That divides by both rows. Use just the A total."
+            }
+          ]
+        },
+        {
+          "id": "data-6",
+          "skill": "Compare two row percentages",
+          "sc": [
+            "A1.DPSR.2.1"
+          ],
+          "cc": [
+            "S-ID.5"
+          ],
+          "prompt": "How many percentage points greater is the X rate in A than in B?",
+          "steps": [
+            {
+              "title": "Find each rate",
+              "text": "A gives 15/20 = 75%. B gives 8/20 = 40%."
+            },
+            {
+              "title": "Subtract",
+              "text": "75 − 40 = 35 percentage points."
+            },
+            {
+              "title": "Check",
+              "text": "Adding 35 points to 40% gives 75%."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "Row",
+              "X",
+              "Y"
+            ],
+            "rows": [
+              [
+                "A",
+                "15",
+                "5"
+              ],
+              [
+                "B",
+                "8",
+                "12"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "75",
+              "feedback": "That is A’s rate alone. Subtract B’s rate."
+            },
+            {
+              "id": "b",
+              "text": "35"
+            },
+            {
+              "id": "c",
+              "text": "7",
+              "feedback": "That subtracts counts. First divide each count by its row total."
+            },
+            {
+              "id": "d",
+              "text": "−35",
+              "feedback": "The question subtracts B’s rate from A’s."
+            }
+          ]
+        },
+        {
+          "id": "data-7",
+          "skill": "Read a scatterplot trend",
+          "sc": [
+            "A1.DPSR.1.2"
+          ],
+          "cc": [
+            "S-ID.6",
+            "S-ID.8"
+          ],
+          "prompt": "Which listed correlation r best matches the scatterplot?",
+          "steps": [
+            {
+              "title": "Read left to right",
+              "text": "The points generally fall."
+            },
+            {
+              "title": "Match direction and strength",
+              "text": "The sign is negative and the points stay close to a line. Choose −0.9."
+            },
+            {
+              "title": "Check the alternatives",
+              "text": "A value near zero would mean much weaker linear association."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              5,
+              0,
+              12
+            ],
+            "series": [
+              {
+                "name": "Data",
+                "mode": "points",
+                "points": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "−0.9"
+            },
+            {
+              "id": "b",
+              "text": "0.9",
+              "feedback": "The magnitude fits, but the sign should match the direction of the points."
+            },
+            {
+              "id": "c",
+              "text": "0",
+              "feedback": "The points have a clear linear trend. Near zero would indicate little linear trend."
+            },
+            {
+              "id": "d",
+              "text": "−0.1",
+              "feedback": "The sign fits, but the magnitude is too weak for this tight pattern."
+            }
+          ]
+        },
+        {
+          "id": "data-8",
+          "skill": "Estimate slope from plotted data",
+          "sc": [
+            "A1.DPSR.1.3"
+          ],
+          "cc": [
+            "S-ID.6c"
+          ],
+          "prompt": "Find the slope of a line through the plotted points at x = 0 and x = 4.",
+          "steps": [
+            {
+              "title": "Read the points",
+              "text": "Use (0, 10) and (4, 2)."
+            },
+            {
+              "title": "Divide rise by run",
+              "text": "−8/4 = −2."
+            },
+            {
+              "title": "Check",
+              "text": "Starting at 10, four steps of −2 reach 2."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              5,
+              0,
+              12
+            ],
+            "series": [
+              {
+                "name": "Data",
+                "mode": "points",
+                "points": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "−8",
+              "feedback": "That is the change in y. Divide by the change in x."
+            },
+            {
+              "id": "b",
+              "text": "2",
+              "feedback": "Keep the sign when finding the change from left to right."
+            },
+            {
+              "id": "c",
+              "text": "10",
+              "feedback": "That is the intercept. Slope tells how much y changes per unit of x."
+            },
+            {
+              "id": "d",
+              "text": "−2"
+            }
+          ]
+        },
+        {
+          "id": "data-9",
+          "skill": "Read a regression result",
+          "sc": [
+            "A1.DPSR.1.4"
+          ],
+          "cc": [
+            "S-ID.6c",
+            "S-ID.8"
+          ],
+          "prompt": "Use the calculator output to find the correlation coefficient r.",
+          "steps": [
+            {
+              "title": "Locate the output",
+              "text": "Find the row labeled r."
+            },
+            {
+              "title": "Read the value",
+              "text": "The correlation coefficient is −0.6."
+            },
+            {
+              "title": "Check",
+              "text": "Its sign agrees with the slope, and squaring it gives 0.36."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "Calculator output",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Slope",
+                "−3"
+              ],
+              [
+                "Intercept",
+                "6"
+              ],
+              [
+                "r²",
+                "0.36"
+              ],
+              [
+                "r",
+                "−0.6"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "0.36",
+              "feedback": "That is r². Find the separate row for r."
+            },
+            {
+              "id": "b",
+              "text": "−3",
+              "feedback": "That is the slope. The correlation coefficient is a different output."
+            },
+            {
+              "id": "c",
+              "text": "−0.6"
+            },
+            {
+              "id": "d",
+              "text": "0.6",
+              "feedback": "The sign of r should match the sign of the fitted slope."
+            }
+          ]
+        },
+        {
+          "id": "data-10",
+          "skill": "Read a signed rate",
+          "sc": [
+            "A1.DPSR.2.2"
+          ],
+          "cc": [
+            "S-ID.7"
+          ],
+          "prompt": "For ŷ = −2x + 13 with x in seconds and ŷ in centimeters, what is the signed rate in cm per second?",
+          "steps": [
+            {
+              "title": "Find the coefficient",
+              "text": "x is multiplied by −2."
+            },
+            {
+              "title": "Use the units",
+              "text": "Every 1-second input increase changes the prediction by −2 centimeters."
+            },
+            {
+              "title": "Check two inputs",
+              "text": "The predictions at x = 0 and x = 1 are 13 and 11. Their difference is −2."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "13",
+              "feedback": "That is the starting value. Look for the coefficient of x."
+            },
+            {
+              "id": "b",
+              "text": "2",
+              "feedback": "Keep the sign of the x coefficient."
+            },
+            {
+              "id": "c",
+              "text": "11",
+              "feedback": "That is the predicted value at x = 1."
+            },
+            {
+              "id": "d",
+              "text": "−2"
+            }
+          ]
+        },
+        {
+          "id": "data-11",
+          "skill": "Predict using a fitted line",
+          "sc": [
+            "A1.DPSR.2.3"
+          ],
+          "cc": [
+            "S-ID.6a"
+          ],
+          "prompt": "The fit ŷ = 3x + 2 uses data for 0 ≤ x ≤ 5. What does it predict at x = 2?",
+          "steps": [
+            {
+              "title": "Replace x",
+              "text": "Use x = 2."
+            },
+            {
+              "title": "Evaluate the model",
+              "text": "3 × 2 + 2 = 8."
+            },
+            {
+              "title": "Check one input earlier",
+              "text": "At x = 1 the prediction is 5. One step of 3 gives 8."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "6",
+              "feedback": "Add the constant after multiplying."
+            },
+            {
+              "id": "b",
+              "text": "8"
+            },
+            {
+              "id": "c",
+              "text": "5",
+              "feedback": "That uses x = 1. Use the input named in the question."
+            },
+            {
+              "id": "d",
+              "text": "2",
+              "feedback": "That uses x = 0. Substitute the given x."
+            }
+          ]
+        },
+        {
+          "id": "data-12",
+          "skill": "Find a whole-number limit",
+          "sc": [
+            "A1.MGSR.1.1"
+          ],
+          "cc": [
+            "N-Q.2",
+            "N-Q.3",
+            "F-IF.5"
+          ],
+          "prompt": "n counts whole items. Find the greatest n if 4n ≤ 23.",
+          "steps": [
+            {
+              "title": "Divide",
+              "text": "The bound is n ≤ 23/4."
+            },
+            {
+              "title": "Choose a whole number",
+              "text": "The greatest permitted count is 5."
+            },
+            {
+              "title": "Check the next integer",
+              "text": "20 fits and 24 exceeds 23."
+            }
+          ],
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "5"
+            },
+            {
+              "id": "b",
+              "text": "6",
+              "feedback": "That exceeds the limit. Multiply it by 4 to check."
+            },
+            {
+              "id": "c",
+              "text": "4",
+              "feedback": "A larger whole number still fits."
+            },
+            {
+              "id": "d",
+              "text": "23",
+              "feedback": "That is a bound on the product, not on n alone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algebra",
+      "title": "Patterns & algebraic reasoning",
+      "questions": [
+        {
+          "id": "algebra-1",
+          "skill": "Solve a two-step equation",
+          "sc": [
+            "A1.PAFR.1.3"
+          ],
+          "cc": [
+            "A-REI.3"
+          ],
+          "prompt": "Solve 4x + 3 = 11.",
+          "steps": [
+            {
+              "title": "Undo addition",
+              "text": "Subtract 3 from each side to get 4x = 8."
+            },
+            {
+              "title": "Undo multiplication",
+              "text": "Divide each side by 4 to get x = 2."
+            },
+            {
+              "title": "Substitute",
+              "text": "4 × 2 + 3 = 11."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "That is the value of 4x. Divide to get x."
+            },
+            {
+              "id": "b",
+              "text": "2.75",
+              "feedback": "Subtract the constant term before dividing."
+            },
+            {
+              "id": "c",
+              "text": "2"
+            },
+            {
+              "id": "d",
+              "text": "−2",
+              "feedback": "Check the sign of the difference when you subtract the constant."
+            }
+          ]
+        },
+        {
+          "id": "algebra-2",
+          "skill": "Keep an equation equivalent",
+          "sc": [
+            "A1.PAFR.1.1"
+          ],
+          "cc": [
+            "A-REI.1"
+          ],
+          "prompt": "Subtract 2 from both sides of 5x + 2 = 22. The result is 5x = k. Find k.",
+          "steps": [
+            {
+              "title": "Use the same operation on both sides",
+              "text": "Subtracting 2 from each side preserves the solution."
+            },
+            {
+              "title": "Simplify",
+              "text": "The constant cancels on the left, and 22 − 2 = 20 on the right."
+            },
+            {
+              "title": "Check",
+              "text": "Adding 2 to both sides recovers the original equation."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "22",
+              "feedback": "You must apply the subtraction to both sides."
+            },
+            {
+              "id": "b",
+              "text": "20"
+            },
+            {
+              "id": "c",
+              "text": "24",
+              "feedback": "The operation is subtraction, not addition."
+            },
+            {
+              "id": "d",
+              "text": "4",
+              "feedback": "That is x after division. The question asks for the right side before dividing."
+            }
+          ]
+        },
+        {
+          "id": "algebra-3",
+          "skill": "Rearrange a formula",
+          "sc": [
+            "A1.PAFR.1.2"
+          ],
+          "cc": [
+            "A-CED.4"
+          ],
+          "prompt": "Rearrange y = 3x + 7 into x = (y + k)/3. Find k.",
+          "steps": [
+            {
+              "title": "Move the constant",
+              "text": "Subtract 7 from both sides to get y − 7 = 3x."
+            },
+            {
+              "title": "Divide",
+              "text": "This gives x = (y − 7)/3, so k = −7."
+            },
+            {
+              "title": "Check with y = 7",
+              "text": "The formula gives x = 0, which gives y = 7 in the original."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "7",
+              "feedback": "Subtract the constant to isolate the term with x."
+            },
+            {
+              "id": "b",
+              "text": "−3",
+              "feedback": "The multiplier on x goes in the denominator."
+            },
+            {
+              "id": "c",
+              "text": "21",
+              "feedback": "Undo addition first, then divide the whole difference by 3."
+            },
+            {
+              "id": "d",
+              "text": "−7"
+            }
+          ]
+        },
+        {
+          "id": "algebra-4",
+          "skill": "Solve an absolute-value equation",
+          "sc": [
+            "A1.PAFR.1.3"
+          ],
+          "cc": [
+            "A-REI.1"
+          ],
+          "prompt": "Find the greater solution of |x − 3| = 2.",
+          "steps": [
+            {
+              "title": "Read the distance",
+              "text": "x is 2 units from 3."
+            },
+            {
+              "title": "Find both solutions",
+              "text": "3 − 2 = 1 and 3 + 2 = 5."
+            },
+            {
+              "title": "Check the greater value",
+              "text": "At x = 5, the inside is 2, so the absolute value is 2."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "That is the solution to the left of the center. The question asks for the greater one."
+            },
+            {
+              "id": "b",
+              "text": "3",
+              "feedback": "This input gives zero inside the bars. Move the full distance from the center."
+            },
+            {
+              "id": "c",
+              "text": "5"
+            },
+            {
+              "id": "d",
+              "text": "2",
+              "feedback": "That is the distance from 3, not the input itself."
+            }
+          ]
+        },
+        {
+          "id": "algebra-5",
+          "skill": "Solve an exponential equation",
+          "sc": [
+            "A1.PAFR.1.3"
+          ],
+          "cc": [
+            "A-REI.1"
+          ],
+          "prompt": "Solve 3^x = 27.",
+          "steps": [
+            {
+              "title": "Rewrite the output",
+              "text": "27 = 3 × 3 × 3 = 3^3."
+            },
+            {
+              "title": "Match the exponents",
+              "text": "The two powers have the same base and value, so x = 3."
+            },
+            {
+              "title": "Check",
+              "text": "3^3 = 27."
+            }
+          ],
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "3"
+            },
+            {
+              "id": "b",
+              "text": "2",
+              "feedback": "That exponent gives a value one factor of 3 too small."
+            },
+            {
+              "id": "c",
+              "text": "27",
+              "feedback": "That is the output, not the exponent."
+            },
+            {
+              "id": "d",
+              "text": "4",
+              "feedback": "That gives a value one factor of 3 too large."
+            }
+          ]
+        },
+        {
+          "id": "algebra-6",
+          "skill": "Add polynomials",
+          "sc": [
+            "A1.PAFR.1.4"
+          ],
+          "cc": [
+            "A-APR.1"
+          ],
+          "prompt": "Find the coefficient of x in (2x² − 4x + 3) + (5x² + x + 5).",
+          "steps": [
+            {
+              "title": "Find the x terms",
+              "text": "Their coefficients are −4 and 1."
+            },
+            {
+              "title": "Add the coefficients",
+              "text": "Their sum is −3."
+            },
+            {
+              "title": "Check the full result",
+              "text": "Combining each pair of like terms gives 7x² − 3x + 8."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "−5",
+              "feedback": "Add the signed coefficients. This is not polynomial subtraction."
+            },
+            {
+              "id": "b",
+              "text": "−3"
+            },
+            {
+              "id": "c",
+              "text": "7",
+              "feedback": "That is the x² coefficient. Combine the plain x terms."
+            },
+            {
+              "id": "d",
+              "text": "8",
+              "feedback": "That is the constant term. Use the coefficients on x."
+            }
+          ]
+        },
+        {
+          "id": "algebra-7",
+          "skill": "Multiply two binomials",
+          "sc": [
+            "A1.PAFR.1.4"
+          ],
+          "cc": [
+            "A-APR.1"
+          ],
+          "prompt": "Find the coefficient of x in (x + 3)(x + 6).",
+          "steps": [
+            {
+              "title": "Distribute",
+              "text": "The four terms are x², 6x, 3x, and 18."
+            },
+            {
+              "title": "Add the x coefficients",
+              "text": "3 + 6 = 9."
+            },
+            {
+              "title": "Check at x = 1",
+              "text": "The original and expanded forms both give 28."
+            }
+          ],
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "9"
+            },
+            {
+              "id": "b",
+              "text": "18",
+              "feedback": "That is the constant term. The x coefficient comes from the cross-products."
+            },
+            {
+              "id": "c",
+              "text": "3",
+              "feedback": "That includes only one cross-product."
+            },
+            {
+              "id": "d",
+              "text": "6",
+              "feedback": "That includes only one cross-product."
+            }
+          ]
+        },
+        {
+          "id": "algebra-8",
+          "skill": "Read slope after rearranging",
+          "sc": [
+            "A1.PAFR.2.1"
+          ],
+          "cc": [
+            "A-CED.4",
+            "F-IF.7a"
+          ],
+          "prompt": "What is the slope of −6x + 3y = 12?",
+          "steps": [
+            {
+              "title": "Move x to the other side",
+              "text": "3y = 6x + 12."
+            },
+            {
+              "title": "Divide both terms",
+              "text": "This gives y = 2x + 4. The slope is 2."
+            },
+            {
+              "title": "Check from x = 0 to x = 1",
+              "text": "The change in y is 2."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "−2",
+              "feedback": "Moving the x term changes its sign."
+            },
+            {
+              "id": "b",
+              "text": "6",
+              "feedback": "Divide the moved x coefficient by 3."
+            },
+            {
+              "id": "c",
+              "text": "4",
+              "feedback": "That is the intercept. The slope is the multiplier on x."
+            },
+            {
+              "id": "d",
+              "text": "2"
+            }
+          ]
+        },
+        {
+          "id": "algebra-9",
+          "skill": "Factor to find a zero",
+          "sc": [
+            "A1.PAFR.2.2"
+          ],
+          "cc": [
+            "A-SSE.3a",
+            "A-REI.4b"
+          ],
+          "prompt": "Find the greater zero of f(x) = x² − 10x + 21.",
+          "steps": [
+            {
+              "title": "Factor",
+              "text": "Use (x − 3)(x − 7). The constants add to −10 and multiply to 21."
+            },
+            {
+              "title": "Find both zeros",
+              "text": "Set each factor equal to zero to get 3 and 7."
+            },
+            {
+              "title": "Check the greater zero",
+              "text": "At x = 7 the second factor equals zero."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "3",
+              "feedback": "That is the smaller root. The question asks for the greater one."
+            },
+            {
+              "id": "b",
+              "text": "−7",
+              "feedback": "x − 7 equals zero at positive 7."
+            },
+            {
+              "id": "c",
+              "text": "7"
+            },
+            {
+              "id": "d",
+              "text": "21",
+              "feedback": "The constant is a product of the factor constants. It is not a zero."
+            }
+          ]
+        },
+        {
+          "id": "algebra-10",
+          "skill": "Complete a perfect-square trinomial",
+          "sc": [
+            "A1.PAFR.2.2"
+          ],
+          "cc": [
+            "A-REI.4a"
+          ],
+          "prompt": "What number completes the square in x² + 8x + □?",
+          "steps": [
+            {
+              "title": "Take half of the x coefficient",
+              "text": "8 ÷ 2 = 4."
+            },
+            {
+              "title": "Square the result",
+              "text": "4² = 16."
+            },
+            {
+              "title": "Check by multiplying",
+              "text": "(x + 4)(x + 4) = x² + 8x + 16."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "4",
+              "feedback": "This is half the x coefficient. Square it next."
+            },
+            {
+              "id": "b",
+              "text": "64",
+              "feedback": "This squares the whole coefficient. Use half the coefficient first."
+            },
+            {
+              "id": "c",
+              "text": "−16",
+              "feedback": "Expanding a square adds the square of its constant term."
+            },
+            {
+              "id": "d",
+              "text": "16"
+            }
+          ]
+        },
+        {
+          "id": "algebra-11",
+          "skill": "Use the quadratic formula",
+          "sc": [
+            "A1.PAFR.2.2"
+          ],
+          "cc": [
+            "A-REI.4b"
+          ],
+          "prompt": "Using x = (−b ± √(b² − 4ac))/(2a), find the greater solution of 2x² − 7x + 3 = 0.",
+          "steps": [
+            {
+              "title": "Identify the coefficients",
+              "text": "a = 2, b = −7, and c = 3. The discriminant is 25, whose square root is 5."
+            },
+            {
+              "title": "Work both signs",
+              "text": "Divide 7 + 5 and 7 − 5 by 4. The resulting roots are 3 and 1/2."
+            },
+            {
+              "title": "Check the greater root",
+              "text": "At x = 3, the expression 2ax + b equals 5. Squaring gives the discriminant 25, as required."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "1/2",
+              "feedback": "That comes from the minus sign. Choose the greater solution."
+            },
+            {
+              "id": "b",
+              "text": "3"
+            },
+            {
+              "id": "c",
+              "text": "12",
+              "feedback": "That is the plus-branch numerator. Divide by 2a."
+            },
+            {
+              "id": "d",
+              "text": "25",
+              "feedback": "That is the discriminant inside the square root. Use the complete formula."
+            }
+          ]
+        },
+        {
+          "id": "algebra-12",
+          "skill": "Use a boundary in a linear inequality",
+          "sc": [
+            "A1.PAFR.2.4"
+          ],
+          "cc": [
+            "A-REI.12"
+          ],
+          "prompt": "At x = 1, what is the greatest integer y with y ≤ 3x + 9?",
+          "steps": [
+            {
+              "title": "Substitute the input",
+              "text": "The boundary at x = 1 is 3 × 1 + 9 = 12."
+            },
+            {
+              "title": "Read the inequality",
+              "text": "y can equal 12 or be below it."
+            },
+            {
+              "title": "Verify",
+              "text": "The next integer 13 is above the boundary."
+            }
+          ],
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "12"
+            },
+            {
+              "id": "b",
+              "text": "13",
+              "feedback": "That is above the boundary, so it fails the inequality."
+            },
+            {
+              "id": "c",
+              "text": "11",
+              "feedback": "That fits, but the boundary value itself also fits when the sign is ≤."
+            },
+            {
+              "id": "d",
+              "text": "9",
+              "feedback": "That is the limit at x = 0. Substitute the given x."
+            }
+          ]
+        },
+        {
+          "id": "algebra-13",
+          "skill": "Find an arithmetic sequence term",
+          "sc": [
+            "A1.PAFR.2.5"
+          ],
+          "cc": [
+            "F-BF.2",
+            "F-LE.2"
+          ],
+          "prompt": "Find a₄ if aₙ = 10 + 4(n − 1).",
+          "steps": [
+            {
+              "title": "Use n = 4",
+              "text": "Then n − 1 = 3."
+            },
+            {
+              "title": "Evaluate",
+              "text": "10 + 4 × 3 = 22."
+            },
+            {
+              "title": "Check the sequence",
+              "text": "Counting from 10 by 4 gives 14, 18, 22."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "26",
+              "feedback": "There are three steps after the first term, not four."
+            },
+            {
+              "id": "b",
+              "text": "18",
+              "feedback": "That gives the third term. Use n = 4."
+            },
+            {
+              "id": "c",
+              "text": "22"
+            },
+            {
+              "id": "d",
+              "text": "12",
+              "feedback": "That is the change from the first term. Add the first term too."
+            }
+          ]
+        },
+        {
+          "id": "algebra-14",
+          "skill": "Find the base of a geometric rule",
+          "sc": [
+            "A1.PAFR.2.5",
+            "A1.PAFR.2.6"
+          ],
+          "cc": [
+            "F-BF.2",
+            "F-LE.2"
+          ],
+          "prompt": "The table follows f(x) = 4·b^x. Find b.",
+          "steps": [
+            {
+              "title": "Read two outputs",
+              "text": "f(0) = 4 and f(1) = 12."
+            },
+            {
+              "title": "Divide consecutive outputs",
+              "text": "12 ÷ 4 = 3. That is the base."
+            },
+            {
+              "title": "Check again",
+              "text": "36 ÷ 12 = 3."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "4"
+              ],
+              [
+                "1",
+                "12"
+              ],
+              [
+                "2",
+                "36"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "4",
+              "feedback": "This is the initial value, from x = 0."
+            },
+            {
+              "id": "b",
+              "text": "3"
+            },
+            {
+              "id": "c",
+              "text": "8",
+              "feedback": "The base is the ratio of consecutive outputs, not an output or a difference."
+            },
+            {
+              "id": "d",
+              "text": "36",
+              "feedback": "That is the output at x = 2. Divide each output by the one before it."
+            }
+          ]
+        },
+        {
+          "id": "algebra-15",
+          "skill": "Read a linear-system solution",
+          "sc": [
+            "A1.PAFR.2.7",
+            "A1.PAFR.2.9"
+          ],
+          "cc": [
+            "A-REI.6",
+            "A-REI.10"
+          ],
+          "prompt": "What is the x-coordinate where the two lines cross?",
+          "steps": [
+            {
+              "title": "Find the shared point",
+              "text": "The crossing is (3, 4)."
+            },
+            {
+              "title": "Read the requested coordinate",
+              "text": "The x-coordinate is the first number, 3."
+            },
+            {
+              "title": "Check both lines",
+              "text": "At that input, each plotted line has y = 4."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              5,
+              0,
+              8
+            ],
+            "series": [
+              {
+                "name": "Line A",
+                "mode": "line",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ]
+                ]
+              },
+              {
+                "name": "Line B",
+                "mode": "line",
+                "points": [
+                  [
+                    0,
+                    7
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "4",
+              "feedback": "That is the height at the crossing. Read its horizontal coordinate."
+            },
+            {
+              "id": "b",
+              "text": "0",
+              "feedback": "At x = 0, the lines have two different intercepts."
+            },
+            {
+              "id": "c",
+              "text": "5",
+              "feedback": "That is the right edge of the plot, where the lines are separate."
+            },
+            {
+              "id": "d",
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "id": "algebra-16",
+          "skill": "Read an intersection of two graphs",
+          "sc": [
+            "A1.PAFR.2.8"
+          ],
+          "cc": [
+            "A-REI.11"
+          ],
+          "prompt": "The graph shows f(x) = x² and g(x) = 9. Find the positive solution of f(x) = g(x).",
+          "steps": [
+            {
+              "title": "Find both crossings",
+              "text": "They occur at x = −3 and x = 3."
+            },
+            {
+              "title": "Pick the positive input",
+              "text": "The right crossing has x = 3."
+            },
+            {
+              "title": "Check",
+              "text": "3² = 9, which equals g(3)."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              -4,
+              4,
+              0,
+              17
+            ],
+            "series": [
+              {
+                "name": "f(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    -4,
+                    16
+                  ],
+                  [
+                    -3.75,
+                    14.0625
+                  ],
+                  [
+                    -3.5,
+                    12.25
+                  ],
+                  [
+                    -3.25,
+                    10.5625
+                  ],
+                  [
+                    -3,
+                    9
+                  ],
+                  [
+                    -2.75,
+                    7.5625
+                  ],
+                  [
+                    -2.5,
+                    6.25
+                  ],
+                  [
+                    -2.25,
+                    5.0625
+                  ],
+                  [
+                    -2,
+                    4
+                  ],
+                  [
+                    -1.75,
+                    3.0625
+                  ],
+                  [
+                    -1.5,
+                    2.25
+                  ],
+                  [
+                    -1.25,
+                    1.5625
+                  ],
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    -0.75,
+                    0.5625
+                  ],
+                  [
+                    -0.5,
+                    0.25
+                  ],
+                  [
+                    -0.25,
+                    0.0625
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.25,
+                    0.0625
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.75,
+                    0.5625
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1.25,
+                    1.5625
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    1.75,
+                    3.0625
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2.25,
+                    5.0625
+                  ],
+                  [
+                    2.5,
+                    6.25
+                  ],
+                  [
+                    2.75,
+                    7.5625
+                  ],
+                  [
+                    3,
+                    9
+                  ],
+                  [
+                    3.25,
+                    10.5625
+                  ],
+                  [
+                    3.5,
+                    12.25
+                  ],
+                  [
+                    3.75,
+                    14.0625
+                  ],
+                  [
+                    4,
+                    16
+                  ]
+                ]
+              },
+              {
+                "name": "g(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    -4,
+                    9
+                  ],
+                  [
+                    -3,
+                    9
+                  ],
+                  [
+                    3,
+                    9
+                  ],
+                  [
+                    4,
+                    9
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "−3",
+              "feedback": "That is the crossing on the left. Choose the positive input."
+            },
+            {
+              "id": "b",
+              "text": "9",
+              "feedback": "That is the shared y-value. The solution requested is an x-value."
+            },
+            {
+              "id": "c",
+              "text": "3"
+            },
+            {
+              "id": "d",
+              "text": "0",
+              "feedback": "At x = 0 the parabola has height 0 and the line has height 9."
+            }
+          ]
+        },
+        {
+          "id": "algebra-17",
+          "skill": "Solve a linear system by substitution",
+          "sc": [
+            "A1.PAFR.2.9"
+          ],
+          "cc": [
+            "A-REI.6"
+          ],
+          "prompt": "Find x.\ny = 3x + 3\nx + y = 23.",
+          "steps": [
+            {
+              "title": "Substitute for y",
+              "text": "Put 3x + 3 in place of y in x + y = 23."
+            },
+            {
+              "title": "Solve",
+              "text": "Collect terms and subtract 3 to get 4x = 20, then x = 5."
+            },
+            {
+              "title": "Check the pair",
+              "text": "The first equation gives y = 18 and the second gives 5 + 18 = 23."
+            }
+          ],
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "5"
+            },
+            {
+              "id": "b",
+              "text": "18",
+              "feedback": "That is y. The question asks for x."
+            },
+            {
+              "id": "c",
+              "text": "20",
+              "feedback": "After moving the constant you have a multiple of x. Divide by its coefficient."
+            },
+            {
+              "id": "d",
+              "text": "−5",
+              "feedback": "Both the coefficient and the right side are positive. The quotient is positive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functional reasoning",
+      "questions": [
+        {
+          "id": "functions-1",
+          "skill": "Evaluate a linear function",
+          "sc": [
+            "A1.PAFR.3.1"
+          ],
+          "cc": [
+            "F-IF.1",
+            "F-IF.2"
+          ],
+          "prompt": "If f(x) = 2x + 3, find f(4).",
+          "steps": [
+            {
+              "title": "Read the input",
+              "text": "f(4) means that x is 4."
+            },
+            {
+              "title": "Evaluate",
+              "text": "2 × 4 + 3 = 11."
+            },
+            {
+              "title": "Check the ordered pair",
+              "text": "The point (4, 11) satisfies the rule."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "Add the constant after multiplying."
+            },
+            {
+              "id": "b",
+              "text": "11"
+            },
+            {
+              "id": "c",
+              "text": "5",
+              "feedback": "That is f(1). Substitute the input in the parentheses."
+            },
+            {
+              "id": "d",
+              "text": "7",
+              "feedback": "Multiply x by 2 first."
+            }
+          ]
+        },
+        {
+          "id": "functions-2",
+          "skill": "Identify an output in the range",
+          "sc": [
+            "A1.PAFR.3.2"
+          ],
+          "cc": [
+            "F-IF.1",
+            "F-IF.5"
+          ],
+          "prompt": "The table gives every value of f. What is the smallest number in its range?",
+          "steps": [
+            {
+              "title": "Find the outputs",
+              "text": "The range uses the f(x) column."
+            },
+            {
+              "title": "Compare its values",
+              "text": "The outputs are 9, 3, and 7. The smallest is 3."
+            },
+            {
+              "title": "Check the matching input",
+              "text": "The row with x = 0 shows f(0) = 3."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−2",
+                "9"
+              ],
+              [
+                "0",
+                "3"
+              ],
+              [
+                "1",
+                "7"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "3"
+            },
+            {
+              "id": "b",
+              "text": "−2",
+              "feedback": "That appears in the x column. The range comes from the output column."
+            },
+            {
+              "id": "c",
+              "text": "9",
+              "feedback": "That is an output, but another output is smaller."
+            },
+            {
+              "id": "d",
+              "text": "7",
+              "feedback": "That is an output, but it is not the smallest."
+            }
+          ]
+        },
+        {
+          "id": "functions-3",
+          "skill": "Read the maximum from a parabola",
+          "sc": [
+            "A1.PAFR.2.3",
+            "A1.PAFR.3.3"
+          ],
+          "cc": [
+            "F-IF.4",
+            "F-IF.7a"
+          ],
+          "prompt": "What is the maximum y-value on the graph?",
+          "steps": [
+            {
+              "title": "Find the peak",
+              "text": "The graph opens downward, so the vertex is the highest point."
+            },
+            {
+              "title": "Read its height",
+              "text": "The vertex is (1, 6). Its y-value is 6."
+            },
+            {
+              "title": "Check nearby points",
+              "text": "One unit to either side gives y = 5, which is lower."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              -1,
+              3,
+              0,
+              7
+            ],
+            "series": [
+              {
+                "name": "f(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    -1,
+                    2
+                  ],
+                  [
+                    -0.75,
+                    2.9375
+                  ],
+                  [
+                    -0.5,
+                    3.75
+                  ],
+                  [
+                    -0.25,
+                    4.4375
+                  ],
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    0.25,
+                    5.4375
+                  ],
+                  [
+                    0.5,
+                    5.75
+                  ],
+                  [
+                    0.75,
+                    5.9375
+                  ],
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    1.25,
+                    5.9375
+                  ],
+                  [
+                    1.5,
+                    5.75
+                  ],
+                  [
+                    1.75,
+                    5.4375
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    2.25,
+                    4.4375
+                  ],
+                  [
+                    2.5,
+                    3.75
+                  ],
+                  [
+                    2.75,
+                    2.9375
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "That is the horizontal coordinate of the vertex. The question asks for its height."
+            },
+            {
+              "id": "b",
+              "text": "5",
+              "feedback": "That height occurs near the vertex, but the graph rises one unit higher."
+            },
+            {
+              "id": "c",
+              "text": "7",
+              "feedback": "The graph does not reach this height. Read the y-coordinate of the peak."
+            },
+            {
+              "id": "d",
+              "text": "6"
+            }
+          ]
+        },
+        {
+          "id": "functions-4",
+          "skill": "Connect a leading coefficient to a graph",
+          "sc": [
+            "A1.PAFR.3.4"
+          ],
+          "cc": [
+            "F-IF.7a",
+            "F-BF.3"
+          ],
+          "prompt": "For f(x) = ax², which a opens upward and makes f narrower than y = 2x²?",
+          "steps": [
+            {
+              "title": "Choose the sign",
+              "text": "Opening upward requires a positive coefficient."
+            },
+            {
+              "title": "Compare widths",
+              "text": "A greater positive coefficient moves the graph farther from the x-axis at the same horizontal distance. Of the listed positive values, 3 is greater than 2."
+            },
+            {
+              "title": "Check at x = 1",
+              "text": "The proposed rule gives 3, while y = 2x² gives 2. That larger vertical change makes the graph narrower."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "−3",
+              "feedback": "This magnitude narrows the graph, but a negative coefficient makes it open downward."
+            },
+            {
+              "id": "b",
+              "text": "2",
+              "feedback": "That gives the same width as the comparison graph."
+            },
+            {
+              "id": "c",
+              "text": "3"
+            },
+            {
+              "id": "d",
+              "text": "1",
+              "feedback": "A positive coefficient opens upward, but this value makes the graph wider."
+            }
+          ]
+        },
+        {
+          "id": "functions-5",
+          "skill": "Identify a vertical shift",
+          "sc": [
+            "A1.PAFR.4.1"
+          ],
+          "cc": [
+            "F-BF.3"
+          ],
+          "prompt": "Let f(x) = x² and g(x) = x² + 4. How many units upward is g shifted from f?",
+          "steps": [
+            {
+              "title": "Compare the rules",
+              "text": "The x² part is the same in both."
+            },
+            {
+              "title": "Read the added amount",
+              "text": "g adds 4 to every output, so its graph moves 4 units up."
+            },
+            {
+              "title": "Check the vertices",
+              "text": "At x = 0, f(0) = 0 and g(0) = 4."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "−4",
+              "feedback": "The constant is added, so the shift is upward."
+            },
+            {
+              "id": "b",
+              "text": "16",
+              "feedback": "The added number is outside the square. Do not square it."
+            },
+            {
+              "id": "c",
+              "text": "0",
+              "feedback": "The graphs have different y-values at the same input. The difference is the shift."
+            },
+            {
+              "id": "d",
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "id": "functions-6",
+          "skill": "Identify a function family from a table",
+          "sc": [
+            "A1.PAFR.4.2"
+          ],
+          "cc": [
+            "F-IF.4",
+            "F-LE.1"
+          ],
+          "prompt": "Which numbered family fits the table?\n1 Linear   2 Exponential\n3 Quadratic   4 Absolute value",
+          "steps": [
+            {
+              "title": "Compare equally spaced inputs",
+              "text": "x increases by 1 in each row."
+            },
+            {
+              "title": "Look for the pattern",
+              "text": "Each value is twice the previous value."
+            },
+            {
+              "title": "Check a rule",
+              "text": "The rule y = 2·2^x gives every output."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "0",
+                "2"
+              ],
+              [
+                "1",
+                "4"
+              ],
+              [
+                "2",
+                "8"
+              ],
+              [
+                "3",
+                "16"
+              ],
+              [
+                "4",
+                "32"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "The first differences are not constant."
+            },
+            {
+              "id": "b",
+              "text": "2"
+            },
+            {
+              "id": "c",
+              "text": "3",
+              "feedback": "The second differences are not constant."
+            },
+            {
+              "id": "d",
+              "text": "4",
+              "feedback": "The slopes keep changing. A V-shaped graph has a constant slope on each side."
+            }
+          ]
+        },
+        {
+          "id": "functions-7",
+          "skill": "Compare two average rates",
+          "sc": [
+            "A1.PAFR.4.3"
+          ],
+          "cc": [
+            "F-IF.6",
+            "F-IF.9"
+          ],
+          "prompt": "The table gives f. The other rule is g(x) = 3x + 1. From x = 0 to x = 2, what is the average rate of f minus the rate of g?",
+          "steps": [
+            {
+              "title": "Find f’s rate",
+              "text": "Divide 10 − 2 by 2 to get 4."
+            },
+            {
+              "title": "Read g’s rate",
+              "text": "The slope of g is 3."
+            },
+            {
+              "title": "Compare and check",
+              "text": "4 − 3 = 1. Over two input units the total changes differ by 2."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "2"
+              ],
+              [
+                "2",
+                "10"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "1"
+            },
+            {
+              "id": "b",
+              "text": "4",
+              "feedback": "That is f’s rate alone. Subtract g’s slope."
+            },
+            {
+              "id": "c",
+              "text": "5",
+              "feedback": "Divide f’s change in output by the two-unit input change first."
+            },
+            {
+              "id": "d",
+              "text": "−1",
+              "feedback": "Subtract the rate of g from the rate of f."
+            }
+          ]
+        },
+        {
+          "id": "functions-8",
+          "skill": "Find an exponential y-intercept",
+          "sc": [
+            "A1.PAFR.2.1"
+          ],
+          "cc": [
+            "F-IF.7e",
+            "F-LE.2"
+          ],
+          "prompt": "Find the y-intercept of f(x) = 5·3^x. Give its y-value.",
+          "steps": [
+            {
+              "title": "Set x equal to zero",
+              "text": "That is where the graph meets the y-axis."
+            },
+            {
+              "title": "Evaluate the power",
+              "text": "3⁰ = 1, so f(0) = 5 × 1 = 5."
+            },
+            {
+              "title": "Check the point",
+              "text": "The y-intercept is (0, 5)."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "3",
+              "feedback": "That is the growth factor, not the initial value."
+            },
+            {
+              "id": "b",
+              "text": "15",
+              "feedback": "That is f(1). At the y-intercept the input is zero."
+            },
+            {
+              "id": "c",
+              "text": "5"
+            },
+            {
+              "id": "d",
+              "text": "0",
+              "feedback": "The x-coordinate is zero. Calculate the y-coordinate."
+            }
+          ]
+        },
+        {
+          "id": "functions-9",
+          "skill": "Compare consecutive increases",
+          "sc": [
+            "A1.PAFR.2.10"
+          ],
+          "cc": [
+            "F-LE.1a"
+          ],
+          "prompt": "From x = 1 to x = 2, how much more does E increase than L?",
+          "steps": [
+            {
+              "title": "Find L’s change",
+              "text": "8 − 6 = 2."
+            },
+            {
+              "title": "Find E’s change",
+              "text": "8 − 4 = 4."
+            },
+            {
+              "title": "Compare and check",
+              "text": "4 − 2 = 2. Adding 2 to L’s increase gives E’s increase."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "L(x)",
+              "E(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "4",
+                "2"
+              ],
+              [
+                "1",
+                "6",
+                "4"
+              ],
+              [
+                "2",
+                "8",
+                "8"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "4",
+              "feedback": "That is E’s increase alone. Subtract the increase in L."
+            },
+            {
+              "id": "b",
+              "text": "2"
+            },
+            {
+              "id": "c",
+              "text": "−2",
+              "feedback": "That is L’s increase minus E’s. The prompt asks for the opposite order."
+            },
+            {
+              "id": "d",
+              "text": "6",
+              "feedback": "Compare the increases by subtracting them."
+            }
+          ]
+        },
+        {
+          "id": "functions-10",
+          "skill": "Find a parabola’s axis of symmetry",
+          "sc": [
+            "A1.PAFR.2.3",
+            "A1.PAFR.3.3"
+          ],
+          "cc": [
+            "F-IF.7a",
+            "F-IF.8a"
+          ],
+          "prompt": "What is the x-value of the axis of symmetry of f(x) = (x − 2)² + 4?",
+          "steps": [
+            {
+              "title": "Find the vertex input",
+              "text": "The square equals zero when x − 2 = 0, so x = 2."
+            },
+            {
+              "title": "Read the axis",
+              "text": "The vertical line through that input is x = 2."
+            },
+            {
+              "title": "Check symmetry",
+              "text": "At x = 1 and x = 3 the square is 1, so both heights equal 5."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "−2",
+              "feedback": "The square is zero at x = 2. The minus sign is inside the square."
+            },
+            {
+              "id": "b",
+              "text": "4",
+              "feedback": "That is the vertical shift and the vertex height."
+            },
+            {
+              "id": "c",
+              "text": "3",
+              "feedback": "The axis goes directly through the vertex, rather than one unit to its right."
+            },
+            {
+              "id": "d",
+              "text": "2"
+            }
+          ]
+        },
+        {
+          "id": "functions-11",
+          "skill": "Find a linear x-intercept",
+          "sc": [
+            "A1.PAFR.2.3"
+          ],
+          "cc": [
+            "A-REI.10",
+            "F-IF.7a"
+          ],
+          "prompt": "Find the x-coordinate of the x-intercept of y = 3x − 9.",
+          "steps": [
+            {
+              "title": "Set y to zero",
+              "text": "On the x-axis all points have y = 0."
+            },
+            {
+              "title": "Solve",
+              "text": "Add 9 and divide by 3 to get x = 3."
+            },
+            {
+              "title": "Check",
+              "text": "3 × 3 − 9 = 0, so the point is on the x-axis."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "−3",
+              "feedback": "After adding 9 to both sides, the right side is positive."
+            },
+            {
+              "id": "b",
+              "text": "9",
+              "feedback": "Divide by the coefficient of x after moving the constant."
+            },
+            {
+              "id": "c",
+              "text": "3"
+            },
+            {
+              "id": "d",
+              "text": "0",
+              "feedback": "At the x-intercept y is zero. x may be nonzero."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

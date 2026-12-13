@@ -52,7 +52,7 @@ In a source test document, the top level provides `id`, `title`, `revision`, and
 
 The build follows this sequence.
 
-1. Read the filenames directly under `tests/`, keep `.json` files, and sort by filename. Require at least one test.
+1. Read the filenames directly under `tests/`, keep `.json` files, and sort by filename with numeric ordering so Test 10 follows Test 9. Require at least one test.
 2. Parse each test and validate it against the schema. The dependency-free validator implements the schema keywords used by this project, including the tagged variants and references into `$defs`.
 3. Check rules that depend on relationships between fields. These include unique test, section, question, and option IDs in their respective scopes, distinct choice text, a valid correct choice ID, required distractor feedback, parsable and distinct numeric values, rectangular tables, and increasing graph bounds. Report the test file and the relevant field path.
 4. After all tests pass validation, copy `src/` and the schema into `dist/`, update `dist/tests/`, remove stale test JSON files from that output directory, and write `dist/catalog.json`. The catalog contains only `{ id, title, file }` entries.
@@ -133,7 +133,7 @@ The existing private ChatGPT Site remains a separate static deployment. Its host
 
 ## 7. Verification and extension points
 
-- **Automated checks** cover supported numeric forms and invalid input, all 300 keyed answers, all authored distractors, and a fixture that discovers an extra test and rejects an invalid correct-choice reference. The checks verify section counts and all 31 curriculum indicators on each 40-question form, plus the suffix and four distinct numeric options for every question on forms 7–9.
+- **Automated checks** cover supported numeric forms and invalid input, all 420 keyed answers, all authored distractors, and a fixture that discovers an extra test and rejects an invalid correct-choice reference. The checks verify numeric catalog ordering, all 31 curriculum indicators on each 40-question form, and the suffix and four distinct numeric options on forms 7–12.
 - **Browser checks** exercised entry and error feedback, keyboard submission, correct retries with first-attempt results, section and test changes, review, restoration after reload, and a narrow mobile layout.
 - **Release checks** include loading the public app and catalog without credentials and confirming that every test listed in the catalog can be fetched directly.
 - **Adding tests** uses the existing schema, grader, and build. Introducing a new answer or visual type requires coordinated changes to the schema, validator, rendering or grading logic, and tests. Changing the persisted state format requires an explicit compatibility decision for existing saved attempts.

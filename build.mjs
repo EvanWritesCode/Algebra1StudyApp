@@ -1,7 +1,8 @@
 import { cp, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { close, parseNumber } from './src/answers.mjs';
+import { close, normalizeText, parseNumber } from './src/answers.mjs';
+import { defaultSubject, subjects } from './src/subjects.mjs';
 
 const defaultRoot = fileURLToPath(new URL('.', import.meta.url));
 
@@ -47,7 +48,18 @@ function unique(ids, id, field) {
   ids.add(id);
 }
 
-function validateQuestion(question, field) {
+function validateQuestion(question, field, subject, passages) {
+  if (subject === defaultSubject) {
+    if (question.type === 'text' || question.passage) throw Error(`${field}: Spanish question in Algebra test`);
+    for (const key of ['sc', 'cc']) {
+      if (!Object.hasOwn(question, key)) throw Error(`${field}.${key}: required`);
+    }
+  } else if (question.type === 'number' || question.sc || question.cc || question.visual) {
+    throw Error(`${field}: Algebra question fields in Spanish test`);
+  }
+  if (question.passage && !passages.has(question.passage)) {
+    throw Error(`${field}.passage: references an unknown passage`);
+  }
   if (question.type === 'choice') {
     const ids = new Set();
     const labels = new Set();
@@ -58,6 +70,11 @@ function validateQuestion(question, field) {
     if (!ids.has(question.correct)) throw Error(`${field}.correct: references an unknown choice`);
     question.options.forEach((option, i) => {
       if (option.id !== question.correct && !option.feedback) throw Error(`${field}.options[${i}].feedback: required for an incorrect answer`);
+    });
+  } else if (question.type === 'text') {
+    const answers = new Set();
+    question.accepted.forEach((answer, i) => {
+      unique(answers, normalizeText(answer), `${field}.accepted[${i}]`);
     });
   } else {
     const correct = parseNumber(question.correct);
@@ -84,7 +101,8 @@ function validateQuestion(question, field) {
 export async function build(root = defaultRoot) {
   const source = join(root, 'tests');
   const dist = join(root, 'dist');
-  const files = (await readdir(source)).filter(name => name.endsWith('.json')).sort();
+  const files = (await readdir(source)).filter(name => name.endsWith('.json'))
+    .sort((left, right) => left.localeCompare(right, 'en', { numeric: true }));
   const schema = JSON.parse(await readFile(join(root, 'test.schema.json'), 'utf8'));
   if (!files.length) throw Error('tests: add at least one .json test');
   const tests = [];
@@ -94,6 +112,11 @@ export async function build(root = defaultRoot) {
       const test = JSON.parse(await readFile(join(source, file), 'utf8'));
       validate(test, schema, '$', schema.$defs);
       unique(testIds, test.id, '$.id');
+      const subject = test.subject ?? defaultSubject;
+      if (!Object.hasOwn(subjects, subject)) throw Error('$.subject: unknown subject');
+      if (subject === defaultSubject && test.passages) throw Error('$.passages: only Spanish tests support passages');
+      const passages = new Set();
+      test.passages?.forEach((passage, i) => unique(passages, passage.id, `$.passages[${i}].id`));
       const sections = new Set();
       const questions = new Set();
       for (const [i, section] of test.sections.entries()) {
@@ -102,10 +125,10 @@ export async function build(root = defaultRoot) {
         section.questions.forEach((question, j) => {
           const questionField = `${field}.questions[${j}]`;
           unique(questions, question.id, `${questionField}.id`);
-          validateQuestion(question, questionField);
+          validateQuestion(question, questionField, subject, passages);
         });
       }
-      tests.push({ id: test.id, title: test.title, file });
+      tests.push({ id: test.id, title: test.title, file, subject });
     } catch (error) {
       throw Error(`tests/${file} ${error.message}`);
     }

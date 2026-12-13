@@ -79,6 +79,21 @@ const multipleChoiceKeys = [
     '5 −8 −3 7 −3 11 −2 2 −14 4/5 6 3 4 7 −2 2 24',
     '47 −3 3 −6 4 2 2 10 7 13 4',
   ],
+  [
+    '7 5 6 27 60 35 0.9 3 0.8 3 7 5',
+    '4 16 −5 6 4 1 7 −2 5 9 3 12 14 2 2 2 3',
+    '14 2 5 −2 3 1 1 4 3 3 4',
+  ],
+  [
+    '8 6 12 9 75 35 −0.9 −2 −0.6 −2 8 5',
+    '2 20 −7 5 3 −3 9 2 7 16 3 12 22 3 3 3 5',
+    '11 3 6 3 4 2 1 5 2 2 3',
+  ],
+  [
+    '9 8 10 64 70 30 0.9 2 0.9 4 12 5',
+    '6 15 −3 7 5 5 11 −3 6 25 4/3 17 22 2 4 4 4',
+    '14 4 8 −5 2 3 3 3 4 4 3',
+  ],
 ];
 
 const indicatorGroups = [['DPSR.1', 4], ['DPSR.2', 3], ['MGSR.1', 1], ['NR.1', 1], ['NR.2', 1],
@@ -153,7 +168,8 @@ test('each MC form has 40 questions, four distinct numeric choices, and full blu
   for (const [index, sections] of multipleChoiceKeys.entries()) {
     const formNumber = index + 7;
     const form = await readJson(`tests/practice-${formNumber}.json`);
-    assert.equal(form.title, `Honors Practice Test ${formNumber} MC`);
+    const title = formNumber < 10 ? 'Honors Practice Test' : 'Honors Core Review';
+    assert.equal(form.title, `${title} ${formNumber} MC`);
     assert.deepEqual(form.sections.map(section => section.questions.length), [12, 17, 11], form.id);
     const questions = checkQuestions(form, sections.flatMap(section => section.split(' ')));
     const indicators = new Set(questions.flatMap(question => question.sc));
@@ -188,7 +204,9 @@ test('discovers an extra test and reports invalid answer references', async () =
     await build(fixture);
     const catalog = await readJson(join(fixture, 'dist/catalog.json'));
     const files = await readdir(join(fixture, 'tests'));
-    assert.deepEqual(catalog.map(item => item.file), files.filter(name => name.endsWith('.json')).sort());
+    assert.deepEqual(catalog.map(item => item.file).sort(), files.filter(name => name.endsWith('.json')).sort());
+    const numberedIds = catalog.map(item => item.id).filter(id => /^practice-\d+$/.test(id));
+    assert.deepEqual(numberedIds.slice(0, 12), Array.from({ length: 12 }, (_, index) => `practice-${index + 1}`));
     const added = catalog.find(item => item.id === form.id);
     assert.equal(added.file, 'practice-fixture.json');
     assert.equal((await readJson(join(fixture, 'dist', 'tests', added.file))).id, form.id);
