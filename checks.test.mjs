@@ -63,6 +63,24 @@ const calculationKeys = [
   ],
 ];
 
+const multipleChoiceKeys = [
+  [
+    '24 8/7 3 1/216 45 20 0.9 4 0.859 19 38 7',
+    '4 −7 −3 5 3 2 −3 6 −11 4/3 5 5 3 5 −2 4 37',
+    '2 −4 2 −5 3 3 3 8 10 7 5',
+  ],
+  [
+    '30 15/11 5 1/32 70 30 −0.9 −4 −0.745 28 17 7',
+    '−2 −9 −4 3 5 2 3 8 −3 3 4 −4 2 9 2 −3 67',
+    '40 −7 −2 −7 −2 4 4 7 1 5 7',
+  ],
+  [
+    '30 10/6 3 1/125 40 35 0.9 5 0.913 12 35 9',
+    '5 −8 −3 7 −3 11 −2 2 −14 4/5 6 3 4 7 −2 2 24',
+    '47 −3 3 −6 4 2 2 10 7 13 4',
+  ],
+];
+
 const indicatorGroups = [['DPSR.1', 4], ['DPSR.2', 3], ['MGSR.1', 1], ['NR.1', 1], ['NR.2', 1],
   ['PAFR.1', 4], ['PAFR.2', 10], ['PAFR.3', 4], ['PAFR.4', 3]];
 const blueprintIndicators = indicatorGroups.flatMap(([prefix, count]) =>
@@ -126,6 +144,31 @@ test('each 40-question form has verified answers, a numeric majority, and all 31
       const displayedProblem = JSON.stringify([question.prompt, question.visual]);
       assert.ok(!promptsWithVisuals.has(displayedProblem), `${context}: duplicate problem`);
       promptsWithVisuals.add(displayedProblem);
+    }
+  }
+});
+
+test('each MC form has 40 questions, four distinct numeric choices, and full blueprint coverage', async () => {
+  const displayedProblems = new Set();
+  for (const [index, sections] of multipleChoiceKeys.entries()) {
+    const formNumber = index + 7;
+    const form = await readJson(`tests/practice-${formNumber}.json`);
+    assert.equal(form.title, `Honors Practice Test ${formNumber} MC`);
+    assert.deepEqual(form.sections.map(section => section.questions.length), [12, 17, 11], form.id);
+    const questions = checkQuestions(form, sections.flatMap(section => section.split(' ')));
+    const indicators = new Set(questions.flatMap(question => question.sc));
+    assert.deepEqual([...indicators].sort(), blueprintIndicators, form.id);
+    for (const question of questions) {
+      const context = `${form.id}/${question.id}`;
+      assert.equal(question.type, 'choice', context);
+      assert.equal(question.options.length, 4, context);
+      const values = question.options.map(option => parseNumber(option.text));
+      assert.ok(values.every(value => value !== null), `${context}: nonnumeric choice`);
+      assert.equal(new Set(values).size, 4, `${context}: equivalent choices`);
+      assert.ok(question.cc.length, `${context}: missing Common Core tags`);
+      const displayedProblem = JSON.stringify([question.prompt, question.visual]);
+      assert.ok(!displayedProblems.has(displayedProblem), `${context}: duplicate problem`);
+      displayedProblems.add(displayedProblem);
     }
   }
 });

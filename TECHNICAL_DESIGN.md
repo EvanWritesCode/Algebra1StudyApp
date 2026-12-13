@@ -133,7 +133,7 @@ The existing private ChatGPT Site remains a separate static deployment. Its host
 
 ## 7. Verification and extension points
 
-- **Automated checks** cover supported numeric forms and invalid input, all 180 keyed answers, all authored distractors, and a fixture that discovers an extra test and rejects an invalid correct-choice reference. The checks also verify the section counts and coverage of all 31 curriculum indicators on each 40-question form.
+- **Automated checks** cover supported numeric forms and invalid input, all 300 keyed answers, all authored distractors, and a fixture that discovers an extra test and rejects an invalid correct-choice reference. The checks verify section counts and all 31 curriculum indicators on each 40-question form, plus the suffix and four distinct numeric options for every question on forms 7–9.
 - **Browser checks** exercised entry and error feedback, keyboard submission, correct retries with first-attempt results, section and test changes, review, restoration after reload, and a narrow mobile layout.
 - **Release checks** include loading the public app and catalog without credentials and confirming that every test listed in the catalog can be fetched directly.
 - **Adding tests** uses the existing schema, grader, and build. Introducing a new answer or visual type requires coordinated changes to the schema, validator, rendering or grading logic, and tests. Changing the persisted state format requires an explicit compatibility decision for existing saved attempts.

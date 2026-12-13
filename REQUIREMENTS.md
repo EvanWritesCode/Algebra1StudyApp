@@ -6,13 +6,13 @@ Help a high school student in Wando High School’s **Algebra 1 Honors (411400HW
 
 The app opens directly to a problem. A student can start from a shared link, study at their own pace, stop and resume on the same browser, and revisit problems they missed. The main measure of success is whether a student can understand what to do differently after a wrong answer.
 
-The app contains six cumulative, untimed Honors practice tests. Tests 1–3 have 20 questions each and mix calculations with contextual reasoning. Tests 4–6 have 40 questions each and emphasize calculations, equations, tables, and graphs. The statewide EOCEP has 50 operational items. [South Carolina 2026–27 EOCEP Algebra 1 blueprint](https://ed.sc.gov/tests/tests-files/eocep-files/eocep-algebra-1-blueprint/)
+The app contains nine cumulative, untimed Honors practice tests. Tests 1–3 have 20 questions each and mix calculations with contextual reasoning. Tests 4–9 have 40 questions each and emphasize calculations, equations, tables, and graphs. Tests 7–9 are entirely multiple choice with numeric options and use the `MC` title suffix. The statewide EOCEP has 50 operational items. [South Carolina 2026–27 EOCEP Algebra 1 blueprint](https://ed.sc.gov/tests/tests-files/eocep-files/eocep-algebra-1-blueprint/)
 
 Scope excludes class rosters, teacher dashboards, accounts, cloud synchronization, timed exams, and automated grading of handwritten work or unrestricted symbolic expressions.
 
 ## 2. Curriculum and question bank
 
-| Section | Tests 1–3, per test | Tests 4–6, per test | Representative skills across the question bank |
+| Section | Tests 1–3, per test | Tests 4–9, per test | Representative skills across the question bank |
 | --- | ---: | ---: | --- |
 | Data, measurement, and number reasoning | 6 | 12 | Conditional-rate comparisons, judging a fitted model, correlation, signed residuals, modeling constraints, radicals, and rational exponents |
 | Patterns and algebraic reasoning | 8 | 17 | Equivalent equations, absolute-value branches, same-base exponential equations, parameters and exceptional cases, systems, quadratic forms and roots, sequences, graph intersections, and comparing linear and exponential change |
@@ -24,7 +24,8 @@ Scope excludes class rosters, teacher dashboards, accounts, cloud synchronizatio
 - **CUR-04** Cover all 31 blueprint indicators across the three initial tests and on each 40-question test individually. Each test must include all three sections and at least three representative problems per section. Use different questions across forms and include direct calculations, tables, graphs, and modeling.
 - **CUR-05** Write original practice items. Check each prompt for a clear task, enough information, and a unique correct response under the stated conditions. Verify calculations, solution logic, distractors, units, graph coordinates, and table values before publication.
 - **CUR-06** Each test must include at least eight items with an Honors-level reasoning decision, distributed as at least two in data and number reasoning, four in algebraic reasoning, and two in functional reasoning. A qualifying task requires students to justify a conclusion, handle an exceptional case, connect representations or mathematical ideas, or evaluate a model or the feasibility of a solution. Use some procedural items for fluency and review. The eight-item target is a design decision for these practice forms. [South Carolina Honors mathematics guidance](https://ed.sc.gov/sites/scdoe/assets/File/instruction/standards/Advanced%20Programs/Honors%20Framework%20Implementation%20Guide%20-%20Appendix%20A%20-%20April%2011%202017.pdf#page=25)
-- **CUR-07** Give each longer test 24 numeric-entry problems and 16 single-choice problems for responses such as equations, intervals, or graph descriptions. Prefer direct mathematical prompts. Use concise context when an indicator requires units, a model interpretation, or a real-world constraint. The regression items call for a calculator’s linear regression feature, and their explanations show how to read the signed correlation coefficient.
+- **CUR-07** Give Tests 4–6 24 numeric-entry problems and 16 single-choice problems each. Prefer direct mathematical prompts. Use concise context when an indicator requires units, a model interpretation, or a real-world constraint. The regression items call for a calculator’s linear regression feature, and their explanations show how to read the signed correlation coefficient.
+- **CUR-08** Give Tests 7–9 40 direct multiple-choice questions each. Every problem has four distinct numeric options and one correct answer. Include specific feedback for each wrong choice, followed by a step-by-step solution that a high school student can follow.
 
 ### Honors question-bank review
 
@@ -84,13 +85,14 @@ Each file under `tests/` represents one complete test. To add a test, drop in a 
 
 | Check | Acceptance criterion | Initial delivery evidence |
 | --- | --- | --- |
-| Curriculum coverage | Three 20-question forms with counts of 6/8/6, three 40-question forms with counts of 12/17/11, and all 31 indicators on each longer form | Automated content checks verify counts and indicator tags |
+| Curriculum coverage | Three 20-question forms with counts of 6/8/6, six 40-question forms with counts of 12/17/11, and all 31 indicators on each longer form | Automated content checks verify counts and indicator tags |
+| Multiple-choice forms | Tests 7–9 end in `MC` and each problem has four distinct numeric options | Automated content checks verify titles, option types, and numeric equivalence |
 | Honors reasoning | At least eight qualifying questions on each form, distributed across all three sections | The initial question-bank review identifies 24 revised items. The longer forms extend the same reasoning through model checks, equations, representations, and boundary cases. |
-| Answer and feedback accuracy | All 180 keys match the independently checked answers. Recognized incorrect responses return their authored feedback. Unmatched numeric answers return the fallback guidance. | Automated answer and distractor checks pass |
+| Answer and feedback accuracy | All 300 keys match the independently checked answers. Recognized incorrect responses return their authored feedback. Unmatched numeric answers return the fallback guidance. | Automated answer and distractor checks pass |
 | Input and retry | Invalid submissions leave progress unchanged. An equivalent numeric response is accepted. A successful retry preserves a first-attempt miss. | Numeric parser tests and browser checks pass |
 | Navigation and persistence | The student can change tests, jump sections, review misses, see first-attempt results, and resume a problem after reload. | Browser checks pass |
 | Mobile and keyboard | The student can read and submit a problem at a narrow viewport, use the keyboard for response and submission, and reach the feedback. | Verified at a 390-pixel viewport and with keyboard input |
 | Test extensibility | A temporary extra JSON test appears in the generated catalog after building. An invalid choice reference fails the build with the filename and question field. | Automated build fixture passes |
-| Public access | The deployed site opens without login, displays the first problem, and offers all six tests. | The public build exposes the test catalog over HTTPS. |
+| Public access | The deployed site opens without login, displays the first problem, and offers all nine tests. | The public build exposes the test catalog over HTTPS. |
 
 Run `npm test` and `npm run build` from the GitHub Pages checkout before publishing a content or code change. Use `npm start` after building to open the local preview.

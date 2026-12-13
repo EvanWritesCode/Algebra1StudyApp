@@ -1,6 +1,6 @@
 # Algebra 1 Honors Final Practice
 
-Six untimed practice tests for Wando High School Algebra 1 Honors. Tests 1–3 have 20 questions each and mix calculations with contextual problems. Tests 4–6 have 40 questions each, emphasize direct calculations, and cover all 31 South Carolina EOCEP blueprint indicators on each form. Each longer form includes 24 numeric-entry problems and 16 choice items for answers such as equations, intervals, and graph descriptions.
+Nine untimed practice tests for Wando High School Algebra 1 Honors. Tests 1–3 have 20 questions each and mix calculations with contextual problems. Tests 4–6 have 40 questions each, with 24 numeric-entry and 16 choice items. Tests 7–9 have 40 direct multiple-choice questions each, with four numeric options per question and the `MC` suffix in the title. Each 40-question form covers all 31 South Carolina EOCEP blueprint indicators.
 
 The student can practice in any order, get worked feedback immediately, and review missed questions. First-try scores and the active problem live in browser storage on the device and site address being used.
 
