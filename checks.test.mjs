@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -39,6 +39,59 @@ const answerKeys = [
   ],
 ];
 
+const calculationKeys = [
+  [
+    3, 30, '5√3/3', '1/16', '3/5', 20, 'A positive association.', 'ŷ = 2x + 5', 0.745, 3, 31, 7,
+    8, 'x = (4y − 7)/3', 'x = 2 or x = 6', 3, -9, 2, 'y = −2x + 5', '{−3, 7}', 3, '(−3 ± √41)/4',
+    'Dashed boundary y = 2x − 4, shaded below.', 'aₙ = 5 + 3(n − 1)', 'F(x) = 3·4^x', 3, 5, -2, 2,
+    21, '(−1, 8] ∪ {10}', 'x > 2.', 'f is narrower, and only g opens downward.', 'g(x) = |x − 2| + 3',
+    'Quadratic', 1, -5, 8, 5, -2,
+  ],
+  [
+    5, 24, '7√2/2', '1/27', 0.64, 25, 'A negative association.', 'ŷ = 3x + 2', 0.913, -4, 24, 8,
+    -4, 'x = (3y − 2)/5', 'x = −4 or x = 6', 8, 9, 7, 'y = 2x + 3', '{−4, 9}', 8, '(2 ± √28)/6',
+    'Solid boundary y = 2x − 5, shaded above.', 'aₙ = 16 − 2(n − 1)', 'F(x) = 7·2^x', 4, 5, 4, 9,
+    28, '{−2, 1, 4}', 'x < −1.', 'f is narrower, and only f opens downward.', 'g(x) = −2|x + 2| + 4',
+    'Absolute value', 2, -7, -2, 9, 3,
+  ],
+  [
+    4, 30, '11√5/5', 0.04, 0.6, 30, 'A positive association.', 'ŷ = −2x + 16', -0.745, 5, 19, 7,
+    7, 'x = (6y − 9)/2', 'x = −3 or x = 9', 9, 5, 7, 'y = −2x − 4', '{−6, 4}', 3, '(5 ± √17)/4',
+    'Solid boundary y = −3x − 2, shaded below.', 'aₙ = 7 + 4(n − 1)', 'F(x) = 4·3^x', 2, 8, 3, 3,
+    22, '[−5, 4) ∪ {9}', 'x > 3.', 'g is narrower, and both open downward.', 'g(x) = 2|x − 3| − 1',
+    'Exponential', 5, 2, 1, 9, 4,
+  ],
+];
+
+const indicatorGroups = [['DPSR.1', 4], ['DPSR.2', 3], ['MGSR.1', 1], ['NR.1', 1], ['NR.2', 1],
+  ['PAFR.1', 4], ['PAFR.2', 10], ['PAFR.3', 4], ['PAFR.4', 3]];
+const blueprintIndicators = indicatorGroups.flatMap(([prefix, count]) =>
+  Array.from({ length: count }, (_, i) => `A1.${prefix}.${i + 1}`)).sort();
+
+function checkQuestions(form, expectedAnswers) {
+  const questions = form.sections.flatMap(section => section.questions);
+  assert.equal(questions.length, expectedAnswers.length, form.id);
+  for (const [index, question] of questions.entries()) {
+    const context = `${form.id}/${question.id}`;
+    assert.equal(question.steps.length, 3, context);
+    assert.ok(question.steps.every(step => step.title.trim() && step.text.trim()), context);
+    if (question.type === 'number') {
+      assert.equal(grade(question, String(expectedAnswers[index])).correct, true, context);
+      for (const mistake of question.mistakes) {
+        assert.deepEqual(grade(question, mistake.value), { correct: false, answer: mistake.value, reason: mistake.feedback }, context);
+      }
+      assert.equal(grade(question, 'abc'), null, context);
+      assert.equal(grade(question, '99999').reason, question.pitfall, context);
+    } else {
+      assert.equal(grade(question, question.correct).answer, expectedAnswers[index], context);
+      for (const option of question.options.filter(item => item.id !== question.correct)) {
+        assert.deepEqual(grade(question, option.id), { correct: false, answer: option.text, reason: option.feedback }, context);
+      }
+    }
+  }
+  return questions;
+}
+
 test('accepts equivalent numeric answers and rejects invalid ones', () => {
   for (const value of ['.6', '0.60', '+.6', '3/5', ' 6 ⁄ 10 ']) assert.equal(parseNumber(value), 0.6);
   assert.equal(parseNumber('−3'), -3);
@@ -47,38 +100,37 @@ test('accepts equivalent numeric answers and rejects invalid ones', () => {
   }
 });
 
-test('all 60 keyed answers, distractors, and blueprint indicators', async () => {
+test('the three 20-question forms have correct answers, feedback, and combined blueprint coverage', async () => {
   const indicators = new Set();
   for (const [i, key] of answerKeys.entries()) {
     const form = await readJson(`tests/practice-${i + 1}.json`);
     assert.deepEqual(form.sections.map(section => section.questions.length), [6, 8, 6]);
-    const questions = form.sections.flatMap(section => section.questions);
-    for (const [j, question] of questions.entries()) {
-      const context = `${form.id}/${question.id}`;
-      question.sc.forEach(indicator => indicators.add(indicator));
-      assert.equal(question.steps.length, 3, context);
-      if (question.type === 'number') {
-        assert.equal(grade(question, String(key[j])).correct, true, context);
-        for (const mistake of question.mistakes) {
-          assert.deepEqual(grade(question, mistake.value), { correct: false, answer: mistake.value, reason: mistake.feedback }, context);
-        }
-        assert.equal(grade(question, 'abc'), null, context);
-        assert.equal(grade(question, '99999').reason, question.pitfall, context);
-      } else {
-        assert.equal(grade(question, question.correct).answer, key[j], context);
-        for (const option of question.options.filter(item => item.id !== question.correct)) {
-          assert.deepEqual(grade(question, option.id), { correct: false, answer: option.text, reason: option.feedback }, context);
-        }
-      }
-    }
+    const questions = checkQuestions(form, key);
+    questions.flatMap(question => question.sc).forEach(indicator => indicators.add(indicator));
   }
-  const expected = [['DPSR.1', 4], ['DPSR.2', 3], ['MGSR.1', 1], ['NR.1', 1], ['NR.2', 1],
-    ['PAFR.1', 4], ['PAFR.2', 10], ['PAFR.3', 4], ['PAFR.4', 3]];
-  assert.deepEqual([...indicators].sort(), expected.flatMap(([prefix, n]) =>
-    Array.from({ length: n }, (_, i) => `A1.${prefix}.${i + 1}`)).sort());
+  assert.deepEqual([...indicators].sort(), blueprintIndicators);
 });
 
-test('discovers a fourth test and reports invalid answer references', async () => {
+test('each 40-question form has verified answers, a numeric majority, and all 31 blueprint indicators', async () => {
+  const promptsWithVisuals = new Set();
+  for (const [index, key] of calculationKeys.entries()) {
+    const form = await readJson(`tests/practice-${index + 4}.json`);
+    assert.deepEqual(form.sections.map(section => section.questions.length), [12, 17, 11], form.id);
+    const questions = checkQuestions(form, key);
+    assert.equal(questions.filter(question => question.type === 'number').length, 24, form.id);
+    const indicators = new Set(questions.flatMap(question => question.sc));
+    assert.deepEqual([...indicators].sort(), blueprintIndicators, form.id);
+    for (const question of questions) {
+      const context = `${form.id}/${question.id}`;
+      assert.ok(question.cc.length, `${context}: missing Common Core tags`);
+      const displayedProblem = JSON.stringify([question.prompt, question.visual]);
+      assert.ok(!promptsWithVisuals.has(displayedProblem), `${context}: duplicate problem`);
+      promptsWithVisuals.add(displayedProblem);
+    }
+  }
+});
+
+test('discovers an extra test and reports invalid answer references', async () => {
   const parent = await realpath(tmpdir());
   const fixture = await mkdtemp(join(parent, 'algebra-build-check-'));
   try {
@@ -86,17 +138,20 @@ test('discovers a fourth test and reports invalid answer references', async () =
       await cp(path, join(fixture, path), { recursive: true });
     }
     const form = await readJson(join(fixture, 'tests/practice-1.json'));
-    form.id = 'practice-4';
-    form.title = 'Practice Test 4';
-    const file = join(fixture, 'tests/practice-4.json');
+    form.id = 'practice-fixture';
+    form.title = 'Practice Test Fixture';
+    const file = join(fixture, 'tests/practice-fixture.json');
     await writeFile(file, JSON.stringify(form));
     await build(fixture);
     const catalog = await readJson(join(fixture, 'dist/catalog.json'));
-    assert.deepEqual(catalog.map(item => item.id), ['practice-1', 'practice-2', 'practice-3', 'practice-4']);
-    assert.equal((await readJson(join(fixture, 'dist', 'tests', catalog[3].file))).id, form.id);
+    const files = await readdir(join(fixture, 'tests'));
+    assert.deepEqual(catalog.map(item => item.file), files.filter(name => name.endsWith('.json')).sort());
+    const added = catalog.find(item => item.id === form.id);
+    assert.equal(added.file, 'practice-fixture.json');
+    assert.equal((await readJson(join(fixture, 'dist', 'tests', added.file))).id, form.id);
     form.sections[0].questions[2].correct = 'missing-option';
     await writeFile(file, JSON.stringify(form));
-    await assert.rejects(build(fixture), /tests\/practice-4\.json \$\.sections\[0\]\.questions\[2\]\.correct: references an unknown choice/);
+    await assert.rejects(build(fixture), /tests\/practice-fixture\.json \$\.sections\[0\]\.questions\[2\]\.correct: references an unknown choice/);
   } finally {
     const target = await realpath(fixture);
     assert.equal(dirname(target), parent);

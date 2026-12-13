@@ -133,7 +133,7 @@ The existing private ChatGPT Site remains a separate static deployment. Its host
 
 ## 7. Verification and extension points
 
-- **Automated checks** cover supported numeric forms and invalid input, all 60 keyed answers, all authored distractors, the curriculum indicator list, and a fixture that builds a fourth test and rejects an invalid correct-choice reference.
+- **Automated checks** cover supported numeric forms and invalid input, all 180 keyed answers, all authored distractors, and a fixture that discovers an extra test and rejects an invalid correct-choice reference. The checks also verify the section counts and coverage of all 31 curriculum indicators on each 40-question form.
 - **Browser checks** exercised entry and error feedback, keyboard submission, correct retries with first-attempt results, section and test changes, review, restoration after reload, and a narrow mobile layout.
-- **Release checks** confirmed the [Honors deployment](https://github.com/EvanWritesCode/Algebra1StudyApp/actions/runs/49002203958), direct access to the live app without credentials, and a catalog with all three revised tests.
+- **Release checks** include loading the public app and catalog without credentials and confirming that every test listed in the catalog can be fetched directly.
 - **Adding tests** uses the existing schema, grader, and build. Introducing a new answer or visual type requires coordinated changes to the schema, validator, rendering or grading logic, and tests. Changing the persisted state format requires an explicit compatibility decision for existing saved attempts.

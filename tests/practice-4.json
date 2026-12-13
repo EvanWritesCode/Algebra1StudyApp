@@ -1,0 +1,2378 @@
+{
+  "$schema": "../test.schema.json",
+  "id": "practice-4",
+  "title": "Honors Practice Test 4",
+  "revision": 1,
+  "sections": [
+    {
+      "id": "data",
+      "title": "Data, measurement & number reasoning",
+      "questions": [
+        {
+          "id": "data-1",
+          "skill": "Subtract like radicals",
+          "sc": [
+            "A1.NR.1.1"
+          ],
+          "cc": [
+            "N-RN.2"
+          ],
+          "prompt": "In simplest form, √75 − 2√3 = k√3. Find k.",
+          "steps": [
+            {
+              "title": "Find the square factor",
+              "text": "75 = 25 × 3, so √75 = 5√3."
+            },
+            {
+              "title": "Subtract the coefficients",
+              "text": "Both terms contain √3. Factor it out to get (5 − 2)√3 = 3√3."
+            },
+            {
+              "title": "Check by adding back",
+              "text": "Adding 2√3 to 3√3 gives 5√3, the simplified starting radical."
+            }
+          ],
+          "type": "number",
+          "correct": "3",
+          "mistakes": [
+            {
+              "value": "7",
+              "feedback": "The question subtracts the second term. Once the radicals match, subtract their coefficients."
+            },
+            {
+              "value": "5",
+              "feedback": "That is the coefficient after simplifying the first radical. The second term still has to be subtracted."
+            }
+          ],
+          "pitfall": "Pull the perfect-square factor out of the first radical. Then combine the coefficients of the matching radicals."
+        },
+        {
+          "id": "data-2",
+          "skill": "Multiply square roots",
+          "sc": [
+            "A1.NR.1.1"
+          ],
+          "cc": [
+            "N-RN.2"
+          ],
+          "prompt": "Evaluate √20 · √45.",
+          "steps": [
+            {
+              "title": "Simplify each factor",
+              "text": "The square roots are 2√5 and 3√5."
+            },
+            {
+              "title": "Multiply",
+              "text": "The coefficients multiply to 6. The radical factors give 5, so the result is 6 × 5 = 30."
+            },
+            {
+              "title": "Square to check",
+              "text": "Because the product is positive, check that 30² = 900 = 20 × 45."
+            }
+          ],
+          "type": "number",
+          "correct": "30",
+          "mistakes": [
+            {
+              "value": "6",
+              "feedback": "Multiplying the outside coefficients gives 6, but the two remaining square roots still multiply to 5."
+            },
+            {
+              "value": "25",
+              "feedback": "Add coefficients when combining like terms. Here the radicals are multiplied, so multiply the coefficients."
+            }
+          ],
+          "pitfall": "Simplify both square roots, then use √5 · √5 = 5."
+        },
+        {
+          "id": "data-3",
+          "skill": "Rationalize a denominator",
+          "sc": [
+            "A1.NR.1.1"
+          ],
+          "cc": [
+            "N-RN.2"
+          ],
+          "prompt": "Which is equivalent to 5/√3 with a rational denominator?",
+          "steps": [
+            {
+              "title": "Choose a factor of 1",
+              "text": "Multiply the fraction by √3/√3. That leaves the value unchanged."
+            },
+            {
+              "title": "Multiply top and bottom",
+              "text": "The numerator becomes 5√3 and the denominator becomes 3."
+            },
+            {
+              "title": "Check the equivalence",
+              "text": "Dividing 5√3/3 by √3 gives 5/3, just as dividing the original 5/√3 by √3 does."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "5√3",
+              "feedback": "Multiplying the numerator by √3 also requires multiplying the denominator by √3."
+            },
+            {
+              "id": "b",
+              "text": "5/3",
+              "feedback": "Changing only the denominator changes the value. Multiply both parts by the same nonzero number."
+            },
+            {
+              "id": "c",
+              "text": "5√3/3"
+            },
+            {
+              "id": "d",
+              "text": "5√3/9",
+              "feedback": "The new denominator is √3 times itself, which is 3, not 9."
+            }
+          ]
+        },
+        {
+          "id": "data-4",
+          "skill": "Evaluate a negative rational exponent",
+          "sc": [
+            "A1.NR.2.1"
+          ],
+          "cc": [
+            "N-RN.1",
+            "N-RN.2"
+          ],
+          "prompt": "Evaluate 64^(−2/3). Enter an exact fraction or decimal.",
+          "steps": [
+            {
+              "title": "Read the denominator",
+              "text": "The 3 in the denominator calls for the cube root of 64, which is 4."
+            },
+            {
+              "title": "Apply the numerator and its sign",
+              "text": "Raise 4 to the 2 power to get 16, then take the reciprocal because the exponent is negative. The result is 1/16."
+            },
+            {
+              "title": "Check with the positive exponent",
+              "text": "The positive exponent gives 16. Multiplying 16 by its reciprocal 1/16 gives 1."
+            }
+          ],
+          "type": "number",
+          "correct": "1/16",
+          "mistakes": [
+            {
+              "value": "16",
+              "feedback": "That is the result for the positive exponent. A negative exponent takes the reciprocal."
+            },
+            {
+              "value": "1/4",
+              "feedback": "That takes the root and reciprocal but skips the power 2."
+            },
+            {
+              "value": "-0.0625",
+              "feedback": "The minus sign in the exponent means reciprocal. It does not make the positive base negative."
+            }
+          ],
+          "pitfall": "Read the exponent as root, power, and reciprocal. A negative exponent does not make a positive base negative."
+        },
+        {
+          "id": "data-5",
+          "skill": "Find a conditional relative frequency",
+          "sc": [
+            "A1.DPSR.1.1"
+          ],
+          "cc": [
+            "S-ID.5"
+          ],
+          "prompt": "Find the fraction of Group A entries marked Yes.",
+          "steps": [
+            {
+              "title": "Find the correct group",
+              "text": "Only the Group A row belongs in this calculation. Its total is 18 + 12 = 30."
+            },
+            {
+              "title": "Form the fraction",
+              "text": "The Yes count is 18, so the relative frequency is 18/30."
+            },
+            {
+              "title": "Check the two outcomes",
+              "text": "The Yes fraction and the No fraction add to (18 + 12)/30 = 1."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "Group",
+              "Yes",
+              "No"
+            ],
+            "rows": [
+              [
+                "A",
+                "18",
+                "12"
+              ],
+              [
+                "B",
+                "14",
+                "6"
+              ]
+            ]
+          },
+          "type": "number",
+          "correct": "18/30",
+          "mistakes": [
+            {
+              "value": "18/50",
+              "feedback": "That divides by all entries. The condition Group A limits the denominator to that row."
+            },
+            {
+              "value": "12/30",
+              "feedback": "That gives the No fraction in Group A. Use the Yes count as the numerator."
+            }
+          ],
+          "pitfall": "Use the total for Group A as the denominator and the Yes count in that row as the numerator."
+        },
+        {
+          "id": "data-6",
+          "skill": "Compare conditional percentages",
+          "sc": [
+            "A1.DPSR.2.1"
+          ],
+          "cc": [
+            "S-ID.5"
+          ],
+          "prompt": "How many percentage points higher is the Success rate in row A than in row B? Enter a number.",
+          "steps": [
+            {
+              "title": "Find the rates",
+              "text": "Row A gives 16/20 = 80%. Row B gives 15/25 = 60%."
+            },
+            {
+              "title": "Subtract the percentages",
+              "text": "80 − 60 = 20 percentage points."
+            },
+            {
+              "title": "Check the difference",
+              "text": "Adding 20 points to 60% gives 80%, the rate in row A."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "Row",
+              "Success",
+              "Other"
+            ],
+            "rows": [
+              [
+                "A",
+                "16",
+                "4"
+              ],
+              [
+                "B",
+                "15",
+                "10"
+              ]
+            ]
+          },
+          "type": "number",
+          "correct": "20",
+          "mistakes": [
+            {
+              "value": "0.2",
+              "feedback": "That is the difference in decimal form. Multiply by 100 to express it in percentage points."
+            },
+            {
+              "value": "1",
+              "feedback": "That compares success counts. Divide by each row’s own total to compare rates."
+            },
+            {
+              "value": "-20",
+              "feedback": "That subtracts A from B. The question asks how much higher A is, so subtract B from A."
+            }
+          ],
+          "pitfall": "Calculate each row’s success rate separately. Subtract the two percentages in the requested order."
+        },
+        {
+          "id": "data-7",
+          "skill": "Read the direction of a scatterplot",
+          "sc": [
+            "A1.DPSR.1.2"
+          ],
+          "cc": [
+            "S-ID.6"
+          ],
+          "prompt": "Which description matches the scatterplot?",
+          "steps": [
+            {
+              "title": "Read the ends",
+              "text": "The point at x = 0 has y = 8, and the point at x = 5 has y = 17."
+            },
+            {
+              "title": "Identify the trend",
+              "text": "As x moves to the right, y generally rises. That is a positive association."
+            },
+            {
+              "title": "Check the middle",
+              "text": "The middle points generally follow the same direction. Small departures from a line do not erase the trend."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              6,
+              0,
+              20
+            ],
+            "series": [
+              {
+                "name": "Data",
+                "mode": "points",
+                "points": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    1,
+                    11
+                  ],
+                  [
+                    2,
+                    11
+                  ],
+                  [
+                    3,
+                    15
+                  ],
+                  [
+                    4,
+                    16
+                  ],
+                  [
+                    5,
+                    17
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "A negative association.",
+              "feedback": "Read the point cloud from left to right. The typical y-value increases as x increases."
+            },
+            {
+              "id": "b",
+              "text": "No association.",
+              "feedback": "The points follow a clear overall direction even though they do not lie exactly on a line."
+            },
+            {
+              "id": "c",
+              "text": "Every point lies on one straight line.",
+              "feedback": "The points have an overall straight-line pattern, but individual points deviate from it."
+            },
+            {
+              "id": "d",
+              "text": "A positive association."
+            }
+          ]
+        },
+        {
+          "id": "data-8",
+          "skill": "Choose a reasonable line of fit",
+          "sc": [
+            "A1.DPSR.1.3"
+          ],
+          "cc": [
+            "S-ID.6c"
+          ],
+          "prompt": "Choose a reasonable line of fit for the scatterplot.",
+          "steps": [
+            {
+              "title": "Estimate the intercept",
+              "text": "At x = 0, the plot is near y = 5."
+            },
+            {
+              "title": "Estimate the slope",
+              "text": "From x = 0 to x = 5, y changes by 10. Divide by the run of 5 to get slope 2."
+            },
+            {
+              "title": "Check a middle point",
+              "text": "At x = 2 this equation predicts 9. The plotted y-value is 10, a difference of one unit."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              6,
+              0,
+              18
+            ],
+            "series": [
+              {
+                "name": "Data",
+                "mode": "points",
+                "points": [
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    1,
+                    7
+                  ],
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    3,
+                    10
+                  ],
+                  [
+                    4,
+                    13
+                  ],
+                  [
+                    5,
+                    15
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "ŷ = −2x + 5",
+              "feedback": "This line has the wrong direction. Its y-values move opposite to the trend as x increases."
+            },
+            {
+              "id": "b",
+              "text": "ŷ = 2x + 9",
+              "feedback": "The slope matches the trend, but the y-intercept shifts the line roughly four units too high."
+            },
+            {
+              "id": "c",
+              "text": "ŷ = 2x + 5"
+            },
+            {
+              "id": "d",
+              "text": "ŷ = 4x + 5",
+              "feedback": "This slope doubles the rise or fall per unit. It misses the far end of the point cloud."
+            }
+          ]
+        },
+        {
+          "id": "data-9",
+          "skill": "Find a correlation coefficient",
+          "sc": [
+            "A1.DPSR.1.4"
+          ],
+          "cc": [
+            "S-ID.6c",
+            "S-ID.8"
+          ],
+          "prompt": "Use linear regression on the table. Enter the correlation coefficient r rounded to three decimal places.",
+          "steps": [
+            {
+              "title": "Enter paired lists",
+              "text": "Use 0, 1, 2, 3 for x and 5, 4, 5, 8 for y, keeping the rows paired."
+            },
+            {
+              "title": "Run linear regression",
+              "text": "The least-squares line is ŷ = x + 4. The regression gives r ≈ 0.745. If only r² appears, use its unrounded square root and the slope’s sign."
+            },
+            {
+              "title": "Check the sign",
+              "text": "The fitted slope is 1, so r is positive. Its magnitude is between 0 and 1."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "0",
+                "5"
+              ],
+              [
+                "1",
+                "4"
+              ],
+              [
+                "2",
+                "5"
+              ],
+              [
+                "3",
+                "8"
+              ]
+            ]
+          },
+          "type": "number",
+          "correct": "0.745",
+          "mistakes": [
+            {
+              "value": "0.556",
+              "feedback": "That is r². For r, take the square root of r² and use the sign of the fitted slope."
+            },
+            {
+              "value": "-0.745",
+              "feedback": "The size is right. The sign of r follows the slope of the fitted line."
+            }
+          ],
+          "pitfall": "Enter x and y in paired lists and run linear regression. Read r, or recover its sign from the slope if your calculator shows only r²."
+        },
+        {
+          "id": "data-10",
+          "skill": "Interpret a signed rate",
+          "sc": [
+            "A1.DPSR.2.2"
+          ],
+          "cc": [
+            "S-ID.7"
+          ],
+          "prompt": "A fitted line is ŷ = 3x + 12, where x is in seconds and y is in centimeters. What is the signed rate in centimeters per second?",
+          "steps": [
+            {
+              "title": "Identify the slope",
+              "text": "In ŷ = mx + b, the multiplier m of x gives the change in y per unit of x. Here m = 3."
+            },
+            {
+              "title": "Attach the units",
+              "text": "A change of 1 second gives a predicted change of 3 centimeters."
+            },
+            {
+              "title": "Check using two inputs",
+              "text": "At x = 0 the prediction is 12, and at x = 1 it is 15. The difference is 3."
+            }
+          ],
+          "type": "number",
+          "correct": "3",
+          "mistakes": [
+            {
+              "value": "12",
+              "feedback": "That is the predicted y-value at x = 0. The rate is the coefficient of x."
+            },
+            {
+              "value": "-3",
+              "feedback": "The magnitude is right. Keep the sign of the coefficient, because it gives the direction of change."
+            }
+          ],
+          "pitfall": "In slope-intercept form, the signed rate is the coefficient multiplying the input."
+        },
+        {
+          "id": "data-11",
+          "skill": "Predict with a linear fit",
+          "sc": [
+            "A1.DPSR.2.3"
+          ],
+          "cc": [
+            "S-ID.6a"
+          ],
+          "prompt": "The fit ŷ = 4x + 3 was made from x-values 1, 3, 5, 6. Evaluate the prediction at x = 7.",
+          "steps": [
+            {
+              "title": "Set the input",
+              "text": "Use x = 7 in the fitted formula. This is a short extrapolation beyond the observed inputs."
+            },
+            {
+              "title": "Evaluate the fit",
+              "text": "Multiply 4 × 7 to get 28. Then add 3 to get 31."
+            },
+            {
+              "title": "Check using one smaller input",
+              "text": "At x = 6 the fit is 27. One step of 4 gives 31."
+            }
+          ],
+          "type": "number",
+          "correct": "31",
+          "mistakes": [
+            {
+              "value": "28",
+              "feedback": "That is the change term mx. Include the intercept to get the predicted output."
+            },
+            {
+              "value": "7",
+              "feedback": "That is the prediction at x = 1. Replace x with the requested input."
+            }
+          ],
+          "pitfall": "Substitute the requested x into the fitted equation. Multiply first, then combine with the intercept."
+        },
+        {
+          "id": "data-12",
+          "skill": "Apply a whole-number model constraint",
+          "sc": [
+            "A1.MGSR.1.1"
+          ],
+          "cc": [
+            "N-Q.2",
+            "N-Q.3",
+            "F-IF.5"
+          ],
+          "prompt": "n counts whole items. Given 0 ≤ 6n ≤ 43, what is the largest permitted n?",
+          "steps": [
+            {
+              "title": "Divide the inequality",
+              "text": "Divide by the positive number 6 to get 0 ≤ n ≤ 43/6."
+            },
+            {
+              "title": "Apply the counting restriction",
+              "text": "The greatest integer below that upper bound is 7."
+            },
+            {
+              "title": "Check the next count",
+              "text": "6 × 7 = 42 fits the limit. 6 × 8 = 48 is greater than 43."
+            }
+          ],
+          "type": "number",
+          "correct": "7",
+          "mistakes": [
+            {
+              "value": "8",
+              "feedback": "Rounding up gives a count that exceeds the upper limit. Check it in the original inequality."
+            },
+            {
+              "value": "43",
+              "feedback": "That is the upper limit on 6n. Divide by 6 to get a limit on the count n."
+            }
+          ],
+          "pitfall": "First solve for n. The count must be a whole number within the resulting bounds."
+        }
+      ]
+    },
+    {
+      "id": "algebra",
+      "title": "Patterns & algebraic reasoning",
+      "questions": [
+        {
+          "id": "algebra-1",
+          "skill": "Solve a linear equation on both sides",
+          "sc": [
+            "A1.PAFR.1.1",
+            "A1.PAFR.1.3"
+          ],
+          "cc": [
+            "A-REI.1",
+            "A-REI.3"
+          ],
+          "prompt": "Solve 4(x − 3) + 5 = 2x + 9.",
+          "steps": [
+            {
+              "title": "Distribute",
+              "text": "4(x − 3) = 4x − 12. After combining constants, the left side is 4x − 7."
+            },
+            {
+              "title": "Isolate x",
+              "text": "Subtract 2x from both sides and move the constant. This gives 2x = 16, so x = 8."
+            },
+            {
+              "title": "Substitute to check",
+              "text": "At x = 8, both original sides have value 25."
+            }
+          ],
+          "type": "number",
+          "correct": "8",
+          "mistakes": [
+            {
+              "value": "7/2",
+              "feedback": "That result comes from writing 4(x − 3) as 4x − 3. Multiply both terms inside the parentheses by 4."
+            },
+            {
+              "value": "16",
+              "feedback": "That is the right-hand side after collecting terms. Divide by the remaining coefficient of x."
+            }
+          ],
+          "pitfall": "Distribute across both terms. Then collect the x terms and constants with the same operation on both sides."
+        },
+        {
+          "id": "algebra-2",
+          "skill": "Rearrange a literal equation",
+          "sc": [
+            "A1.PAFR.1.2"
+          ],
+          "cc": [
+            "A-CED.4"
+          ],
+          "prompt": "Solve y = (3x + 7)/4 for x.",
+          "steps": [
+            {
+              "title": "Clear the denominator",
+              "text": "Multiply both sides by 4 to get 4y = 3x + 7."
+            },
+            {
+              "title": "Isolate x",
+              "text": "Subtract 7 and divide by 3, giving x = (4y − 7)/3."
+            },
+            {
+              "title": "Check with x = 1",
+              "text": "The original equation gives y = 10/4. The rearranged formula gives (10 − 7)/3 = 1."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "x = (4y + 7)/3",
+              "feedback": "After multiplying by 4, subtract 7 from both sides to isolate 3x."
+            },
+            {
+              "id": "b",
+              "text": "x = (4y − 7)/3"
+            },
+            {
+              "id": "c",
+              "text": "x = (y/4 − 7)/3",
+              "feedback": "The original division by 4 is undone by multiplication by 4."
+            },
+            {
+              "id": "d",
+              "text": "x = 4y − 7/3",
+              "feedback": "Divide the entire difference by 3. It is the coefficient of x after the constant is moved."
+            }
+          ]
+        },
+        {
+          "id": "algebra-3",
+          "skill": "Solve both branches of an absolute-value equation",
+          "sc": [
+            "A1.PAFR.1.3"
+          ],
+          "cc": [
+            "A-REI.1"
+          ],
+          "prompt": "Solve |3x − 12| = 6.",
+          "steps": [
+            {
+              "title": "Rewrite the distance",
+              "text": "Factor 3 out inside the bars, then divide both sides by 3. This gives |x − 4| = 2."
+            },
+            {
+              "title": "Solve both branches",
+              "text": "Use x − 4 = 2 or x − 4 = −2. The solutions are 2 and 6."
+            },
+            {
+              "title": "Check each solution",
+              "text": "The inside expression is −6 at x = 2 and 6 at x = 6. Both absolute values match the target."
+            }
+          ],
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "x = 2 or x = 6"
+            },
+            {
+              "id": "b",
+              "text": "x = 6 only.",
+              "feedback": "The inside expression may equal either the positive or negative target. Solve both branches."
+            },
+            {
+              "id": "c",
+              "text": "x = −6 or x = −2",
+              "feedback": "The center is x = 4. The solutions are a distance 2 from that center."
+            },
+            {
+              "id": "d",
+              "text": "x = −2 or x = 10",
+              "feedback": "After factoring out 3, the distance in x is 2."
+            }
+          ]
+        },
+        {
+          "id": "algebra-4",
+          "skill": "Solve a same-base exponential equation",
+          "sc": [
+            "A1.PAFR.1.3"
+          ],
+          "cc": [
+            "A-REI.1"
+          ],
+          "prompt": "Solve 4^(x + 3) = 8^(x + 1).",
+          "steps": [
+            {
+              "title": "Use a common base",
+              "text": "4 = 2^2 and 8 = 2^3. Their exponents become 2(x + 3) and 3(x + 1)."
+            },
+            {
+              "title": "Solve the exponent equation",
+              "text": "A power of 2 increases as its exponent increases, so the exponents must be equal. After collecting terms, x = 3. Thus x = 3."
+            },
+            {
+              "title": "Check the powers",
+              "text": "Substituting 3 gives the same exponent 12 on both sides."
+            }
+          ],
+          "type": "number",
+          "correct": "3",
+          "mistakes": [
+            {
+              "value": "-3",
+              "feedback": "After distributing the exponents, move the constants and the x terms to opposite sides before dividing. Check the sign."
+            },
+            {
+              "value": "4",
+              "feedback": "The constant difference must be divided by the difference between the x coefficients."
+            }
+          ],
+          "pitfall": "Rewrite the bases as powers of 2. When the bases match, use equality of the exponents."
+        },
+        {
+          "id": "algebra-5",
+          "skill": "Subtract polynomials",
+          "sc": [
+            "A1.PAFR.1.4"
+          ],
+          "cc": [
+            "A-APR.1"
+          ],
+          "prompt": "Find the coefficient of x after simplifying (5x² − 6x + 4) − (2x² + 3x − 8).",
+          "steps": [
+            {
+              "title": "Distribute the minus",
+              "text": "The second polynomial contributes −2x² − 3x + 8."
+            },
+            {
+              "title": "Combine the x terms",
+              "text": "Subtract the x-coefficients: −6 − 3 = −9. The full simplified expression is 3x² − 9x + 12."
+            },
+            {
+              "title": "Check with x = 1",
+              "text": "The original difference at x = 1 is 3 − (−3) = 6. The simplified expression gives the same value."
+            }
+          ],
+          "type": "number",
+          "correct": "-9",
+          "mistakes": [
+            {
+              "value": "-3",
+              "feedback": "Distribute the minus sign to each term of the second polynomial, including its x term."
+            },
+            {
+              "value": "3",
+              "feedback": "That is the coefficient of x². Combine the x terms to answer the question."
+            }
+          ],
+          "pitfall": "Subtract every term of the second polynomial. Combine only the terms that contain x to the first power."
+        },
+        {
+          "id": "algebra-6",
+          "skill": "Multiply binomials",
+          "sc": [
+            "A1.PAFR.1.4"
+          ],
+          "cc": [
+            "A-APR.1"
+          ],
+          "prompt": "Find the coefficient of x in (2x + 3)(4x − 5).",
+          "steps": [
+            {
+              "title": "Distribute both factors",
+              "text": "The x² term is 8x². The x-coefficients from the cross-products are −10 and 12. The constant is −15."
+            },
+            {
+              "title": "Combine like terms",
+              "text": "−10 + 12 = 2. The product is 8x² + 2x − 15."
+            },
+            {
+              "title": "Check at x = 1",
+              "text": "The factors give 5 × (−1) = −5. The expanded expression gives the same value."
+            }
+          ],
+          "type": "number",
+          "correct": "2",
+          "mistakes": [
+            {
+              "value": "-10",
+              "feedback": "That is one cross-product. The other comes from multiplying the first constant by the second x term."
+            },
+            {
+              "value": "8",
+              "feedback": "That is the coefficient of x². Use the cross-products for the x coefficient."
+            }
+          ],
+          "pitfall": "Multiply each term by both terms in the other factor. Add the two cross-products to get the x coefficient."
+        },
+        {
+          "id": "algebra-7",
+          "skill": "Convert standard form to slope-intercept form",
+          "sc": [
+            "A1.PAFR.2.1"
+          ],
+          "cc": [
+            "A-CED.4",
+            "F-IF.7a"
+          ],
+          "prompt": "Which equation is equivalent to 6x + 3y = 15 and shows the slope and y-intercept?",
+          "steps": [
+            {
+              "title": "Move the x term",
+              "text": "Subtract 6x from both sides. Now 3y = −6x + 15."
+            },
+            {
+              "title": "Divide by 3",
+              "text": "Divide both terms on the right by 3. Then y = −2x + 5."
+            },
+            {
+              "title": "Check the intercept",
+              "text": "At x = 0 the original equation becomes 3y = 15, so y = 5."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "y = 2x + 5",
+              "feedback": "Moving the x term to the other side changes its sign."
+            },
+            {
+              "id": "b",
+              "text": "y = −2x + 5"
+            },
+            {
+              "id": "c",
+              "text": "y = −2x + 15",
+              "feedback": "Divide the constant by 3 along with the x term."
+            },
+            {
+              "id": "d",
+              "text": "y = 6x + 5",
+              "feedback": "The original x coefficient is neither the moved coefficient nor the slope after dividing."
+            }
+          ]
+        },
+        {
+          "id": "algebra-8",
+          "skill": "Find zeros by factoring",
+          "sc": [
+            "A1.PAFR.2.2"
+          ],
+          "cc": [
+            "A-SSE.3a",
+            "A-REI.4b"
+          ],
+          "prompt": "Which are the full set of zeros of f(x) = x² − 4x − 21?",
+          "steps": [
+            {
+              "title": "Find factors",
+              "text": "Use 3 and −7. Their sum is −4 and their product is −21. This gives (x + 3)(x − 7)."
+            },
+            {
+              "title": "Set each factor equal to zero",
+              "text": "Either factor can make the product zero. Solve to get x = −3 or x = 7."
+            },
+            {
+              "title": "Connect to the graph",
+              "text": "At x = −3 or 7, one factor is zero, so the graph crosses the x-axis at those inputs."
+            }
+          ],
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "{−3, 7}"
+            },
+            {
+              "id": "b",
+              "text": "{−7, 3}",
+              "feedback": "Those signs give factors with the opposite sum for the x term. Set the actual factors equal to zero."
+            },
+            {
+              "id": "c",
+              "text": "{7}",
+              "feedback": "A product can be zero when either factor is zero. Include the other root."
+            },
+            {
+              "id": "d",
+              "text": "{−21, −4}",
+              "feedback": "These are coefficients. Use their product-and-sum relationship to find the correct factors."
+            }
+          ]
+        },
+        {
+          "id": "algebra-9",
+          "skill": "Complete the square",
+          "sc": [
+            "A1.PAFR.2.2"
+          ],
+          "cc": [
+            "A-REI.4a",
+            "A-REI.4b"
+          ],
+          "prompt": "Find the larger real solution of x² + 8x − 33 = 0.",
+          "steps": [
+            {
+              "title": "Form a square",
+              "text": "Move the constant to get x² + 8x = 33. Add (4)² = 16 to both sides. Adding this number makes the left side a perfect square."
+            },
+            {
+              "title": "Solve both branches",
+              "text": "Now (x + 4)² = 49. Solve x + 4 = 7 or −7 to get 3 and −11. The larger is 3."
+            },
+            {
+              "title": "Substitute the larger root",
+              "text": "9 + 24 + (−33) = 0, so the chosen value satisfies the original equation."
+            }
+          ],
+          "type": "number",
+          "correct": "3",
+          "mistakes": [
+            {
+              "value": "-11",
+              "feedback": "That is the smaller solution from the negative square root. The problem asks for the larger one."
+            },
+            {
+              "value": "7",
+              "feedback": "That is the positive value of x + 4. Move the shift to find x itself."
+            }
+          ],
+          "pitfall": "Move the constant, then add the square of half the x coefficient to both sides. Keep both square-root signs before choosing the larger solution."
+        },
+        {
+          "id": "algebra-10",
+          "skill": "Use the quadratic formula",
+          "sc": [
+            "A1.PAFR.2.2"
+          ],
+          "cc": [
+            "A-REI.4b"
+          ],
+          "prompt": "Which expression gives both solutions of 2x² + 3x − 4 = 0?",
+          "steps": [
+            {
+              "title": "Identify a, b, and c",
+              "text": "Use a = 2, b = 3, and c = −4. Keep the signs when substituting."
+            },
+            {
+              "title": "Use the discriminant",
+              "text": "Compute b² − 4ac = 9 − 4·2·(−4) = 41. In x = (−b ± √(b² − 4ac))/(2a), this gives (−3 ± √41)/4."
+            },
+            {
+              "title": "Verify the equivalent square",
+              "text": "Multiplying the original equation by 4a and completing the square gives (4x + 3)² = 41. Both signs in the proposed expression satisfy this."
+            }
+          ],
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "(3 ± √41)/4",
+              "feedback": "The first term of the numerator is −b. Reverse the sign of the x coefficient."
+            },
+            {
+              "id": "b",
+              "text": "(−3 ± √41)/2",
+              "feedback": "The denominator is twice the x² coefficient."
+            },
+            {
+              "id": "c",
+              "text": "(−3 ± √9)/4",
+              "feedback": "The discriminant contains both b² and the term −4ac."
+            },
+            {
+              "id": "d",
+              "text": "(−3 ± √41)/4"
+            }
+          ]
+        },
+        {
+          "id": "algebra-11",
+          "skill": "Identify the graph of a two-variable inequality",
+          "sc": [
+            "A1.PAFR.2.4"
+          ],
+          "cc": [
+            "A-REI.12"
+          ],
+          "prompt": "Which graph description matches 6x − 3y > 12?",
+          "steps": [
+            {
+              "title": "Isolate y",
+              "text": "Subtract 6x and divide by −3. The inequality reverses, giving y < 2x − 4."
+            },
+            {
+              "title": "Read boundary and shading",
+              "text": "Equality is excluded, so draw a dashed boundary and shade below."
+            },
+            {
+              "title": "Test a shaded point",
+              "text": "At x = 0, take y = −5. Then the original left side is 15, which satisfies > 12."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "Solid boundary y = 2x − 4, shaded below.",
+              "feedback": "The inequality is strict, so points on the line are excluded. Use a dashed boundary."
+            },
+            {
+              "id": "b",
+              "text": "Dashed boundary y = 2x − 4, shaded above.",
+              "feedback": "Dividing by a negative number reverses the inequality. Use the resulting sign to choose the shaded side."
+            },
+            {
+              "id": "c",
+              "text": "Dashed boundary y = 2x − 4, shaded below."
+            },
+            {
+              "id": "d",
+              "text": "Dashed boundary y = −2x − 4, shaded below.",
+              "feedback": "Subtract the x term first, then divide by the negative y coefficient. These operations give slope 2."
+            }
+          ]
+        },
+        {
+          "id": "algebra-12",
+          "skill": "Write an explicit arithmetic sequence rule",
+          "sc": [
+            "A1.PAFR.2.5"
+          ],
+          "cc": [
+            "F-BF.2",
+            "F-LE.2"
+          ],
+          "prompt": "An arithmetic sequence has a₁ = 5 and term 5 equals 17. Which is its explicit rule?",
+          "steps": [
+            {
+              "title": "Count the intervals",
+              "text": "There are 4 steps from term 1 to term 5. Divide 17 − 5 by 4 to get a common difference of 3."
+            },
+            {
+              "title": "Write the rule",
+              "text": "Start at 5 and apply the common difference n − 1 times. aₙ = 5 + 3(n − 1)."
+            },
+            {
+              "title": "Check both given terms",
+              "text": "At n = 1 the difference term is zero. At n = 5 the rule gives 17, matching the other given term."
+            }
+          ],
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "aₙ = 5 + 3n",
+              "feedback": "The first term has zero steps after itself. Use n − 1 so the rule gives 5 at n = 1."
+            },
+            {
+              "id": "b",
+              "text": "aₙ = 5 + 3(n − 1)"
+            },
+            {
+              "id": "c",
+              "text": "aₙ = 5 − 3(n − 1)",
+              "feedback": "The sign must match the direction of change between the first term and term 5."
+            },
+            {
+              "id": "d",
+              "text": "aₙ = 17 + 3(n − 1)",
+              "feedback": "Use a₁ as the starting value. The value 17 is a later term."
+            }
+          ]
+        },
+        {
+          "id": "algebra-13",
+          "skill": "Write an exponential rule from a table",
+          "sc": [
+            "A1.PAFR.2.5",
+            "A1.PAFR.2.6"
+          ],
+          "cc": [
+            "F-BF.2",
+            "F-LE.2"
+          ],
+          "prompt": "The table shows the terms of a geometric sequence indexed from x = 0. Which rule gives F(x)?",
+          "steps": [
+            {
+              "title": "Find the initial value",
+              "text": "At x = 0, F(0) = 3."
+            },
+            {
+              "title": "Find the common ratio",
+              "text": "12 ÷ 3 = 4 and 48 ÷ 12 = 4. Multiply by 4 each time x increases by 1."
+            },
+            {
+              "title": "Verify the rule",
+              "text": "At x = 0, 4⁰ = 1. At x = 2, the rule gives 3·4² = 48, matching the table."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "F(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "3"
+              ],
+              [
+                "1",
+                "12"
+              ],
+              [
+                "2",
+                "48"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "F(x) = 3·4^x"
+            },
+            {
+              "id": "b",
+              "text": "F(x) = 4·3^x",
+              "feedback": "The initial value and the ratio are swapped. F(0) is 3."
+            },
+            {
+              "id": "c",
+              "text": "F(x) = 4x + 3",
+              "feedback": "A linear rule has a constant difference. This table has a constant multiplier."
+            },
+            {
+              "id": "d",
+              "text": "F(x) = 3·4^(x − 1)",
+              "feedback": "This shifts the first term to x = 1. The table starts at x = 0."
+            }
+          ]
+        },
+        {
+          "id": "algebra-14",
+          "skill": "Read a linear system’s intersection",
+          "sc": [
+            "A1.PAFR.2.7",
+            "A1.PAFR.2.9"
+          ],
+          "cc": [
+            "A-REI.6",
+            "A-REI.10"
+          ],
+          "prompt": "The graph shows two linear equations. What is the x-coordinate of the solution to the system?",
+          "steps": [
+            {
+              "title": "Locate the crossing",
+              "text": "The two lines meet at (3, 7). A solution to the system must lie on both lines."
+            },
+            {
+              "title": "Read the requested value",
+              "text": "In an ordered pair (x, y), the first number is the horizontal coordinate. Here x = 3."
+            },
+            {
+              "title": "Check both equations",
+              "text": "At x = 3, y = x + 4 and y = −2x + 13 both give y = 7."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              0,
+              5,
+              -1,
+              14
+            ],
+            "series": [
+              {
+                "name": "Line A",
+                "mode": "line",
+                "points": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    5,
+                    9
+                  ]
+                ]
+              },
+              {
+                "name": "Line B",
+                "mode": "line",
+                "points": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    5,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "number",
+          "correct": "3",
+          "mistakes": [
+            {
+              "value": "7",
+              "feedback": "That is the y-coordinate. The question asks for the horizontal coordinate of the intersection."
+            },
+            {
+              "value": "13",
+              "feedback": "Read the point shared by both lines. The y-intercept of one line is not the x-coordinate of that point."
+            }
+          ],
+          "pitfall": "Find the point where the two lines cross. Its horizontal coordinate is the requested x-value."
+        },
+        {
+          "id": "algebra-15",
+          "skill": "Find the greater input where graphs meet",
+          "sc": [
+            "A1.PAFR.2.8"
+          ],
+          "cc": [
+            "A-REI.11"
+          ],
+          "prompt": "The graph shows f(x) = (x − 2)² and g(x) = 9. Find the greater x-value where f(x) = g(x).",
+          "steps": [
+            {
+              "title": "Find where the outputs match",
+              "text": "The parabola and horizontal line meet at x = −1 and x = 5."
+            },
+            {
+              "title": "Choose the greater input",
+              "text": "Of those two inputs, 5 is greater. It is the right-hand crossing."
+            },
+            {
+              "title": "Check by substitution",
+              "text": "At x = 5, f(x) = (5 − 2)² = 9, which equals g(x)."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              -2,
+              6,
+              0,
+              18
+            ],
+            "series": [
+              {
+                "name": "f(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    -2,
+                    16
+                  ],
+                  [
+                    -1.75,
+                    14.0625
+                  ],
+                  [
+                    -1.5,
+                    12.25
+                  ],
+                  [
+                    -1.25,
+                    10.5625
+                  ],
+                  [
+                    -1,
+                    9
+                  ],
+                  [
+                    -0.75,
+                    7.5625
+                  ],
+                  [
+                    -0.5,
+                    6.25
+                  ],
+                  [
+                    -0.25,
+                    5.0625
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0.25,
+                    3.0625
+                  ],
+                  [
+                    0.5,
+                    2.25
+                  ],
+                  [
+                    0.75,
+                    1.5625
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1.25,
+                    0.5625
+                  ],
+                  [
+                    1.5,
+                    0.25
+                  ],
+                  [
+                    1.75,
+                    0.0625
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2.25,
+                    0.0625
+                  ],
+                  [
+                    2.5,
+                    0.25
+                  ],
+                  [
+                    2.75,
+                    0.5625
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3.25,
+                    1.5625
+                  ],
+                  [
+                    3.5,
+                    2.25
+                  ],
+                  [
+                    3.75,
+                    3.0625
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4.25,
+                    5.0625
+                  ],
+                  [
+                    4.5,
+                    6.25
+                  ],
+                  [
+                    4.75,
+                    7.5625
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    5.25,
+                    10.5625
+                  ],
+                  [
+                    5.5,
+                    12.25
+                  ],
+                  [
+                    5.75,
+                    14.0625
+                  ],
+                  [
+                    6,
+                    16
+                  ]
+                ]
+              },
+              {
+                "name": "g(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    -2,
+                    9
+                  ],
+                  [
+                    -1,
+                    9
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    6,
+                    9
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "number",
+          "correct": "5",
+          "mistakes": [
+            {
+              "value": "-1",
+              "feedback": "That is the other intersection. The problem asks for the greater x-value, so read the intersection farther to the right."
+            },
+            {
+              "value": "9",
+              "feedback": "That is the shared y-coordinate. The requested answer is an x-coordinate."
+            }
+          ],
+          "pitfall": "Compare the horizontal coordinates of both intersections. The point farther to the right has the greater x-value."
+        },
+        {
+          "id": "algebra-16",
+          "skill": "Solve a linear system by elimination",
+          "sc": [
+            "A1.PAFR.2.9"
+          ],
+          "cc": [
+            "A-REI.5",
+            "A-REI.6"
+          ],
+          "prompt": "Find y in this system:\n3x + 2y = 11\n4x − 2y = 24.",
+          "steps": [
+            {
+              "title": "Eliminate y",
+              "text": "The y terms have opposite coefficients. Adding gives 7x = 35, so x = 5."
+            },
+            {
+              "title": "Substitute to find y",
+              "text": "In the first equation, 3 × 5 + 2y = 11. This gives 2y = −4 and y = −2."
+            },
+            {
+              "title": "Check the second equation",
+              "text": "4 × 5 − 2 × (−2) = 24, as required."
+            }
+          ],
+          "type": "number",
+          "correct": "-2",
+          "mistakes": [
+            {
+              "value": "5",
+              "feedback": "Adding the equations finds x. The question asks for y, so substitute x into either original equation."
+            },
+            {
+              "value": "2",
+              "feedback": "Check the sign after moving the x term. Then divide by the y coefficient from that same equation."
+            }
+          ],
+          "pitfall": "Add the equations to cancel y. Then substitute the resulting x into one equation to find y."
+        },
+        {
+          "id": "algebra-17",
+          "skill": "Compare consecutive growth amounts",
+          "sc": [
+            "A1.PAFR.2.10"
+          ],
+          "cc": [
+            "F-LE.1a",
+            "F-LE.3"
+          ],
+          "prompt": "From x = 1 to x = 2, how much more does E grow than L? Enter the difference between their increases.",
+          "steps": [
+            {
+              "title": "Find the two changes",
+              "text": "L increases by 13 − 9 = 4. E increases by 12 − 6 = 6."
+            },
+            {
+              "title": "Compare the increases",
+              "text": "Subtract the linear increase from the exponential increase: 6 − 4 = 2."
+            },
+            {
+              "title": "Check the two patterns",
+              "text": "L adds 4 each step. E multiplies by 2, so its increase depends on its starting value for the interval."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "L(x)",
+              "E(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "5",
+                "3"
+              ],
+              [
+                "1",
+                "9",
+                "6"
+              ],
+              [
+                "2",
+                "13",
+                "12"
+              ]
+            ]
+          },
+          "type": "number",
+          "correct": "2",
+          "mistakes": [
+            {
+              "value": "6",
+              "feedback": "That is only the increase in E. Subtract the increase in L to compare the two."
+            },
+            {
+              "value": "-1",
+              "feedback": "That compares the ending outputs. Compare how much each model changes from its own starting value."
+            },
+            {
+              "value": "-2",
+              "feedback": "That subtracts E’s increase from L’s. The question asks how much more E grows."
+            }
+          ],
+          "pitfall": "Compute the ending minus starting output for each function, then subtract the increases in the requested order."
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functional reasoning",
+      "questions": [
+        {
+          "id": "functions-1",
+          "skill": "Evaluate function notation at a negative input",
+          "sc": [
+            "A1.PAFR.3.1"
+          ],
+          "cc": [
+            "F-IF.1",
+            "F-IF.2"
+          ],
+          "prompt": "If f(x) = 2x² + 3x + 1, find f(−4).",
+          "steps": [
+            {
+              "title": "Substitute everywhere",
+              "text": "f(−4) = 2·(−4)² + 3·(−4) + 1."
+            },
+            {
+              "title": "Evaluate the terms",
+              "text": "The squared term gives 32. The linear term gives −12, and the constant is 1. Add to get 21."
+            },
+            {
+              "title": "Check the ordered pair",
+              "text": "The first coordinate is the input −4. The second coordinate is its output 21."
+            }
+          ],
+          "type": "number",
+          "correct": "21",
+          "mistakes": [
+            {
+              "value": "-43",
+              "feedback": "The square of a negative input is positive. Put the input in parentheses before squaring."
+            },
+            {
+              "value": "45",
+              "feedback": "Use the input’s negative sign in the linear term too. The x term is 3 times −4."
+            }
+          ],
+          "pitfall": "Replace every x with the same number in parentheses. Square before multiplying by the coefficient."
+        },
+        {
+          "id": "functions-2",
+          "skill": "Find the range of a piecewise function",
+          "sc": [
+            "A1.PAFR.3.2"
+          ],
+          "cc": [
+            "F-IF.5",
+            "F-IF.7b"
+          ],
+          "prompt": "Find the range of g on −2 ≤ x ≤ 4.\ng(x) = −3x + 2 when −2 ≤ x < 1.\ng(x) = 10 when 1 ≤ x ≤ 4.",
+          "steps": [
+            {
+              "title": "Find the ends of the first branch",
+              "text": "At x = −2, the output is 8. As x increases toward 1, the output decreases toward −1. The first rule excludes x = 1, so it never reaches −1."
+            },
+            {
+              "title": "Combine the two sets of outputs",
+              "text": "The first branch gives (−1, 8]. The second branch gives only 10, so the range is (−1, 8] ∪ {10}."
+            },
+            {
+              "title": "Check the boundary",
+              "text": "g(1) = 10, not −1. Also, g(−2) = 8, which confirms that 8 belongs in the range."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "[−1, 8] ∪ {10}",
+              "feedback": "The value −1 would require applying the first rule at x = 1. At that input, use the rule giving 10."
+            },
+            {
+              "id": "b",
+              "text": "(−1, 10]",
+              "feedback": "The first branch stops at 8. The second branch supplies 10 alone, so it does not fill the gap."
+            },
+            {
+              "id": "c",
+              "text": "(−1, 8] ∪ {10}"
+            },
+            {
+              "id": "d",
+              "text": "[−2, 4]",
+              "feedback": "Those are inputs. Find the y-values produced by both rules to get the range."
+            }
+          ]
+        },
+        {
+          "id": "functions-3",
+          "skill": "Identify where a parabola increases",
+          "sc": [
+            "A1.PAFR.2.3",
+            "A1.PAFR.3.3"
+          ],
+          "cc": [
+            "F-IF.4",
+            "F-IF.7a"
+          ],
+          "prompt": "The graph shows a parabola that continues beyond the viewing window. On which open interval is f increasing?",
+          "steps": [
+            {
+              "title": "Locate the vertex",
+              "text": "The turning point is (2, 3). Use its x-coordinate to split the inputs into two sides."
+            },
+            {
+              "title": "Read left to right",
+              "text": "The graph rises as you move to the right on x > 2. On the other side it falls."
+            },
+            {
+              "title": "Check two points",
+              "text": "At x = 3, the height is 4. One unit to the right it is 7, which is greater."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              -1,
+              5,
+              2,
+              13
+            ],
+            "series": [
+              {
+                "name": "f(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    -1,
+                    12
+                  ],
+                  [
+                    -0.75,
+                    10.5625
+                  ],
+                  [
+                    -0.5,
+                    9.25
+                  ],
+                  [
+                    -0.25,
+                    8.0625
+                  ],
+                  [
+                    0,
+                    7
+                  ],
+                  [
+                    0.25,
+                    6.0625
+                  ],
+                  [
+                    0.5,
+                    5.25
+                  ],
+                  [
+                    0.75,
+                    4.5625
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    1.25,
+                    3.5625
+                  ],
+                  [
+                    1.5,
+                    3.25
+                  ],
+                  [
+                    1.75,
+                    3.0625
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2.25,
+                    3.0625
+                  ],
+                  [
+                    2.5,
+                    3.25
+                  ],
+                  [
+                    2.75,
+                    3.5625
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3.25,
+                    4.5625
+                  ],
+                  [
+                    3.5,
+                    5.25
+                  ],
+                  [
+                    3.75,
+                    6.0625
+                  ],
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    4.25,
+                    8.0625
+                  ],
+                  [
+                    4.5,
+                    9.25
+                  ],
+                  [
+                    4.75,
+                    10.5625
+                  ],
+                  [
+                    5,
+                    12
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "id": "a",
+              "text": "x < 2.",
+              "feedback": "On that side, follow the graph from left to right. The height is falling, so f is decreasing."
+            },
+            {
+              "id": "b",
+              "text": "On both sides of x = 2.",
+              "feedback": "The vertex changes the direction of the graph. It rises on one side and falls on the other."
+            },
+            {
+              "id": "c",
+              "text": "For y > 3.",
+              "feedback": "Increasing intervals describe input values, so use x and the horizontal coordinate of the vertex."
+            },
+            {
+              "id": "d",
+              "text": "x > 2."
+            }
+          ]
+        },
+        {
+          "id": "functions-4",
+          "skill": "Interpret leading coefficients of absolute-value graphs",
+          "sc": [
+            "A1.PAFR.3.4"
+          ],
+          "cc": [
+            "F-BF.3"
+          ],
+          "prompt": "Compare f(x) = 3|x| and g(x) = −|x|. Which is narrower, and which graph or graphs open downward?",
+          "steps": [
+            {
+              "title": "Compare magnitudes",
+              "text": "The coefficient magnitudes are 3 for f and 1 for g. The larger magnitude makes f narrower."
+            },
+            {
+              "title": "Check both signs",
+              "text": "The coefficients are 3 and −1, so only g opens downward."
+            },
+            {
+              "title": "Verify at x = 1",
+              "text": "The outputs are 3 and −1. These show both the vertical distance from the vertex and whether each value is above or below it."
+            }
+          ],
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "id": "a",
+              "text": "g is narrower, and only g opens downward.",
+              "feedback": "The graph with the larger absolute coefficient rises or falls farther from the vertex at the same distance in x, making it narrower."
+            },
+            {
+              "id": "b",
+              "text": "f is narrower, and only f opens downward.",
+              "feedback": "A negative coefficient makes a V open downward. Apply that sign test to each function."
+            },
+            {
+              "id": "c",
+              "text": "f is narrower, and only g opens downward."
+            },
+            {
+              "id": "d",
+              "text": "g is narrower, and only f opens downward.",
+              "feedback": "Compare magnitudes for width and signs for direction. They measure different features."
+            }
+          ]
+        },
+        {
+          "id": "functions-5",
+          "skill": "Recover a transformation from a graph",
+          "sc": [
+            "A1.PAFR.4.1"
+          ],
+          "cc": [
+            "F-BF.3"
+          ],
+          "prompt": "Which equation matches the graph of g, a transformation of y = |x|?",
+          "steps": [
+            {
+              "title": "Read the vertex",
+              "text": "The vertex is (2, 3). Set the inside to zero there by using |x − 2|, then shift the output by 3."
+            },
+            {
+              "title": "Use a nearby point",
+              "text": "Moving one unit right to x = 3 changes the output by 1, so the coefficient is 1."
+            },
+            {
+              "title": "Check an equal distance left",
+              "text": "At x = 1 the same formula gives 4, matching the graph on the other side."
+            }
+          ],
+          "visual": {
+            "kind": "graph",
+            "bounds": [
+              -1,
+              5,
+              2,
+              7
+            ],
+            "series": [
+              {
+                "name": "g(x)",
+                "mode": "line",
+                "points": [
+                  [
+                    -1,
+                    6
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ]
+                ]
+              }
+            ],
+            "xLabel": "x",
+            "yLabel": "y"
+          },
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "id": "a",
+              "text": "g(x) = |x + 2| + 3",
+              "feedback": "The expression inside the absolute value must be zero at x = 2. Its sign is opposite the direction of the horizontal shift."
+            },
+            {
+              "id": "b",
+              "text": "g(x) = |x − 2| + 3"
+            },
+            {
+              "id": "c",
+              "text": "g(x) = |x − 2| − 3",
+              "feedback": "The constant outside the absolute value gives the y-coordinate of the vertex. Read it from the graph."
+            },
+            {
+              "id": "d",
+              "text": "g(x) = −|x − 2| + 3",
+              "feedback": "The graph opens upward. Choose the coefficient sign that makes the outputs move that way from the vertex."
+            }
+          ]
+        },
+        {
+          "id": "functions-6",
+          "skill": "Identify a function family from numerical patterns",
+          "sc": [
+            "A1.PAFR.4.2"
+          ],
+          "cc": [
+            "F-IF.4",
+            "F-LE.1"
+          ],
+          "prompt": "Which function family fits all rows of the table?",
+          "steps": [
+            {
+              "title": "Compare consecutive outputs",
+              "text": "The inputs are equally spaced by one unit. Compare differences or ratios across several rows."
+            },
+            {
+              "title": "Find the defining pattern",
+              "text": "The first differences are −3, −1, 1, and 3. Their consecutive differences are all 2."
+            },
+            {
+              "title": "Check a rule",
+              "text": "y = x² fits every row. For example, squaring −2 and 2 gives 4."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "-2",
+                "4"
+              ],
+              [
+                "-1",
+                "1"
+              ],
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "4"
+              ]
+            ]
+          },
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "id": "a",
+              "text": "Quadratic"
+            },
+            {
+              "id": "b",
+              "text": "Linear",
+              "feedback": "The first differences change, so a straight line cannot fit all the listed points."
+            },
+            {
+              "id": "c",
+              "text": "Exponential",
+              "feedback": "The outputs include zero and then increase. A nonzero exponential multiplier cannot pass through zero."
+            },
+            {
+              "id": "d",
+              "text": "Absolute value",
+              "feedback": "An absolute-value V centered at 0 would double its output from x = 1 to x = 2. Here the output quadruples."
+            }
+          ]
+        },
+        {
+          "id": "functions-7",
+          "skill": "Compare average rates across a table and an equation",
+          "sc": [
+            "A1.PAFR.4.3"
+          ],
+          "cc": [
+            "F-IF.6",
+            "F-IF.9"
+          ],
+          "prompt": "The table shows f and g(x) = 3x + 1. From x = 0 to x = 2, find the average rate of f minus the average rate of g.",
+          "steps": [
+            {
+              "title": "Compute the table’s rate",
+              "text": "For f, divide 14 − 6 by 2 − 0 to get 4."
+            },
+            {
+              "title": "Read the equation’s rate",
+              "text": "The line g has slope 3. This constant is also its average rate over the interval."
+            },
+            {
+              "title": "Compare and check",
+              "text": "The requested difference is 4 − 3 = 1. The functions’ total changes differ by 2 over 2 units."
+            }
+          ],
+          "visual": {
+            "kind": "table",
+            "headers": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "6"
+              ],
+              [
+                "2",
+                "14"
+              ]
+            ]
+          },
+          "type": "number",
+          "correct": "1",
+          "mistakes": [
+            {
+              "value": "4",
+              "feedback": "That is f’s average rate. Subtract g’s slope as directed."
+            },
+            {
+              "value": "5",
+              "feedback": "Divide the change in f by the length of the input interval before subtracting g’s rate."
+            },
+            {
+              "value": "-1",
+              "feedback": "That reverses the subtraction. Use the rate of f minus the rate of g."
+            }
+          ],
+          "pitfall": "An average rate is the change in output divided by the change in input. Compute both rates on the same interval."
+        },
+        {
+          "id": "functions-8",
+          "skill": "Find the minimum by rewriting a quadratic",
+          "sc": [
+            "A1.PAFR.2.1",
+            "A1.PAFR.2.3"
+          ],
+          "cc": [
+            "A-SSE.3b",
+            "F-IF.7a",
+            "F-IF.8a"
+          ],
+          "prompt": "Find the minimum y-value of f(x) = x² − 6x + 4.",
+          "steps": [
+            {
+              "title": "Find the square",
+              "text": "Half the coefficient of x is −3. Rewrite the expression as (x − 3)² − 5."
+            },
+            {
+              "title": "Find the least output",
+              "text": "The square is at least 0 and equals 0 when x = 3. Therefore the minimum output is −5."
+            },
+            {
+              "title": "Check by substitution",
+              "text": "At x = 3, the original form gives 9 + (−18) + 4 = −5."
+            }
+          ],
+          "type": "number",
+          "correct": "-5",
+          "mistakes": [
+            {
+              "value": "3",
+              "feedback": "That is the x-coordinate where the minimum occurs. Substitute it to obtain the minimum y-value."
+            },
+            {
+              "value": "4",
+              "feedback": "That is f(0), the y-intercept. The minimum occurs where the squared term can be zero."
+            }
+          ],
+          "pitfall": "Complete the square. The minimum output is the constant left outside the nonnegative square."
+        },
+        {
+          "id": "functions-9",
+          "skill": "Find the y-intercept of a shifted exponential",
+          "sc": [
+            "A1.PAFR.2.1"
+          ],
+          "cc": [
+            "F-IF.7e",
+            "F-BF.3"
+          ],
+          "prompt": "Find the y-coordinate of the y-intercept of f(x) = 12·2^(x − 2) + 5.",
+          "steps": [
+            {
+              "title": "Set x to zero",
+              "text": "f(0) = 12·2^(−2) + 5."
+            },
+            {
+              "title": "Use the reciprocal",
+              "text": "A negative exponent gives 1/4. Multiply by 12 and combine with 5 to get 8."
+            },
+            {
+              "title": "Check against a known point",
+              "text": "At x = 2, the exponential term is 12. Moving 2 units left divides that term by 4 before applying the same vertical shift."
+            }
+          ],
+          "type": "number",
+          "correct": "8",
+          "mistakes": [
+            {
+              "value": "17",
+              "feedback": "That uses an exponent of zero. At x = 0, the exponent is −2."
+            },
+            {
+              "value": "5",
+              "feedback": "That is the vertical shift. Include the exponential term evaluated at x = 0."
+            }
+          ],
+          "pitfall": "At the y-intercept x is zero. Keep the horizontal shift inside the exponent, then add the vertical shift."
+        },
+        {
+          "id": "functions-10",
+          "skill": "Evaluate both sides of a piecewise boundary",
+          "sc": [
+            "A1.PAFR.3.1",
+            "A1.PAFR.3.2"
+          ],
+          "cc": [
+            "F-IF.2",
+            "F-IF.7b"
+          ],
+          "prompt": "Compute f(2) − f(1).\nf(x) = 3x + 1 when x < 2.\nf(x) = 9 when x ≥ 2.",
+          "steps": [
+            {
+              "title": "Choose the boundary rule",
+              "text": "The second branch includes x = 2, so f(2) = 9."
+            },
+            {
+              "title": "Evaluate the earlier input",
+              "text": "1 is strictly less than 2, so f(1) = 4 from the linear branch."
+            },
+            {
+              "title": "Subtract and check the order",
+              "text": "Compute 9 − 4 = 5. The boundary output is the first term in the subtraction."
+            }
+          ],
+          "type": "number",
+          "correct": "5",
+          "mistakes": [
+            {
+              "value": "3",
+              "feedback": "That applies the linear rule to both inputs. At the boundary x = 2 the constant rule takes over."
+            },
+            {
+              "value": "-5",
+              "feedback": "That subtracts the boundary output from the earlier output. Follow the order shown in the prompt."
+            },
+            {
+              "value": "2",
+              "feedback": "The earlier input is 1. Evaluate the linear rule there before subtracting."
+            }
+          ],
+          "pitfall": "Decide which rule applies to each input before substituting. Pay attention to which inequality includes equality."
+        },
+        {
+          "id": "functions-11",
+          "skill": "Apply a two-variable inequality to integer inputs",
+          "sc": [
+            "A1.PAFR.2.4"
+          ],
+          "cc": [
+            "A-REI.3",
+            "A-REI.12"
+          ],
+          "prompt": "On the line y = 12, what is the smallest integer x that satisfies y ≥ −3(x − 2)?",
+          "steps": [
+            {
+              "title": "Substitute y",
+              "text": "Use 12 ≥ −3(x − 2). Divide by −3 and reverse the inequality to get x − 2 ≥ −12/3."
+            },
+            {
+              "title": "Apply the integer restriction",
+              "text": "The bound is x ≥ 2 − 12/3. The least integer that satisfies it is −2."
+            },
+            {
+              "title": "Check the neighboring integers",
+              "text": "At x = −2 the right side is 12, which is at most 12. At x = −3 the right side is 15, which exceeds 12."
+            }
+          ],
+          "type": "number",
+          "correct": "-2",
+          "mistakes": [
+            {
+              "value": "-3",
+              "feedback": "The next smaller integer is below the bound. It fails the original inequality."
+            },
+            {
+              "value": "2",
+              "feedback": "That makes the right-hand side zero and satisfies the inequality, but a smaller allowed integer does too."
+            }
+          ],
+          "pitfall": "Set y to the given value. Dividing by the negative coefficient reverses the inequality before you select the smallest integer."
+        }
+      ]
+    }
+  ]
+}
