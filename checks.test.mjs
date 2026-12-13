@@ -133,6 +133,51 @@ test('accepts equivalent numeric answers and rejects invalid ones', () => {
   }
 });
 
+test('grades Spanish text with accent and spelling feedback', () => {
+  const verb = { type: 'text', accepted: ['compró'], pitfall: 'Check the verb form.' };
+  for (const response of [' COMPRÓ ', 'compro\u0301']) assert.equal(grade(verb, response).correct, true);
+  assert.equal(grade(verb, '   '), null);
+  assert.match(grade(verb, 'compro').reason, /accent marks/);
+  assert.equal(grade(verb, 'compraron').reason, verb.pitfall);
+  const phrase = { type: 'text', accepted: ['tiene quince años', 'ella tiene quince años'], pitfall: 'Check the spelling.' };
+  assert.equal(grade(phrase, ' ELLA   tiene quince an\u0303os ').correct, true);
+  assert.equal(grade(phrase, 'tiene quince anos').reason, phrase.pitfall);
+});
+
+test('Spanish II has three complete tests with reviewed answer keys and passage coverage', async () => {
+  const keys = [
+    ['soy', 'están', 'me levanto', 'compró', 'comimos', 'rojas'],
+    ['quiere', 'vamos', 'fui', 'escribió', 'tengo que', 'blancos'],
+    ['tiene', 'estoy', 'se acuestan', 'visité', 'hice', 'Fui al parque'],
+  ];
+  for (const [index, key] of keys.entries()) {
+    const form = await readJson(`tests/spanish-2-practice-${index + 1}.json`);
+    assert.equal(form.subject, 'spanish-2');
+    assert.deepEqual(form.sections.map(section => section.questions.length), [8, 8, 8]);
+    assert.equal(form.passages.length, 2);
+    const [vocabulary, grammar, reading] = form.sections.map(section => section.questions);
+    assert.ok(vocabulary.every(question => question.type === 'choice' && !question.passage));
+    assert.ok(grammar.every(question => !question.passage));
+    const typed = grammar.filter(question => question.type === 'text');
+    assert.equal(typed.length, key.length);
+    for (const [i, question] of typed.entries()) {
+      assert.equal(grade(question, key[i]).correct, true);
+      assert.equal(grade(question, 'incorrecto').correct, false);
+    }
+    assert.ok(reading.every(question => question.type === 'choice' && question.passage));
+    for (const passage of form.passages) {
+      assert.equal(reading.filter(question => question.passage === passage.id).length, 4);
+    }
+    for (const question of [...vocabulary, ...grammar, ...reading].filter(question => question.type === 'choice')) {
+      assert.equal(question.options.length, 4);
+      assert.equal(grade(question, question.correct).correct, true);
+      for (const option of question.options.filter(option => option.id !== question.correct)) {
+        assert.equal(grade(question, option.id).reason, option.feedback);
+      }
+    }
+  }
+});
+
 test('the three 20-question forms have correct answers, feedback, and combined blueprint coverage', async () => {
   const indicators = new Set();
   for (const [i, key] of answerKeys.entries()) {
@@ -209,7 +254,23 @@ test('discovers an extra test and reports invalid answer references', async () =
     assert.deepEqual(numberedIds.slice(0, 12), Array.from({ length: 12 }, (_, index) => `practice-${index + 1}`));
     const added = catalog.find(item => item.id === form.id);
     assert.equal(added.file, 'practice-fixture.json');
+    assert.equal(added.subject, 'algebra-1');
+    assert.equal(catalog.filter(item => item.subject === 'spanish-2').length, 3);
     assert.equal((await readJson(join(fixture, 'dist', 'tests', added.file))).id, form.id);
+    const spanishFile = join(fixture, 'tests/spanish-2-practice-1.json');
+    const spanish = await readJson(spanishFile);
+    const readingQuestion = spanish.sections[2].questions[0];
+    const passage = readingQuestion.passage;
+    readingQuestion.passage = 'missing-passage';
+    await writeFile(spanishFile, JSON.stringify(spanish));
+    await assert.rejects(build(fixture), /\.passage: references an unknown passage/);
+    readingQuestion.passage = passage;
+    const typed = spanish.sections[1].questions[0];
+    typed.accepted.push(' SOY ');
+    await writeFile(spanishFile, JSON.stringify(spanish));
+    await assert.rejects(build(fixture), /\.accepted\[1\]: duplicate value soy/);
+    typed.accepted.pop();
+    await writeFile(spanishFile, JSON.stringify(spanish));
     form.sections[0].questions[2].correct = 'missing-option';
     await writeFile(file, JSON.stringify(form));
     await assert.rejects(build(fixture), /tests\/practice-fixture\.json \$\.sections\[0\]\.questions\[2\]\.correct: references an unknown choice/);

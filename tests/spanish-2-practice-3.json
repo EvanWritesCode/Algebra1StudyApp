@@ -1,0 +1,854 @@
+{
+  "$schema": "../test.schema.json",
+  "id": "spanish-2-practice-3",
+  "subject": "spanish-2",
+  "title": "Spanish II Practice Test 3",
+  "revision": 1,
+  "passages": [
+    {
+      "id": "festival",
+      "title": "Aviso del festival escolar",
+      "text": "Este viernes hay un festival en el patio de la escuela. Las actividades empiezan a las cuatro. Puedes escuchar música, bailar o probar comida. Si llueve, el festival se hace en el gimnasio. La entrada es gratis, pero la comida cuesta dinero. El club de arte necesita voluntarios para decorar el patio a las tres."
+    },
+    {
+      "id": "naturaleza",
+      "title": "Una caminata en Costa Rica",
+      "text": "En julio, Mateo y su tía visitaron un parque en Costa Rica. Llegaron temprano porque por la tarde suele llover. Una guía les mostró unas ranas pequeñas cerca de un río. Mateo quería sacar fotos, pero dejó su cámara en el hotel. Su tía tomó las fotos con su teléfono y se las mandó esa noche."
+    }
+  ],
+  "sections": [
+    {
+      "id": "vocab",
+      "title": "Vocabulary and Dialogue",
+      "questions": [
+        {
+          "id": "vocab-1",
+          "skill": "Ask someone to repeat",
+          "prompt": "No oyes bien lo que dice tu compañero. ¿Qué le dices?",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "¿Puedes cerrar el libro?",
+              "feedback": "This asks the person to close a book.",
+              "id": "a"
+            },
+            {
+              "text": "¿Sabes la respuesta?",
+              "feedback": "This asks whether the person knows the answer.",
+              "id": "b"
+            },
+            {
+              "text": "¿Dónde está tu cuaderno?",
+              "feedback": "This asks where their notebook is.",
+              "id": "c"
+            },
+            {
+              "text": "¿Puedes repetirlo, por favor?",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The problem is that you did not hear what was said."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Repetirlo means to say it again."
+            }
+          ]
+        },
+        {
+          "id": "vocab-2",
+          "skill": "Understand a message about being late",
+          "prompt": "—El autobús no viene. Voy a llegar tarde.\n¿Qué sabemos?",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "La persona ya está en el autobús.",
+              "feedback": "The bus has not arrived.",
+              "id": "a"
+            },
+            {
+              "text": "La persona va a llegar después de la hora acordada.",
+              "id": "b"
+            },
+            {
+              "text": "El autobús llegó temprano.",
+              "feedback": "The message says the bus is not coming.",
+              "id": "c"
+            },
+            {
+              "text": "La persona llegó a tiempo.",
+              "feedback": "The speaker expects to arrive late.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Voy a llegar tarde tells you what will happen to the speaker."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Llegar tarde means arriving after the expected time."
+            }
+          ]
+        },
+        {
+          "id": "vocab-3",
+          "skill": "Read a store sign",
+          "prompt": "El letrero dice: «Cerrado los lunes». ¿Qué significa?",
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "text": "La tienda no abre los lunes.",
+              "id": "a"
+            },
+            {
+              "text": "La tienda solo abre los lunes.",
+              "feedback": "Cerrado means closed, not open.",
+              "id": "b"
+            },
+            {
+              "text": "La tienda cierra todos los días.",
+              "feedback": "The sign names one day of the week.",
+              "id": "c"
+            },
+            {
+              "text": "La tienda no abre los domingos.",
+              "feedback": "Domingo is Sunday; the sign says lunes.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Cerrado tells you whether the store is open."
+            },
+            {
+              "title": "Check the answer",
+              "text": "The store is closed on Mondays."
+            }
+          ]
+        },
+        {
+          "id": "vocab-4",
+          "skill": "Respond to a recommendation request",
+          "prompt": "—¿Qué plato me recomiendas?\n—___",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "El baño está al fondo.",
+              "feedback": "This gives directions to the restroom.",
+              "id": "a"
+            },
+            {
+              "text": "Hoy es jueves.",
+              "feedback": "This gives the day of the week.",
+              "id": "b"
+            },
+            {
+              "text": "La mesa es para cuatro.",
+              "feedback": "This gives the table’s capacity.",
+              "id": "c"
+            },
+            {
+              "text": "La sopa de verduras está muy buena.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Plato in a restaurant means a dish."
+            },
+            {
+              "title": "Check the answer",
+              "text": "The reply recommends the vegetable soup by saying it is very good."
+            }
+          ]
+        },
+        {
+          "id": "vocab-5",
+          "skill": "Recognize family vocabulary",
+          "prompt": "La hermana de mi madre viene a visitarnos. ¿Quién viene?",
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "text": "Mi prima.",
+              "feedback": "A prima is a cousin.",
+              "id": "a"
+            },
+            {
+              "text": "Mi abuela.",
+              "feedback": "An abuela is a grandmother.",
+              "id": "b"
+            },
+            {
+              "text": "Mi tía.",
+              "id": "c"
+            },
+            {
+              "text": "Mi hija.",
+              "feedback": "A hija is a daughter.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Identify the relation of your mother’s sister to you."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Your mother’s sister is your tía."
+            }
+          ]
+        },
+        {
+          "id": "vocab-6",
+          "skill": "Understand a direction",
+          "prompt": "La farmacia está entre el banco y el café. ¿Dónde está la farmacia?",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "Detrás del banco.",
+              "feedback": "Detrás de means behind.",
+              "id": "a"
+            },
+            {
+              "text": "Entre el banco y el café.",
+              "id": "b"
+            },
+            {
+              "text": "Dentro del café.",
+              "feedback": "Dentro de means inside.",
+              "id": "c"
+            },
+            {
+              "text": "Lejos del banco y del café.",
+              "feedback": "Lejos de means far from.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Entre connects two places used as reference points."
+            },
+            {
+              "title": "Check the answer",
+              "text": "The pharmacy is between the bank and the café."
+            }
+          ]
+        },
+        {
+          "id": "vocab-7",
+          "skill": "Offer help",
+          "prompt": "Tu amigo lleva muchas bolsas y tiene las manos ocupadas. ¿Qué puedes decirle?",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "¿Dónde compras los zapatos?",
+              "feedback": "This asks where your friend shops for shoes.",
+              "id": "a"
+            },
+            {
+              "text": "¿Te ayudo con las bolsas?",
+              "id": "b"
+            },
+            {
+              "text": "No me gustan esas bolsas.",
+              "feedback": "This gives an opinion without offering help.",
+              "id": "c"
+            },
+            {
+              "text": "¿A qué hora cierra la tienda?",
+              "feedback": "This asks for closing time.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Your friend’s hands are full, so look for an offer."
+            },
+            {
+              "title": "Check the answer",
+              "text": "¿Te ayudo con…? offers help with something."
+            }
+          ]
+        },
+        {
+          "id": "vocab-8",
+          "skill": "Respond to an activity suggestion",
+          "prompt": "—¿Qué tal si jugamos al baloncesto?\n—___ Prefiero algo más tranquilo.",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "Sí, vamos a correr.",
+              "feedback": "Running is another active choice.",
+              "id": "a"
+            },
+            {
+              "text": "Me encanta el baloncesto. ¡Vamos!",
+              "feedback": "This agrees to the activity, despite the stated preference.",
+              "id": "b"
+            },
+            {
+              "text": "Vamos a jugar al fútbol.",
+              "feedback": "Soccer is also an active sport.",
+              "id": "c"
+            },
+            {
+              "text": "Mejor jugamos a las cartas.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Más tranquilo signals a preference for a quieter activity."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Playing cards fits the speaker’s preference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "title": "Grammar in Context",
+      "questions": [
+        {
+          "id": "grammar-1",
+          "skill": "Express what someone has",
+          "prompt": "Completa con el presente de tener: Mi hermana ___ quince años.",
+          "type": "text",
+          "accepted": [
+            "tiene"
+          ],
+          "pitfall": "Spanish uses tener to give age. Match the verb to mi hermana. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Spanish uses tener to give age. Match the verb to mi hermana."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Tiene is the third-person singular form of tener."
+            }
+          ]
+        },
+        {
+          "id": "grammar-2",
+          "skill": "Talk about an emotion",
+          "prompt": "Completa con el presente de estar: Hoy yo ___ nerviosa.",
+          "type": "text",
+          "accepted": [
+            "estoy"
+          ],
+          "pitfall": "The emotion is a state today, so use estar. The subject is yo. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The emotion is a state today, so use estar. The subject is yo."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Estoy is the yo form of estar."
+            }
+          ]
+        },
+        {
+          "id": "grammar-3",
+          "skill": "Use a reflexive form",
+          "prompt": "Completa con las dos palabras del presente de acostarse: Los niños ___ a las nueve.",
+          "type": "text",
+          "accepted": [
+            "se acuestan"
+          ],
+          "pitfall": "The subject is plural and takes the reflexive pronoun se. Acostar changes o to ue here. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The subject is plural and takes the reflexive pronoun se. Acostar changes o to ue here."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Se acuestan includes the pronoun and the plural verb form."
+            }
+          ]
+        },
+        {
+          "id": "grammar-4",
+          "skill": "Use the regular preterite",
+          "prompt": "Completa con el pretérito de visitar: Ayer yo ___ el museo.",
+          "type": "text",
+          "accepted": [
+            "visité"
+          ],
+          "pitfall": "The instruction places a completed visit in the past. The subject is yo. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The instruction places a completed visit in the past. The subject is yo."
+            },
+            {
+              "title": "Check the answer",
+              "text": "The yo ending is -é, yielding visité."
+            }
+          ]
+        },
+        {
+          "id": "grammar-5",
+          "skill": "Use a common irregular preterite",
+          "prompt": "Completa con el pretérito de hacer: Anoche yo ___ la tarea.",
+          "type": "text",
+          "accepted": [
+            "hice"
+          ],
+          "pitfall": "Hacer is irregular in the preterite. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Hacer is irregular in the preterite."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Hice is the first-person singular preterite of hacer."
+            }
+          ]
+        },
+        {
+          "id": "grammar-6",
+          "skill": "Respond with a short past-tense sentence",
+          "prompt": "—¿Adónde fuiste ayer?\nResponde con una frase completa en primera persona. Usa ir en el pretérito y el destino «el parque».",
+          "type": "text",
+          "accepted": [
+            "Fui al parque",
+            "Fui al parque.",
+            "Yo fui al parque",
+            "Yo fui al parque."
+          ],
+          "pitfall": "Use fui for yo, and combine a + el into al. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Use fui for yo, and combine a + el into al."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Fui al parque answers the question. The subject pronoun yo is optional."
+            }
+          ]
+        },
+        {
+          "id": "grammar-7",
+          "skill": "Recognize an ongoing past situation",
+          "prompt": "¿Qué opción describe el tiempo que hacía cuando empezó el partido?",
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "text": "Hacía frío.",
+              "id": "a"
+            },
+            {
+              "text": "Hace frío.",
+              "feedback": "This describes the weather now.",
+              "id": "b"
+            },
+            {
+              "text": "Va a hacer frío.",
+              "feedback": "This predicts the weather.",
+              "id": "c"
+            },
+            {
+              "text": "Tenemos frío.",
+              "feedback": "This tells how people feel now.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The question asks about background weather at a past moment."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Hacía frío uses the imperfect to describe the weather at that time."
+            }
+          ]
+        },
+        {
+          "id": "grammar-8",
+          "skill": "Use a form of a stem-changing verb",
+          "prompt": "Ella no ___ venir hoy porque tiene un examen.",
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "text": "puedo",
+              "feedback": "Puedo agrees with yo.",
+              "id": "a"
+            },
+            {
+              "text": "pueden",
+              "feedback": "Pueden agrees with a plural subject.",
+              "id": "b"
+            },
+            {
+              "text": "puede",
+              "id": "c"
+            },
+            {
+              "text": "podemos",
+              "feedback": "Podemos agrees with nosotros.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Ella is third-person singular. Poder changes o to ue in this form."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Ella no puede venir means she cannot come."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "Reading Comprehension",
+      "questions": [
+        {
+          "id": "reading-1",
+          "skill": "Find the start time",
+          "prompt": "¿A qué hora empiezan las actividades del festival?",
+          "passage": "festival",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "A las tres.",
+              "feedback": "Volunteers decorate at three.",
+              "id": "a"
+            },
+            {
+              "text": "A las cinco.",
+              "feedback": "The notice sets the start for four.",
+              "id": "b"
+            },
+            {
+              "text": "A las seis.",
+              "feedback": "Six is later than the time in the notice.",
+              "id": "c"
+            },
+            {
+              "text": "A las cuatro.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Look for Las actividades empiezan."
+            },
+            {
+              "title": "Check the answer",
+              "text": "A las cuatro tells you when the festival activities begin."
+            }
+          ]
+        },
+        {
+          "id": "reading-2",
+          "skill": "Understand a backup plan",
+          "prompt": "Si llueve, ¿dónde se hace el festival?",
+          "passage": "festival",
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "text": "En el patio.",
+              "feedback": "The patio is the usual plan; the question asks about rain.",
+              "id": "a"
+            },
+            {
+              "text": "En la biblioteca.",
+              "feedback": "The notice gives a different indoor location.",
+              "id": "b"
+            },
+            {
+              "text": "En el gimnasio.",
+              "id": "c"
+            },
+            {
+              "text": "En la cafetería.",
+              "feedback": "The notice mentions food but does not send people to the cafeteria.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Si llueve introduces the condition for changing locations."
+            },
+            {
+              "title": "Check the answer",
+              "text": "En el gimnasio is the backup if it rains."
+            }
+          ]
+        },
+        {
+          "id": "reading-3",
+          "skill": "Distinguish free and paid items",
+          "prompt": "¿Por qué necesitan dinero los asistentes?",
+          "passage": "festival",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "Para entrar al festival.",
+              "feedback": "The notice says admission is free.",
+              "id": "a"
+            },
+            {
+              "text": "Para comprar comida.",
+              "id": "b"
+            },
+            {
+              "text": "Para escuchar música.",
+              "feedback": "The notice gives no separate charge for music.",
+              "id": "c"
+            },
+            {
+              "text": "Para bailar.",
+              "feedback": "The notice gives no separate charge for dancing.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The sentence with pero contrasts the cost of admission and food."
+            },
+            {
+              "title": "Check the answer",
+              "text": "La comida cuesta dinero tells you what guests pay for."
+            }
+          ]
+        },
+        {
+          "id": "reading-4",
+          "skill": "Identify a volunteer task",
+          "prompt": "¿Para qué necesita voluntarios el club de arte?",
+          "passage": "festival",
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "text": "Para decorar el patio.",
+              "id": "a"
+            },
+            {
+              "text": "Para preparar comida.",
+              "feedback": "The volunteer request mentions decorations.",
+              "id": "b"
+            },
+            {
+              "text": "Para vender entradas.",
+              "feedback": "Admission is free.",
+              "id": "c"
+            },
+            {
+              "text": "Para tocar música.",
+              "feedback": "Music is an activity, but the club asks for another task.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Necesita voluntarios para introduces the job."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Decorar el patio is the task."
+            }
+          ]
+        },
+        {
+          "id": "reading-5",
+          "skill": "Connect timing and weather",
+          "prompt": "¿Por qué llegaron temprano al parque?",
+          "passage": "naturaleza",
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "text": "Porque el parque cierra a las nueve.",
+              "feedback": "The passage does not give a closing time.",
+              "id": "a"
+            },
+            {
+              "text": "Porque por la mañana siempre llueve.",
+              "feedback": "The usual rain described is in the afternoon.",
+              "id": "b"
+            },
+            {
+              "text": "Porque suele llover por la tarde.",
+              "id": "c"
+            },
+            {
+              "text": "Porque tenían que volver a casa al mediodía.",
+              "feedback": "No deadline for getting home is described.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Find the reason after porque in the second sentence."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Suele llover por la tarde means it usually rains in the afternoon."
+            }
+          ]
+        },
+        {
+          "id": "reading-6",
+          "skill": "Find a detail about wildlife",
+          "prompt": "¿Qué animales les mostró la guía?",
+          "passage": "naturaleza",
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "text": "Unas ranas pequeñas.",
+              "id": "a"
+            },
+            {
+              "text": "Unos monos.",
+              "feedback": "The wildlife mentioned was near a river, but it was not monkeys.",
+              "id": "b"
+            },
+            {
+              "text": "Unos pájaros.",
+              "feedback": "The guide shows a different animal.",
+              "id": "c"
+            },
+            {
+              "text": "Unas tortugas.",
+              "feedback": "The text names small frogs.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Find the noun right after les mostró."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Ranas means frogs."
+            }
+          ]
+        },
+        {
+          "id": "reading-7",
+          "skill": "Identify why a plan changed",
+          "prompt": "¿Por qué Mateo no usó su cámara?",
+          "passage": "naturaleza",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "Porque se rompió.",
+              "feedback": "The story does not say the camera broke.",
+              "id": "a"
+            },
+            {
+              "text": "Porque la guía no lo dejó.",
+              "feedback": "The guide did not forbid photos.",
+              "id": "b"
+            },
+            {
+              "text": "Porque no quería sacar fotos.",
+              "feedback": "He wanted to take pictures.",
+              "id": "c"
+            },
+            {
+              "text": "Porque la dejó en el hotel.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The phrase after pero explains why Mateo could not take photos with the camera."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Dejó su cámara en el hotel says where the camera was left."
+            }
+          ]
+        },
+        {
+          "id": "reading-8",
+          "skill": "Follow the final event",
+          "prompt": "¿Cuándo le mandó su tía las fotos a Mateo?",
+          "passage": "naturaleza",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "Antes de salir del hotel.",
+              "feedback": "The pictures were taken during the visit.",
+              "id": "a"
+            },
+            {
+              "text": "Esa noche.",
+              "id": "b"
+            },
+            {
+              "text": "A la mañana siguiente.",
+              "feedback": "The story specifies the same night.",
+              "id": "c"
+            },
+            {
+              "text": "En junio.",
+              "feedback": "The trip took place in July.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The last sentence ends with a time phrase."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Esa noche means that night."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

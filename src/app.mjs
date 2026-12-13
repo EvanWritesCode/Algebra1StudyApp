@@ -1,10 +1,14 @@
 import { grade } from './answers.mjs';
+import { defaultSubject, subjects } from './subjects.mjs';
 
 const main = document.querySelector('#practice');
 const picker = document.querySelector('#test-select');
+const subjectPicker = document.querySelector('#subject-select');
 const sectionPanel = document.querySelector('#section-panel');
+const sections = document.querySelector('#sections');
 const reviewButton = document.querySelector('#review');
 const progress = document.querySelector('#progress');
+const progressCount = document.querySelector('#progress-count');
 const storageKey = 'algebra-final-practice-v1';
 const graphColors = ['#224ed0', '#a34018', '#14805f'];
 const cached = new Map();
@@ -15,11 +19,13 @@ let mode = 'practice';
 let reviewIndex = 0;
 let loading = 0;
 let storageAvailable = true;
-let saved = { active: null, tests: {} };
+let saved = { active: null, activeSubject: defaultSubject, activeBySubject: {}, tests: {} };
 
 try {
   const value = JSON.parse(localStorage.getItem(storageKey));
-  if (value && typeof value.tests === 'object' && value.tests !== null) saved = value;
+  if (value && typeof value.tests === 'object' && value.tests !== null) {
+    saved = { ...saved, ...value, activeBySubject: { ...value.activeBySubject } };
+  }
 } catch {
   storageAvailable = false;
 }
@@ -53,10 +59,16 @@ async function readJson(path) {
   return response.json();
 }
 
-function showLoadError(retry) {
-  const message = element('p', 'error', 'Practice problems could not load. Check your connection and try again.');
+function showLoadError(retry, focus = false) {
+  const message = element('p', 'error', 'Practice could not load. Check your connection and try again.');
   message.setAttribute('role', 'alert');
-  main.replaceChildren(message, button('Try loading again', 'primary', retry));
+  const retryButton = button('Try loading again', 'primary', retry);
+  main.replaceChildren(message, retryButton);
+  if (focus) retryButton.focus();
+}
+
+function reviewLabel() {
+  return `Review missed ${subjects[test.subject ?? defaultSubject].item.toLowerCase()}s`;
 }
 
 function currentState() {
@@ -91,6 +103,14 @@ async function openTest(id, focus = false) {
   const request = ++loading;
   picker.value = id;
   const item = catalog.find(entry => entry.id === id);
+  const pending = element('p', 'loading', 'Loading practice…');
+  pending.setAttribute('role', 'status');
+  main.replaceChildren(pending);
+  sections.replaceChildren();
+  reviewButton.disabled = true;
+  progressCount.textContent = '0 / 0';
+  progress.value = 0;
+  progress.max = 1;
   try {
     const data = cached.get(id) ?? await readJson('./tests/' + encodeURIComponent(item.file));
     if (request !== loading) return;
@@ -99,23 +119,24 @@ async function openTest(id, focus = false) {
     test = data;
     saved.tests = Object.assign(Object.create(null), saved.tests);
     saved.tests[id] = validateSavedTest(data, questions);
-    saved.active = id;
+    if (item.subject === defaultSubject) saved.active = id;
+    saved.activeSubject = item.subject;
+    saved.activeBySubject[item.subject] = id;
     mode = 'practice';
     persist();
     render(focus);
   } catch {
     if (request !== loading) return;
-    showLoadError(() => openTest(id, true));
+    showLoadError(() => openTest(id, true), focus);
   }
 }
 
 function updateSidebar(activeSection) {
   const answered = questions.filter(question => attemptFor(question)).length;
-  document.querySelector('#progress-count').textContent = `${answered} / ${questions.length}`;
+  progressCount.textContent = `${answered} / ${questions.length}`;
   progress.max = questions.length;
   progress.value = answered;
-  const nav = document.querySelector('#sections');
-  nav.replaceChildren(...test.sections.map(section => {
+  sections.replaceChildren(...test.sections.map(section => {
     const sectionAnswered = section.questions.filter(question => attemptFor(question)).length;
     const node = button('', 'section-button', () => {
       const target = section.questions.find(question => !attemptFor(question)) ?? section.questions[0];
@@ -157,7 +178,8 @@ function renderSummary() {
   const totalCorrect = questions.filter(question => attemptFor(question)?.firstCorrect).length;
   const totalAnswered = questions.filter(question => attemptFor(question)).length;
   card.append(element('h2', 'prompt', `${totalCorrect} of ${totalAnswered} correct on the first try`));
-  if (totalAnswered < questions.length) card.append(element('p', 'format', `${questions.length - totalAnswered} problems still unanswered.`));
+  const item = subjects[test.subject ?? defaultSubject].item.toLowerCase();
+  if (totalAnswered < questions.length) card.append(element('p', 'format', `${questions.length - totalAnswered} ${item}s still unanswered.`));
   const report = element('ul', 'report');
   for (const section of test.sections) {
     const answered = section.questions.filter(question => attemptFor(question)).length;
@@ -171,7 +193,7 @@ function renderSummary() {
   const firstUnanswered = questions.find(question => !attemptFor(question));
   actions.append(button(firstUnanswered ? 'Continue practice' : 'Back to practice', 'secondary',
     () => navigate(firstUnanswered?.id ?? currentState().cursor)));
-  if (missed().length) actions.append(button('Review missed problems', 'primary', startReview));
+  if (missed().length) actions.append(button(reviewLabel(), 'primary', startReview));
   card.append(report, actions);
   main.replaceChildren(header, card);
   return title;
@@ -195,22 +217,49 @@ function feedbackFor(question, attempt) {
   title.id = 'feedback-title';
   title.tabIndex = -1;
   panel.setAttribute('aria-labelledby', title.id);
-  panel.append(title, element('p', '', `Your answer · ${result.answer}`));
+  const response = element('span', '', result.answer);
+  if (test.subject === 'spanish-2') response.lang = 'es';
+  const responseLine = element('p', '', 'Your answer · ');
+  responseLine.append(response);
+  panel.append(title, responseLine);
   if (result.correct) {
     const details = element('details', 'solution');
     details.append(element('summary', '', 'See the worked solution'), workedSteps(question));
     panel.append(details);
   } else {
     panel.append(element('p', '', result.reason), workedSteps(question));
-    const answer = question.type === 'choice' ? question.options.find(option => option.id === question.correct).text : question.correct;
+    const correct = question.type === 'choice' ? question.options.find(option => option.id === question.correct).text
+      : question.type === 'text' ? question.accepted[0] : question.correct;
+    const answer = element('span', '', correct);
+    if (test.subject === 'spanish-2') answer.lang = 'es';
     const line = element('p');
-    line.append(element('strong', '', 'Answer · '), document.createTextNode(answer));
+    line.append(element('strong', '', 'Answer · '), answer);
     panel.append(line);
   }
   if (!attempt.firstCorrect && result.correct) {
     panel.append(element('p', 'format', 'Retry correct. Your first-try result is saved separately.'));
   }
   return panel;
+}
+
+function characterKeys(input) {
+  const keys = element('div', 'characters');
+  keys.setAttribute('role', 'group');
+  keys.setAttribute('aria-label', 'Spanish characters');
+  for (const character of 'áéíóúüñ') {
+    const key = button(character, 'secondary', () => {
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      if (input.value.length - (end - start) < input.maxLength) {
+        input.setRangeText(character, start, end, 'end');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      input.focus();
+    });
+    key.lang = 'es';
+    keys.append(key);
+  }
+  return keys;
 }
 
 function responseForm(question, attempt) {
@@ -232,7 +281,9 @@ function responseForm(question, attempt) {
       focusTarget ??= input;
       const letter = element('span', 'letter', String.fromCharCode(65 + i));
       letter.setAttribute('aria-hidden', 'true');
-      label.append(input, letter, element('span', '', option.text));
+      const text = element('span', '', option.text);
+      if (test.subject === 'spanish-2') text.lang = 'es';
+      label.append(input, letter, text);
       choices.append(label);
     });
     field.setAttribute('aria-describedby', 'input-error');
@@ -241,17 +292,21 @@ function responseForm(question, attempt) {
   } else {
     const label = element('label', 'input-label', 'Your answer');
     label.htmlFor = 'response';
-    const input = element('input', 'number');
+    const input = element('input', 'answer-input');
     input.id = 'response';
     input.name = 'response';
     input.autocomplete = 'off';
     input.spellcheck = false;
     input.maxLength = 64;
     input.value = attempt?.response ?? '';
-    input.setAttribute('aria-describedby', 'number-format input-error');
-    const hint = element('p', 'format', 'Use a number, decimal, or fraction such as 3/4.');
-    hint.id = 'number-format';
+    input.setAttribute('aria-describedby', 'answer-format input-error');
+    const isText = question.type === 'text';
+    if (isText) input.lang = 'es';
+    const hint = element('p', 'format', isText ? 'Type your answer in Spanish. Include any required accent marks.'
+      : 'Use a number, decimal, or fraction such as 3/4.');
+    hint.id = 'answer-format';
     form.append(label, input, hint);
+    if (isText) form.append(characterKeys(input));
     focusTarget = input;
   }
   const error = element('p', 'error');
@@ -277,7 +332,12 @@ function responseForm(question, attempt) {
     const response = String(new FormData(form).get('response') ?? '').trim();
     const result = grade(question, response);
     if (!result) {
-      error.textContent = question.type === 'choice' ? 'Choose an answer first.' : 'Enter a valid number, decimal, or fraction.';
+      const errors = {
+        choice: 'Choose an answer first.',
+        number: 'Enter a valid number, decimal, or fraction.',
+        text: 'Enter your answer in Spanish.',
+      };
+      error.textContent = errors[question.type];
       focusTarget.focus();
       return;
     }
@@ -410,14 +470,28 @@ function renderProblem(list, index) {
   const question = list[index];
   const attempt = attemptFor(question);
   const header = element('div', 'work-header');
-  const heading = element('h1', '', mode === 'review' ? 'Review missed problems' : test.title);
-  const counter = element('span', 'counter', `Problem ${index + 1} of ${list.length}`);
+  const item = subjects[test.subject ?? defaultSubject].item;
+  const heading = element('h1', '', mode === 'review' ? reviewLabel() : test.title);
+  const counter = element('span', 'counter', `${item} ${index + 1} of ${list.length}`);
   header.append(heading, counter);
   const card = element('article', 'card');
   const prompt = element('h2', 'prompt', question.prompt);
   prompt.id = 'prompt';
   prompt.tabIndex = -1;
-  card.append(element('p', 'skill', question.skill), prompt);
+  if (test.subject === 'spanish-2') prompt.lang = 'es';
+  card.append(element('p', 'skill', question.skill));
+  const passage = test.passages?.find(entry => entry.id === question.passage);
+  let focusTarget = prompt;
+  if (passage) {
+    const figure = element('figure', 'passage');
+    figure.lang = 'es';
+    const caption = element('figcaption', '', passage.title);
+    caption.tabIndex = -1;
+    figure.append(caption, element('p', '', passage.text));
+    card.append(figure);
+    focusTarget = caption;
+  }
+  card.append(prompt);
   if (question.visual) card.append(renderVisual(question.visual));
   card.append(responseForm(question, attempt));
   const feedback = feedbackFor(question, attempt);
@@ -432,14 +506,14 @@ function renderProblem(list, index) {
   pager.append(back);
   if (mode === 'review') pager.append(button('Back to practice', 'secondary', () => navigate(currentState().cursor)));
   else if (index < list.length - 1) pager.append(button('Test results', 'secondary', showSummary));
-  const next = button(index === list.length - 1 ? 'Test results' : 'Next problem', 'secondary', () => {
+  const next = button(index === list.length - 1 ? 'Test results' : `Next ${item.toLowerCase()}`, 'secondary', () => {
     if (index === list.length - 1) showSummary();
     else if (mode === 'review') { reviewIndex++; render(true); }
     else navigate(list[index + 1].id);
   });
   pager.append(next);
   main.replaceChildren(header, card, pager);
-  return prompt;
+  return focusTarget;
 }
 
 function render(focus) {
@@ -450,17 +524,35 @@ function render(focus) {
   if (focus) heading.focus();
 }
 
+function selectSubject(id, focus = false) {
+  const subject = subjects[id];
+  subjectPicker.value = id;
+  document.querySelector('#subject-title').textContent = subject.title;
+  document.querySelector('#subject-subtitle').textContent = subject.subtitle;
+  document.querySelector('#subject-mark').textContent = subject.mark;
+  const title = `${subject.title} ${id === defaultSubject ? 'Final Practice' : 'Practice'}`;
+  document.querySelector('#footer-title').textContent = title;
+  document.title = title;
+  document.querySelectorAll('.site-footer [data-subject]').forEach(details => {
+    details.hidden = details.dataset.subject !== id;
+  });
+  reviewButton.textContent = `Review missed ${subject.item.toLowerCase()}s`;
+  const available = catalog.filter(item => item.subject === id);
+  picker.replaceChildren(...available.map(item => new Option(item.title, item.id)));
+  picker.disabled = false;
+  const previous = saved.activeBySubject[id] ?? (id === defaultSubject ? saved.active : null);
+  const active = available.find(item => item.id === previous) ?? available[0];
+  return openTest(active.id, focus);
+}
+
 async function start() {
   try {
     catalog = await readJson('./catalog.json');
-    picker.replaceChildren(...catalog.map(item => {
-      const option = element('option', '', item.title);
-      option.value = item.id;
-      return option;
-    }));
-    picker.disabled = false;
-    const active = catalog.find(item => item.id === saved.active) ?? catalog[0];
-    await openTest(active.id);
+    const available = Object.keys(subjects).filter(id => catalog.some(item => item.subject === id));
+    if (!available.length) throw Error('No practice tests');
+    subjectPicker.replaceChildren(...available.map(id => new Option(subjects[id].title, id)));
+    subjectPicker.disabled = available.length < 2;
+    await selectSubject(available.includes(saved.activeSubject) ? saved.activeSubject : available[0]);
   } catch {
     showLoadError(start);
   }
@@ -468,5 +560,6 @@ async function start() {
 
 if (matchMedia('(max-width: 760px)').matches) sectionPanel.open = false;
 reviewButton.addEventListener('click', startReview);
+subjectPicker.addEventListener('change', () => selectSubject(subjectPicker.value, true));
 picker.addEventListener('change', () => openTest(picker.value, true));
 start();

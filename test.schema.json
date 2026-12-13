@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Algebra 1 practice test",
-  "description": "Each section has at least three problems. The last solution step checks the answer or verifies its meaning.",
+  "title": "Study app practice test",
+  "description": "Each section has at least three questions. Give each question an explanation.",
   "type": "object",
   "properties": {
     "$schema": {
@@ -19,6 +19,33 @@
     "revision": {
       "type": "integer",
       "minimum": 1
+    },
+    "subject": {
+      "$ref": "#/$defs/id"
+    },
+    "passages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "title": {
+            "$ref": "#/$defs/prompt"
+          },
+          "text": {
+            "$ref": "#/$defs/prompt"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "text"
+        ],
+        "additionalProperties": false
+      }
     },
     "sections": {
       "type": "array",
@@ -93,13 +120,14 @@
                         "additionalProperties": false
                       },
                       "minItems": 2
+                    },
+                    "passage": {
+                      "$ref": "#/$defs/id"
                     }
                   },
                   "required": [
                     "id",
                     "skill",
-                    "sc",
-                    "cc",
                     "prompt",
                     "steps",
                     "type",
@@ -176,6 +204,49 @@
                     "type",
                     "correct",
                     "mistakes",
+                    "pitfall"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "skill": {
+                      "$ref": "#/$defs/skill"
+                    },
+                    "prompt": {
+                      "$ref": "#/$defs/prompt"
+                    },
+                    "steps": {
+                      "$ref": "#/$defs/steps"
+                    },
+                    "passage": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "type": {
+                      "const": "text"
+                    },
+                    "accepted": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "$ref": "#/$defs/prompt"
+                      }
+                    },
+                    "pitfall": {
+                      "$ref": "#/$defs/prompt"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "skill",
+                    "prompt",
+                    "steps",
+                    "type",
+                    "accepted",
                     "pitfall"
                   ],
                   "additionalProperties": false

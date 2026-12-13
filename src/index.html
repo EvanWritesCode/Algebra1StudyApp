@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Algebra 1 Honors final exam practice with original problems and worked solutions.  Just for Grace, isn't she lucky">
+  <meta name="description" content="Study Algebra 1 Honors and Spanish II with original practice tests and immediate feedback.">
   <meta name="color-scheme" content="light">
-  <title>Algebra 1 Honors Final Practice FOR GRACE</title>
+  <title>Study Practice</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#practice">Skip to problem</a>
+  <a class="skip" href="#practice">Skip to practice</a>
   <header class="site-header">
     <div class="header-inner">
       <div class="identity">
-        <span class="mark" aria-hidden="true">x</span>
-        <div><strong>Algebra 1 Honors</strong><span>Final exam practice JUST FOR GRACE</span></div>
+        <span class="mark" id="subject-mark" aria-hidden="true">x</span>
+        <div><strong id="subject-title">Algebra 1 Honors</strong><span id="subject-subtitle">Final exam practice JUST FOR GRACE</span></div>
       </div>
-      <label class="test-picker"><span>Practice test</span><select id="test-select" aria-label="Practice test" disabled></select></label>
+      <div class="pickers">
+        <div class="test-picker"><label for="subject-select">Subject</label><select id="subject-select" disabled></select></div>
+        <div class="test-picker"><label for="test-select">Practice test</label><select id="test-select" disabled></select></div>
+      </div>
     </div>
   </header>
   <div class="layout">
@@ -37,7 +40,7 @@
       <p class="loading" role="status">Loading practice problems…</p>
     </main>
   </div>
-  <footer class="site-footer"><span>Algebra 1 Honors Final Practice</span><details><summary>Curriculum sources</summary>
+  <footer class="site-footer"><span id="footer-title">Algebra 1 Honors Final Practice</span><details data-subject="algebra-1"><summary>Curriculum sources</summary>
     <p>Original practice for Wando Algebra 1 Honors students preparing for the South Carolina Algebra 1 end-of-course exam.</p>
     <ul>
       <li><a href="https://wandohigh.ccsdschools.com/about-us/program-of-studies">Wando High School Program of Studies</a></li>
@@ -47,7 +50,13 @@
       <li><a href="https://ed.sc.gov/instruction/standards/advanced-academic-programs/gifted-and-talented/">South Carolina Honors Framework</a></li>
       <li><a href="https://web.ped.nm.gov/wp-content/uploads/_legacy/2025/04/CCSSI_Mathematics_Appendix_A.pdf#page=16">Common Core Algebra I traditional pathway</a></li>
     </ul>
+  </details><details data-subject="spanish-2" hidden><summary>Curriculum sources</summary>
+    <p>Supplemental Spanish II practice at Wando High School’s published Novice Mid to Novice High target.</p>
+    <ul>
+      <li><a href="https://resources.finalsite.net/images/v1761047237/ccsdschoolscom/d4zt2qttttmtzxefav2o/WandoHighSchoolProgramofStudies26-27.pdf#page=22">Wando High School Program of Studies</a></li>
+      <li><a href="https://www.ed.sc.gov/instruction/standards/world-languages/standards/">South Carolina world language standards</a></li>
+    </ul>
   </details></footer>
-  <noscript>Enable JavaScript to load practice problems and check your answers.</noscript>
+  <noscript>Enable JavaScript to load practice tests and check your answers.</noscript>
 </body>
 </html>

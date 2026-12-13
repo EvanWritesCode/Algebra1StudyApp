@@ -1,8 +1,12 @@
-# Algebra 1 Honors Final Practice
+# High School Study Practice
+
+Choose Algebra 1 Honors or Spanish II from the Subject selector. Each subject has its own practice tests, and the app remembers where the student left off in each subject.
 
 Twelve untimed practice tests for Wando High School Algebra 1 Honors. Tests 1–3 have 20 questions each and mix calculations with contextual problems. Tests 4–6 have 40 questions each, with 24 numeric-entry and 16 choice items. Tests 7–12 have 40 questions each with four numeric choices per question. The **Honors Core Review** forms 10–12 are the starting point for students who want more practice with familiar calculations and short graph or table questions. Each 40-question form covers all 31 South Carolina EOCEP blueprint indicators.
 
-The student can practice in any order, get worked feedback immediately, and review missed questions. First-try scores and the active problem live in browser storage on the device and site address being used.
+Spanish II has three untimed 24-question tests covering vocabulary and dialogue, grammar in context, and Spanish reading comprehension. Each form includes six typed responses. The tests are supplemental practice at Wando's published Novice Mid to Novice High range. [Wando High School Program of Studies](https://resources.finalsite.net/images/v1761047237/ccsdschoolscom/d4zt2qttttmtzxefav2o/WandoHighSchoolProgramofStudies26-27.pdf#page=22)
+
+The student can practice in any order, get immediate feedback, and review missed questions. First-try scores and the active question live in browser storage on the device and site address being used.
 
 ## Run locally
 
@@ -11,9 +15,10 @@ From this directory, run `npm run build` and then `npm start` with Node.js 22 or
 ## Add a test
 
 1. Copy one of the files in [tests](tests) as a starting point. Give the file and test a unique name and use a new top-level `id`. The [JSON Schema](test.schema.json) documents the supported fields. The `$schema` field in each file enables editor validation.
-2. Add sections with at least three questions each. Keep section IDs unique within a test and question IDs unique across that test. Use `choice` for a single selected answer and `number` for a numeric answer such as `"3/4"` or `"0.75"`. For questions asking for a rounded value, put the rounding instruction in the prompt and store the result at that precision.
-3. Put each question’s supporting standard codes in `sc` and `cc`. Give every distractor or recognized wrong number specific feedback. Use the numeric `pitfall` for other wrong answers. Write the steps in teaching order and end with a check. Use the optional `visual` field for labeled tables or coordinate graphs.
-4. Run `npm run build`. It validates every test and copies the files and generated catalog to `dist/`. Push to `main` to rebuild and publish through GitHub Actions. Give individually replaced questions new IDs to retain attempts on unchanged questions. Increase the test’s `revision` when progress for the entire test should start fresh.
+2. Add sections with at least three questions each. Keep section IDs unique within a test and question IDs unique across that test. Use `choice` for a single selected answer and give each distractor feedback. Write solution steps in teaching order and end with a check.
+3. For Algebra, include the supporting `sc` and `cc` standard codes. Use `number` for numeric answers and give recognized mistakes specific feedback. When rounding is required, put the precision in the prompt and store the result at that precision. A question can include a table or coordinate graph.
+4. For Spanish II, set `subject` to `spanish-2`. Use `text` for short responses with an `accepted` list, best model answer first, and a `pitfall` for other wrong answers. Put shared readings in the test's `passages` list and reference their IDs with each question's `passage` field.
+5. Run `npm run build`. It validates every test and copies the files and generated catalog to `dist/`. Push to `main` to rebuild and publish through GitHub Actions. Give individually replaced questions new IDs to retain attempts on unchanged questions. Increase the test’s `revision` when progress for the entire test should start fresh.
 
 ## GitHub Pages settings
 

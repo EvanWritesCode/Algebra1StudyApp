@@ -1,0 +1,851 @@
+{
+  "$schema": "../test.schema.json",
+  "id": "spanish-2-practice-1",
+  "subject": "spanish-2",
+  "title": "Spanish II Practice Test 1",
+  "revision": 1,
+  "passages": [
+    {
+      "id": "biblioteca",
+      "title": "Un club en la biblioteca",
+      "text": "El club de lectura se reúne los martes a las tres y media en la biblioteca. Cada estudiante lleva un libro. Este martes, el grupo va a hablar de historias de misterio. No hay que comprar un libro: la biblioteca presta libros gratis. Si tienes preguntas, escribe a la señora Vega."
+    },
+    {
+      "id": "mercado",
+      "title": "Una mañana en el mercado",
+      "text": "El sábado pasado, Lucía fue al mercado con su abuelo. Compraron tomates y pan. Lucía quería comprar fresas, pero no había. En casa prepararon sándwiches con el pan y los tomates. Después, Lucía escribió la receta para su prima."
+    }
+  ],
+  "sections": [
+    {
+      "id": "vocab",
+      "title": "Vocabulary and Dialogue",
+      "questions": [
+        {
+          "id": "vocab-1",
+          "skill": "Respond to an invitation",
+          "prompt": "—¿Quieres ir al cine el viernes?\n—___",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "Me duele el brazo.",
+              "feedback": "This describes pain.",
+              "id": "a"
+            },
+            {
+              "text": "Sí, ¿a qué hora?",
+              "id": "b"
+            },
+            {
+              "text": "Hace mucho frío.",
+              "feedback": "This describes the weather.",
+              "id": "c"
+            },
+            {
+              "text": "Es de mi hermana.",
+              "feedback": "This says who owns something.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The speaker is asking if you want to go somewhere on Friday."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Sí accepts the invitation and ¿a qué hora? asks for the time."
+            }
+          ]
+        },
+        {
+          "id": "vocab-2",
+          "skill": "Talk about daily routines",
+          "prompt": "Por la mañana, antes de vestirme, me lavo la cara. ¿Qué hago primero?",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "Me visto.",
+              "feedback": "This is after washing, according to antes de vestirme.",
+              "id": "a"
+            },
+            {
+              "text": "Me acuesto.",
+              "feedback": "This means going to bed.",
+              "id": "b"
+            },
+            {
+              "text": "Almuerzo.",
+              "feedback": "This means eating lunch.",
+              "id": "c"
+            },
+            {
+              "text": "Me lavo la cara.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Antes de means before."
+            },
+            {
+              "title": "Check the answer",
+              "text": "The face washing happens before getting dressed."
+            }
+          ]
+        },
+        {
+          "id": "vocab-3",
+          "skill": "Order food",
+          "prompt": "—¿Qué le traigo para beber?\n—___",
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "text": "Un vaso de agua, por favor.",
+              "id": "a"
+            },
+            {
+              "text": "Una ensalada, por favor.",
+              "feedback": "A salad is food.",
+              "id": "b"
+            },
+            {
+              "text": "La cuenta, por favor.",
+              "feedback": "This asks for the bill.",
+              "id": "c"
+            },
+            {
+              "text": "Una cuchara, por favor.",
+              "feedback": "This asks for a spoon.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Para beber sets the category to drinks."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Un vaso de agua is a drink and por favor makes the request polite."
+            }
+          ]
+        },
+        {
+          "id": "vocab-4",
+          "skill": "Make plans with a time",
+          "prompt": "—La clase empieza a las ocho. ¿Nos vemos a las siete y media?\n—Sí. ¿A qué hora se ven?",
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "text": "A las ocho.",
+              "feedback": "That is the start of class.",
+              "id": "a"
+            },
+            {
+              "text": "A las siete.",
+              "feedback": "This leaves out y media.",
+              "id": "b"
+            },
+            {
+              "text": "A las siete y media.",
+              "id": "c"
+            },
+            {
+              "text": "A las ocho y media.",
+              "feedback": "This combines the class hour with the meeting minutes.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The question asks when they meet each other."
+            },
+            {
+              "title": "Check the answer",
+              "text": "A las siete y media means at 7:30."
+            }
+          ]
+        },
+        {
+          "id": "vocab-5",
+          "skill": "Locate an item",
+          "prompt": "El cuaderno está debajo de la mesa. ¿Dónde está?",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "Encima de la mesa.",
+              "feedback": "Encima means on top.",
+              "id": "a"
+            },
+            {
+              "text": "Al lado de la mesa.",
+              "feedback": "Al lado means beside.",
+              "id": "b"
+            },
+            {
+              "text": "Dentro de la mesa.",
+              "feedback": "Dentro means inside.",
+              "id": "c"
+            },
+            {
+              "text": "Debajo de la mesa.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Debajo de gives the notebook’s location."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Debajo means under."
+            }
+          ]
+        },
+        {
+          "id": "vocab-6",
+          "skill": "Ask for a price",
+          "prompt": "Estás en una tienda y quieres saber el precio de una camisa. ¿Qué dices?",
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "text": "¿De qué color es esta camisa?",
+              "feedback": "This asks about color.",
+              "id": "a"
+            },
+            {
+              "text": "¿Dónde está el probador?",
+              "feedback": "This asks where the fitting room is.",
+              "id": "b"
+            },
+            {
+              "text": "¿Cuánto cuesta esta camisa?",
+              "id": "c"
+            },
+            {
+              "text": "¿A qué hora cierra la tienda?",
+              "feedback": "This asks about closing time.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Precio is the amount something costs."
+            },
+            {
+              "title": "Check the answer",
+              "text": "¿Cuánto cuesta? asks how much an item costs."
+            }
+          ]
+        },
+        {
+          "id": "vocab-7",
+          "skill": "Respond to an apology",
+          "prompt": "—Perdón por llegar tarde.\n—___",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "Son las dos.",
+              "feedback": "This only gives the time.",
+              "id": "a"
+            },
+            {
+              "text": "No te preocupes.",
+              "id": "b"
+            },
+            {
+              "text": "Buenas noches.",
+              "feedback": "This is a greeting or farewell.",
+              "id": "c"
+            },
+            {
+              "text": "Cuesta diez pesos.",
+              "feedback": "This gives a price.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Perdón introduces an apology."
+            },
+            {
+              "title": "Check the answer",
+              "text": "No te preocupes reassures the person that it is okay."
+            }
+          ]
+        },
+        {
+          "id": "vocab-8",
+          "skill": "Recognize weather vocabulary",
+          "prompt": "Hace frío y está nevando. ¿Qué necesitas para salir?",
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "text": "Un abrigo.",
+              "id": "a"
+            },
+            {
+              "text": "Un traje de baño.",
+              "feedback": "Swimwear is for swimming.",
+              "id": "b"
+            },
+            {
+              "text": "Un ventilador.",
+              "feedback": "A fan helps cool you down.",
+              "id": "c"
+            },
+            {
+              "text": "Unas sandalias.",
+              "feedback": "Sandals leave your feet exposed in the snow.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Frío and nevando tell you it is cold and snowy."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Un abrigo is a coat for cold weather."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "title": "Grammar in Context",
+      "questions": [
+        {
+          "id": "grammar-1",
+          "skill": "Use ser in the present",
+          "prompt": "Completa con el presente de ser: Yo ___ estudiante.",
+          "type": "text",
+          "accepted": [
+            "soy"
+          ],
+          "pitfall": "The subject is yo, and estudiante identifies who the speaker is. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The subject is yo, and estudiante identifies who the speaker is."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Yo soy estudiante means ‘I am a student.’"
+            }
+          ]
+        },
+        {
+          "id": "grammar-2",
+          "skill": "Use estar in the present",
+          "prompt": "Completa con el presente de estar: Mis amigos ___ en la cafetería.",
+          "type": "text",
+          "accepted": [
+            "están"
+          ],
+          "pitfall": "Mis amigos is third-person plural. This sentence gives their location. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Mis amigos is third-person plural. This sentence gives their location."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Están is the plural present form of estar and carries a written accent."
+            }
+          ]
+        },
+        {
+          "id": "grammar-3",
+          "skill": "Use a reflexive form",
+          "prompt": "Completa con las dos palabras del presente de levantarse: Yo ___ a las seis.",
+          "type": "text",
+          "accepted": [
+            "me levanto"
+          ],
+          "pitfall": "Use the reflexive pronoun me with yo. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Use the reflexive pronoun me with yo."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Me levanto has both the pronoun and the correct yo ending."
+            }
+          ]
+        },
+        {
+          "id": "grammar-4",
+          "skill": "Use the regular preterite",
+          "prompt": "Completa con el pretérito de comprar: Ayer Ana ___ pan.",
+          "type": "text",
+          "accepted": [
+            "compró"
+          ],
+          "pitfall": "Ayer and the instruction place the completed purchase in the past. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Ayer and the instruction place the completed purchase in the past."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Compró is the él/ella preterite form and carries a written accent."
+            }
+          ]
+        },
+        {
+          "id": "grammar-5",
+          "skill": "Use the regular preterite",
+          "prompt": "Completa con el pretérito de comer: Ayer nosotros ___ en casa.",
+          "type": "text",
+          "accepted": [
+            "comimos"
+          ],
+          "pitfall": "For a regular -er verb in the preterite, nosotros takes -imos. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "For a regular -er verb in the preterite, nosotros takes -imos."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Comimos is comer with the nosotros preterite ending."
+            }
+          ]
+        },
+        {
+          "id": "grammar-6",
+          "skill": "Make an adjective agree",
+          "prompt": "Completa con la forma correcta de rojo: Las mochilas son ___.",
+          "type": "text",
+          "accepted": [
+            "rojas"
+          ],
+          "pitfall": "Las mochilas is feminine and plural. Check the spelling and verb form you entered.",
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Las mochilas is feminine and plural."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Rojas matches both gender and number."
+            }
+          ]
+        },
+        {
+          "id": "grammar-7",
+          "skill": "Use gustar with plural nouns",
+          "prompt": "A Pablo le ___ los deportes.",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "gusta",
+              "feedback": "Use gusta with a singular noun or an infinitive.",
+              "id": "a"
+            },
+            {
+              "text": "gustas",
+              "feedback": "Gustas would agree with tú.",
+              "id": "b"
+            },
+            {
+              "text": "gustamos",
+              "feedback": "Gustamos would agree with nosotros.",
+              "id": "c"
+            },
+            {
+              "text": "gustan",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "With gustar, identify the thing liked: los deportes."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Because los deportes is plural, use gustan."
+            }
+          ]
+        },
+        {
+          "id": "grammar-8",
+          "skill": "Talk about near-future plans",
+          "prompt": "¿Qué opción expresa un plan para mañana?",
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "text": "Estudié ayer.",
+              "feedback": "This is a completed action yesterday.",
+              "id": "a"
+            },
+            {
+              "text": "Estudio todos los días.",
+              "feedback": "This describes a habit.",
+              "id": "b"
+            },
+            {
+              "text": "Voy a estudiar mañana.",
+              "id": "c"
+            },
+            {
+              "text": "Estudiaba de niño.",
+              "feedback": "This describes a childhood habit in the past.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Look for a future time word and ir a followed by an infinitive."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Voy a estudiar mañana expresses a plan to study tomorrow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "Reading Comprehension",
+      "questions": [
+        {
+          "id": "reading-1",
+          "skill": "Identify a schedule",
+          "prompt": "¿Qué día se reúne el club?",
+          "passage": "biblioteca",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "Los lunes.",
+              "feedback": "The day named in the first sentence is martes.",
+              "id": "a"
+            },
+            {
+              "text": "Los jueves.",
+              "feedback": "Jueves is not the meeting day in the notice.",
+              "id": "b"
+            },
+            {
+              "text": "Los sábados.",
+              "feedback": "The notice says they meet on a weekday.",
+              "id": "c"
+            },
+            {
+              "text": "Los martes.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Look for se reúne in the first sentence."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Los martes means on Tuesdays."
+            }
+          ]
+        },
+        {
+          "id": "reading-2",
+          "skill": "Identify what to bring",
+          "prompt": "¿Qué lleva cada estudiante?",
+          "passage": "biblioteca",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "Un cuaderno.",
+              "feedback": "The notice does not ask for a notebook.",
+              "id": "a"
+            },
+            {
+              "text": "Un libro.",
+              "id": "b"
+            },
+            {
+              "text": "Dinero.",
+              "feedback": "The library lends books for free.",
+              "id": "c"
+            },
+            {
+              "text": "Una computadora.",
+              "feedback": "The notice does not ask for a computer.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The second sentence begins with Cada estudiante lleva."
+            },
+            {
+              "title": "Check the answer",
+              "text": "The object of lleva is un libro."
+            }
+          ]
+        },
+        {
+          "id": "reading-3",
+          "skill": "Recognize a discussion topic",
+          "prompt": "¿De qué va a hablar el grupo este martes?",
+          "passage": "biblioteca",
+          "type": "choice",
+          "correct": "a",
+          "options": [
+            {
+              "text": "De historias de misterio.",
+              "id": "a"
+            },
+            {
+              "text": "De cómo hacer pan.",
+              "feedback": "Making bread is not mentioned in this notice.",
+              "id": "b"
+            },
+            {
+              "text": "De deportes.",
+              "feedback": "The notice does not name sports as a topic.",
+              "id": "c"
+            },
+            {
+              "text": "De reglas de la escuela.",
+              "feedback": "The notice names a genre of story.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The phrase va a hablar de introduces the topic."
+            },
+            {
+              "title": "Check the answer",
+              "text": "The phrase ends with historias de misterio."
+            }
+          ]
+        },
+        {
+          "id": "reading-4",
+          "skill": "Find a practical detail",
+          "prompt": "Si no tienes un libro, ¿qué puedes hacer?",
+          "passage": "biblioteca",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "Comprar un libro antes de ir.",
+              "feedback": "No hay que comprar means you do not have to buy one.",
+              "id": "a"
+            },
+            {
+              "text": "Ir a otra biblioteca.",
+              "feedback": "The notice says this library lends books.",
+              "id": "b"
+            },
+            {
+              "text": "Pagar para entrar al club.",
+              "feedback": "The notice gives no admission price.",
+              "id": "c"
+            },
+            {
+              "text": "Pedir un libro prestado en la biblioteca.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "La biblioteca presta libros gratis describes a free service."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Pedir un libro prestado means asking to borrow a book."
+            }
+          ]
+        },
+        {
+          "id": "reading-5",
+          "skill": "Identify who went",
+          "prompt": "¿Con quién fue Lucía al mercado?",
+          "passage": "mercado",
+          "type": "choice",
+          "correct": "c",
+          "options": [
+            {
+              "text": "Con su prima.",
+              "feedback": "Lucía wrote the recipe for her cousin later.",
+              "id": "a"
+            },
+            {
+              "text": "Con su hermano.",
+              "feedback": "The text names an older relative.",
+              "id": "b"
+            },
+            {
+              "text": "Con su abuelo.",
+              "id": "c"
+            },
+            {
+              "text": "Con su madre.",
+              "feedback": "The story identifies her grandfather.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Look for con in the first sentence."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Con su abuelo tells who went with Lucía."
+            }
+          ]
+        },
+        {
+          "id": "reading-6",
+          "skill": "Identify a problem",
+          "prompt": "¿Por qué no compró fresas Lucía?",
+          "passage": "mercado",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "Porque no le gustan.",
+              "feedback": "Lucía wanted to buy strawberries.",
+              "id": "a"
+            },
+            {
+              "text": "Porque no había fresas.",
+              "id": "b"
+            },
+            {
+              "text": "Porque no fue al mercado.",
+              "feedback": "The first sentence says she went to the market.",
+              "id": "c"
+            },
+            {
+              "text": "Porque su prima compró todas.",
+              "feedback": "Her cousin is only mentioned in connection with the recipe.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "Pero no había explains what kept Lucía from buying them."
+            },
+            {
+              "title": "Check the answer",
+              "text": "No había fresas means there were no strawberries available."
+            }
+          ]
+        },
+        {
+          "id": "reading-7",
+          "skill": "Connect actions in a story",
+          "prompt": "¿Qué prepararon en casa?",
+          "passage": "mercado",
+          "type": "choice",
+          "correct": "b",
+          "options": [
+            {
+              "text": "Una sopa.",
+              "feedback": "The ingredients are mentioned, but the dish was not soup.",
+              "id": "a"
+            },
+            {
+              "text": "Sándwiches.",
+              "id": "b"
+            },
+            {
+              "text": "Una ensalada.",
+              "feedback": "Prepararon introduces sandwiches.",
+              "id": "c"
+            },
+            {
+              "text": "Un postre de fresas.",
+              "feedback": "They could not buy strawberries.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "The fourth sentence says what they prepared at home."
+            },
+            {
+              "title": "Check the answer",
+              "text": "The direct object of prepararon is sándwiches."
+            }
+          ]
+        },
+        {
+          "id": "reading-8",
+          "skill": "Identify the intended recipient",
+          "prompt": "¿Para quién escribió Lucía la receta?",
+          "passage": "mercado",
+          "type": "choice",
+          "correct": "d",
+          "options": [
+            {
+              "text": "Para su abuelo.",
+              "feedback": "Her grandfather went to the market with her.",
+              "id": "a"
+            },
+            {
+              "text": "Para la señora Vega.",
+              "feedback": "She is not a character in this passage.",
+              "id": "b"
+            },
+            {
+              "text": "Para su hermano.",
+              "feedback": "The last sentence names a female cousin.",
+              "id": "c"
+            },
+            {
+              "text": "Para su prima.",
+              "id": "d"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Use the context",
+              "text": "In the final sentence, para introduces the recipient."
+            },
+            {
+              "title": "Check the answer",
+              "text": "Su prima was the intended reader of the recipe."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
